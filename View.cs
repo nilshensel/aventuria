@@ -10,29 +10,29 @@ using System.Numerics;
 
 namespace Aventuria
 {
-  internal class View
+  static class View
   {
-    int windowWidth;
+    static int windowWidth;
 
-    int windowHeight;
+    static int windowHeight;
 
-    int targetFPS;
+    static int targetFPS;
 
-    float targetX;
+    static float targetX;
 
-    float targetY;
+    static float targetY;
 
-    Camera2D camera = new Camera2D();
+    static Camera2D camera = new Camera2D();
 
-    Entity followEntity;
+    static Entity followEntity;
 
-    float delay;
+    static float delay;
 
-    int screenShakeStrength;
+    static int screenShakeStrength;
 
-    int screenShakeLeft;
+    static int screenShakeLeft;
 
-    public void SetTargetPosition(float x, float y) 
+    static public void SetTargetPosition(float x, float y) 
     {
       //
     }

@@ -32,9 +32,16 @@ namespace Aventuria
 
     static int screenShakeLeft;
 
-    static public void SetTargetPosition(float x, float y) 
+    static public void SetTargetPosition(float x, float y, bool jump) 
     {
-      //
+      targetX = x;
+      
+      targetY = y;
+
+      if (jump) 
+      {
+        camera.target = new Vector2(targetX, targetY);
+      }
     }
   }
 }

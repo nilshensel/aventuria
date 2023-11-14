@@ -1,20 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj": {}
+    "C:\\Users\\Scheller\\source\\repos\\aventuria\\Aventuria.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj": {
+    "C:\\Users\\Scheller\\source\\repos\\aventuria\\Aventuria.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj",
+        "projectUniqueName": "C:\\Users\\Scheller\\source\\repos\\aventuria\\Aventuria.csproj",
         "projectName": "Aventuria",
-        "projectPath": "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj",
-        "packagesPath": "C:\\Users\\Nils\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Nils\\source\\repos\\aventuria\\obj\\",
+        "projectPath": "C:\\Users\\Scheller\\source\\repos\\aventuria\\Aventuria.csproj",
+        "packagesPath": "C:\\Users\\Scheller\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Scheller\\source\\repos\\aventuria\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\Nils\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Scheller\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -42,7 +46,11 @@
           "dependencies": {
             "Raylib-cs": {
               "target": "Package",
-              "version": "[4.5.0.4, )"
+              "version": "[5.0.0, )"
+            },
+            "raylib": {
+              "target": "Package",
+              "version": "[4.5.0, )"
             }
           },
           "imports": [
@@ -61,7 +69,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.403\\RuntimeIdentifierGraph.json"
         }
       }
     }

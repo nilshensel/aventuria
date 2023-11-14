@@ -2,7 +2,10 @@
   "version": 3,
   "targets": {
     "net6.0": {
-      "Raylib-cs/4.5.0.4": {
+      "raylib/4.5.0": {
+        "type": "package"
+      },
+      "Raylib-cs/5.0.0": {
         "type": "package",
         "dependencies": {
           "System.Numerics.Vectors": "4.5.0"
@@ -52,10 +55,73 @@
     }
   },
   "libraries": {
-    "Raylib-cs/4.5.0.4": {
-      "sha512": "soBZJzafgOMdlR3edjHLhN9pjIzosEQ0yZVRDUrOalDvtdc76Br2HaLiszEjCdJDIav7SATbURCkxvWB7Qv4qg==",
+    "raylib/4.5.0": {
+      "sha512": "pRx9hc8KSy9uWrwpYPe47oYNxHsi95NwF9gdJV4xEMbqIJP2MrjDj8CM8k2e8PiU0syQ0FfeIp76h6f8dNxi5A==",
       "type": "package",
-      "path": "raylib-cs/4.5.0.4",
+      "path": "raylib/4.5.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "build/native/LICENSE",
+        "build/native/README.md",
+        "build/native/include/AudioDevice.hpp",
+        "build/native/include/AudioStream.hpp",
+        "build/native/include/BoundingBox.hpp",
+        "build/native/include/Camera2D.hpp",
+        "build/native/include/Camera3D.hpp",
+        "build/native/include/Color.hpp",
+        "build/native/include/Font.hpp",
+        "build/native/include/Functions.hpp",
+        "build/native/include/Gamepad.hpp",
+        "build/native/include/Image.hpp",
+        "build/native/include/Material.hpp",
+        "build/native/include/Matrix.hpp",
+        "build/native/include/Mesh.hpp",
+        "build/native/include/Model.hpp",
+        "build/native/include/ModelAnimation.hpp",
+        "build/native/include/Mouse.hpp",
+        "build/native/include/Music.hpp",
+        "build/native/include/Ray.hpp",
+        "build/native/include/RayCollision.hpp",
+        "build/native/include/RaylibException.hpp",
+        "build/native/include/Rectangle.hpp",
+        "build/native/include/RenderTexture.hpp",
+        "build/native/include/Shader.hpp",
+        "build/native/include/Sound.hpp",
+        "build/native/include/Text.hpp",
+        "build/native/include/Texture.hpp",
+        "build/native/include/TextureUnmanaged.hpp",
+        "build/native/include/Touch.hpp",
+        "build/native/include/Vector2.hpp",
+        "build/native/include/Vector3.hpp",
+        "build/native/include/Vector4.hpp",
+        "build/native/include/VrStereoConfig.hpp",
+        "build/native/include/Wave.hpp",
+        "build/native/include/Window.hpp",
+        "build/native/include/raylib-cpp-utils.hpp",
+        "build/native/include/raylib-cpp.hpp",
+        "build/native/include/raylib.h",
+        "build/native/include/raylib.hpp",
+        "build/native/include/raymath.h",
+        "build/native/include/raymath.hpp",
+        "build/native/include/rlgl.h",
+        "build/native/lib/win32/raylib.dll",
+        "build/native/lib/win32/raylib.lib",
+        "build/native/lib/win32/raylibdll.lib",
+        "build/native/lib/x64/raylib.dll",
+        "build/native/lib/x64/raylib.lib",
+        "build/native/lib/x64/raylibdll.lib",
+        "build/native/raylib.targets",
+        "build/native/raylibUI.xml",
+        "build/native/raylib_128x128.png",
+        "raylib.4.5.0.nupkg.sha512",
+        "raylib.nuspec"
+      ]
+    },
+    "Raylib-cs/5.0.0": {
+      "sha512": "eVpVxfejtkLXVtJgEmM63SuIS+Qw/ooLLqbhSKjKTaBxnE0NuSp6YJQU9W69AsZheXWFvK7ZPgC8WcJdG23/WA==",
+      "type": "package",
+      "path": "raylib-cs/5.0.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -64,7 +130,7 @@
         "lib/net5.0/Raylib-cs.xml",
         "lib/net6.0/Raylib-cs.dll",
         "lib/net6.0/Raylib-cs.xml",
-        "raylib-cs.4.5.0.4.nupkg.sha512",
+        "raylib-cs.5.0.0.nupkg.sha512",
         "raylib-cs.nuspec",
         "raylib-cs_64x64.png",
         "runtimes/linux-x64/native/libraylib.so",
@@ -124,23 +190,29 @@
   },
   "projectFileDependencyGroups": {
     "net6.0": [
-      "Raylib-cs >= 4.5.0.4"
+      "Raylib-cs >= 5.0.0",
+      "raylib >= 4.5.0"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Nils\\.nuget\\packages\\": {}
+    "C:\\Users\\Scheller\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj",
+      "projectUniqueName": "C:\\Users\\Scheller\\Source\\Repos\\aventuria\\Aventuria.csproj",
       "projectName": "Aventuria",
-      "projectPath": "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj",
-      "packagesPath": "C:\\Users\\Nils\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Nils\\source\\repos\\aventuria\\obj\\",
+      "projectPath": "C:\\Users\\Scheller\\Source\\Repos\\aventuria\\Aventuria.csproj",
+      "packagesPath": "C:\\Users\\Scheller\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Scheller\\Source\\Repos\\aventuria\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\Nils\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Scheller\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -168,7 +240,11 @@
         "dependencies": {
           "Raylib-cs": {
             "target": "Package",
-            "version": "[4.5.0.4, )"
+            "version": "[5.0.0, )"
+          },
+          "raylib": {
+            "target": "Package",
+            "version": "[4.5.0, )"
           }
         },
         "imports": [
@@ -187,7 +263,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.203\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.403\\RuntimeIdentifierGraph.json"
       }
     }
   }

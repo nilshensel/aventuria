@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "Wq88NsNqFRK5/1l4R9H/OYS25y7odM9zexyu+5Dph8lL26xerrF5tQAcr/NoP2UZC/77XdJzGj6Q5jecGFKt1g==",
+  "dgSpecHash": "FRp4CekJS/w0MlQNMz7SuntjUN/CMdKBhjqBebtQ92ge8XuWiKdy1vExFG+5Vo5MISRj0GkopnM9AHeWIfY0+Q==",
   "success": true,
-  "projectFilePath": "C:\\Users\\Nils\\source\\repos\\aventuria\\Aventuria.csproj",
+  "projectFilePath": "C:\\Users\\Scheller\\source\\repos\\aventuria\\Aventuria.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Nils\\.nuget\\packages\\raylib-cs\\4.5.0.4\\raylib-cs.4.5.0.4.nupkg.sha512",
-    "C:\\Users\\Nils\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512"
+    "C:\\Users\\Scheller\\.nuget\\packages\\raylib\\4.5.0\\raylib.4.5.0.nupkg.sha512",
+    "C:\\Users\\Scheller\\.nuget\\packages\\raylib-cs\\5.0.0\\raylib-cs.5.0.0.nupkg.sha512",
+    "C:\\Users\\Scheller\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512"
   ],
   "logs": []
 }

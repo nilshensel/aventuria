@@ -12,36 +12,51 @@ namespace Aventuria
 {
   static class View
   {
-    static int windowWidth;
+    static int windowWidth = 800;
 
-    static int windowHeight;
+    static int windowHeight = 450;
 
-    static int targetFPS;
+    static int targetFPS = 60;
+
+    static float delay;
 
     static float targetX;
 
     static float targetY;
 
+    static Entity? followEntity;
+
     static Camera2D camera = new Camera2D();
 
-    static Entity followEntity;
+    camera.target = new Vector2(windowWidth/2.0f, windowHeight/2.0f); // camera position on game start
+    //camera.target = new Vector2(followEntity.position.X, followEntity.position.Y); 
 
-    static float delay;
+    SetTargetFPS(60);
 
-    static int screenShakeStrength;
+    //static int screenShakeStrength;
 
-    static int screenShakeLeft;
+    //static int screenShakeLeft;
 
-    static public void SetTargetPosition(float x, float y, bool jump) 
+    static public void SetTargetPosition(float x, float y, bool jump)
     {
       targetX = x;
-      
+
       targetY = y;
 
-      if (jump) 
+      if (jump)
       {
         camera.target = new Vector2(targetX, targetY);
       }
+    }
+
+    static public void Update()
+    {
+      if (followEntity != null)
+      {
+        //targetX = 
+        //targetY =
+      }
+      SetTargetPosition(targetX, targetY, true);
     }
   }
 }

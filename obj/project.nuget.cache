@@ -1,15 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "qL1mYoRY81nurW6Ak98H4irel9G5Se/5rqDSCWU7xAcToW5tcAHlOVFIU0n/1CrZTUHptRKI16g3vFUya3dffA==",
-  "success": false,
-  "projectFilePath": "C:\\Users\\henselni88474\\Source\\Repos\\aventuria1\\Aventuria.csproj",
-  "expectedPackageFiles": [],
-  "logs": [
-    {
-      "code": "NU1301",
-      "level": "Error",
-      "message": "Unable to load the service index for source https://api.nuget.org/v3/index.json.",
-      "libraryId": "Raylib-cs"
-    }
-  ]
+  "dgSpecHash": "eX+efYMonvk3tSC0dEbUbXcY0DC7s3PoRHwFoV/7gUN9qIL+zOUNS56K0ADoXETiWTwygGK1rPL1FioU7hkU9Q==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Gavin\\Source\\Repos\\aventuria\\Aventuria.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Gavin\\.nuget\\packages\\raylib-cs\\4.5.0.4\\raylib-cs.4.5.0.4.nupkg.sha512",
+    "C:\\Users\\Gavin\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
 }

@@ -2,13 +2,13 @@
 using System.Numerics;
 
 using Aventuria.Methods;
+using Raylib_cs;
 
 namespace Aventuria
 {
-	//vectors work with floats and raylib also seems to prefer them. gonna attempt to make things be floats for now but may have to change it later if math errors pop up
-	internal class Entity {
+	public class Entity {
 		protected Entity() {
-			Engine.entityList.Add(this);
+			Program.entityList.Add(this);
 		}
 
 		//persistency - entities that aren't marked persistent will be removed from the entity list when a new level is loaded.
@@ -36,54 +36,92 @@ namespace Aventuria
 
 
 		//movement
-		private float speed = 0;
-		private float horizontalSpeed = 0;
-		private float verticalSpeed = 0;
-		private float direction = 0;
-		private float friction = 0;
-		public float Speed {
+		private double speed = 0;
+		private double horizontalSpeed = 0;
+		private double verticalSpeed = 0;
+		private double direction = 0;
+		private double friction = 0;
+		public double Speed {
 			get { return speed; }
 			set {
 				speed = value;
 
-				horizontalSpeed = (float)(Method.LengthDirectionX(speed, direction));
-				verticalSpeed = (float)(Method.LengthDirectionY(speed, direction));
+				horizontalSpeed = Method.LengthDirectionX(speed, direction);
+				verticalSpeed = Method.LengthDirectionY(speed, direction);
 			}
 		}
-		public float HorizontalSpeed {
+		public double HorizontalSpeed {
 			get { return horizontalSpeed; }
 			set {
 				horizontalSpeed = value;
-				speed = (float)Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);	//I think this is correct? contact me if ou get issues from this
+				speed = Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);	//I think this is correct? contact me if ou get issues from this
+				direction = Method.PointDirection(0,0,horizontalSpeed,verticalSpeed);
 			}
 		}
-		public float VerticalSpeed {
+		public double VerticalSpeed {
 			get { return verticalSpeed; }
 			set {
 				verticalSpeed = value;
-				speed = (float)Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);
+				speed = Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);
+				direction = Method.PointDirection(0,0,horizontalSpeed,verticalSpeed);
 			}
 		}
-		public float Direction {
+		public double Direction {
 			get { return direction; }
-			set { direction = value % 360; }
+			set { 
+				direction = value % 360; 
+				
+				horizontalSpeed = Method.LengthDirectionX(speed, direction);
+				verticalSpeed = Method.LengthDirectionY(speed, direction);
+
+				speed = Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);
+			}
 		}
-		public float Friction {
+		public double Friction {
 			get { return friction; }
 			set { friction = value; }
 		}
 
 		//hitboxes - TODO
+		private bool collisionEnabled = true;
+		private Rectangle hitbox = new Rectangle(0,0,0,0);
+		public bool CollisionEnabled {
+			get { return collisionEnabled; }
+			set { collisionEnabled = value; }
+		}
+		public Rectangle Hitbox {
+			get { return hitbox; }
+			set { hitbox = value; }
+		}
+		public float HitboxLeft {
+			get { return X; }
+		}
+		public float HitboxTop {
+			get { return Y; }
+		}
+		public float HitboxRight {
+			get { return HitboxLeft + hitbox.Width; }
+		}
+		public float HitboxBottom {
+			get { return HitboxTop + hitbox.Height; }
+		}
+
+		public void DrawHitbox(Color c) {
+			Raylib.DrawRectangle((int)hitbox.X, (int)hitbox.Y, (int)hitbox.Width, (int)hitbox.Height, c);
+		}
 
 		//sprites - TODO
 
 		//events
 			//logic
 			public void InternalLogic() {	//this should not be public probably. I don't know how to make it so a class in a seperate file would be able to access this otherwise though. will have to change this later.
-				speed = Math.Max(0, speed - friction);
+				Speed = Math.Max(0, Speed - Friction);
 				
-				position.X += horizontalSpeed;
-				position.Y += verticalSpeed;
+				X += (float)HorizontalSpeed;
+				Y += (float)VerticalSpeed;
+
+				hitbox.X = X;
+				hitbox.Y = Y;
 			}
 
 			public virtual void BeginLogic() { }
@@ -103,7 +141,7 @@ namespace Aventuria
 			//destroy
 			public void Destroy(bool runOnDestroy = true) {
 				if (runOnDestroy) OnDestroy();
-				Engine.entityList.Remove(this);
+				Program.entityList.Remove(this);
 			}
 			public virtual void OnDestroy() { }
 	}

@@ -5,7 +5,9 @@ using Aventuria.Methods;
 
 namespace Aventuria
 {
-    internal class Program
+  internal class Program
+  {
+    static void Main(string[] args)
     {
         static void Main(string[] args) {
                //TODO - set up window using view class variables
@@ -19,4 +21,5 @@ namespace Aventuria
                //TODO - GUI event loops
         }
     }
+  }
 }

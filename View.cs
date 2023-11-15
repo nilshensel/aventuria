@@ -10,31 +10,53 @@ using System.Numerics;
 
 namespace Aventuria
 {
-  internal class View
+  static class View
   {
-    int windowWidth;
+    static int windowWidth = 800;
 
-    int windowHeight;
+    static int windowHeight = 450;
 
-    int targetFPS;
+    static int targetFPS = 60;
 
-    float targetX;
+    static float delay;
 
-    float targetY;
+    static float targetX;
 
-    Camera2D camera = new Camera2D();
+    static float targetY;
 
-    Entity followEntity;
+    static Entity? followEntity;
 
-    float delay;
+    static Camera2D camera = new Camera2D();
 
-    int screenShakeStrength;
+    camera.target = new Vector2(windowWidth/2.0f, windowHeight/2.0f); // camera position on game start
+    //camera.target = new Vector2(followEntity.position.X, followEntity.position.Y); 
 
-    int screenShakeLeft;
+    SetTargetFPS(60);
 
-    public void SetTargetPosition(float x, float y) 
+    //static int screenShakeStrength;
+
+    //static int screenShakeLeft;
+
+    static public void SetTargetPosition(float x, float y, bool jump)
     {
-      //
+      targetX = x;
+
+      targetY = y;
+
+      if (jump)
+      {
+        camera.target = new Vector2(targetX, targetY);
+      }
+    }
+
+    static public void Update()
+    {
+      if (followEntity != null)
+      {
+        //targetX = 
+        //targetY =
+      }
+      SetTargetPosition(targetX, targetY, true);
     }
   }
 }

@@ -28,16 +28,11 @@ namespace Aventuria
 
     static Camera2D camera = new Camera2D();
 
-    camera.target = new Vector2(windowWidth/2.0f, windowHeight/2.0f); // camera position on game start
-    //camera.target = new Vector2(followEntity.position.X, followEntity.position.Y); 
+    static int screenShakeStrength;
 
-    SetTargetFPS(60);
+    static int screenShakeLeft;
 
-    //static int screenShakeStrength;
-
-    //static int screenShakeLeft;
-
-    static public void SetTargetPosition(float x, float y, bool jump)
+    public static void SetTargetPosition(float x, float y, bool jump)
     {
       targetX = x;
 
@@ -45,16 +40,17 @@ namespace Aventuria
 
       if (jump)
       {
-        camera.target = new Vector2(targetX, targetY);
+        View.camera.Target = new Vector2(targetX, targetY);
       }
     }
 
-    static public void Update()
+    public static void Update() // without screenshake for now
     {
       if (followEntity != null)
       {
-        //targetX = 
-        //targetY =
+        targetX = followEntity.X;
+
+        targetY = followEntity.Y;
       }
       SetTargetPosition(targetX, targetY, true);
     }

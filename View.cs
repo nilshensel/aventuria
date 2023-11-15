@@ -10,27 +10,35 @@ using System.Numerics;
 
 namespace Aventuria
 {
-  static class View
+  public static class View
   {
-    static int windowWidth = 800;
+    public static int windowWidth = 640;
 
-    static int windowHeight = 450;
+    public static int windowHeight = 360;
 
-    static int targetFPS = 60;
+    public static int targetFPS = 60;
 
-    static float delay;
+    public static float delay;
 
-    static float targetX;
+    private static float targetX;	//maybe target X and Y should be a point with fields to access the values?
 
-    static float targetY;
+    private static float targetY;	//target x and y should only be changed using SetTargetPosition (outside of the view class), setting these to private
 
-    static Entity? followEntity;
+    public static Entity? followEntity;
 
-    static Camera2D camera = new Camera2D();
+    private static Camera2D camera = new Camera2D(
+		new Vector2((float)(windowWidth * 0.5), (float)(windowHeight * 0.5)),
+		new Vector2(0, 0),
+		0.0f,
+		1.0f
+	);
+	public static Camera2D Camera {	//I don't think we need to change the camera so for now I'll only put a get
+		get { return camera; }
+	}
 
-    static int screenShakeStrength;
+    private static int screenShakeStrength;	//we don't need the screenshake stuff right now but when we do add it it should only be set through a method
 
-    static int screenShakeLeft;
+    private static int screenShakeLeft;
 
     public static void SetTargetPosition(float x, float y, bool jump)
     {

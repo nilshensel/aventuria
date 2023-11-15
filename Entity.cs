@@ -2,7 +2,6 @@
 using System.Numerics;
 
 using Aventuria.Methods;
-using Raylib_cs;
 
 namespace Aventuria
 {
@@ -83,32 +82,6 @@ namespace Aventuria
 		}
 
 		//hitboxes - TODO
-		private bool collisionEnabled = true;
-		private Rectangle hitbox = new Rectangle(0,0,0,0);
-		public bool CollisionEnabled {
-			get { return collisionEnabled; }
-			set { collisionEnabled = value; }
-		}
-		public Rectangle Hitbox {
-			get { return hitbox; }
-			set { hitbox = value; }
-		}
-		public float HitboxLeft {
-			get { return X; }
-		}
-		public float HitboxTop {
-			get { return Y; }
-		}
-		public float HitboxRight {
-			get { return HitboxLeft + hitbox.Width; }
-		}
-		public float HitboxBottom {
-			get { return HitboxTop + hitbox.Height; }
-		}
-
-		public void DrawHitbox(Color c) {
-			Raylib.DrawRectangle((int)hitbox.X, (int)hitbox.Y, (int)hitbox.Width, (int)hitbox.Height, c);
-		}
 
 		//sprites - TODO
 
@@ -119,9 +92,6 @@ namespace Aventuria
 				
 				X += (float)HorizontalSpeed;
 				Y += (float)VerticalSpeed;
-
-				hitbox.X = X;
-				hitbox.Y = Y;
 			}
 
 			public virtual void BeginLogic() { }

@@ -12,18 +12,17 @@ namespace Aventuria
 		protected Entity() {
 			Program.entityList.Add(this);
 
-			//add to depth list
 			//update depth
 				depth = 0;
 
-			//add to new layer
-				if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());	// make new layer if this is the first entity to be added
+			//add to layer
+				if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());
 				Program.layerList[depth].Add(this);
 		}
 
 		//destructor
 		~Entity() {
-			Console.WriteLine($"{this} was properly removed.");
+			Console.WriteLine($"{this} was properly removed.");	//TODO - figure out why the first instance of an entity doesn't get garbage collected; this may not be a problem because it seems to still get removed from the game but maybe this could cause some kinda leak?
 			Destroy(false);
 		}
 

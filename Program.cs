@@ -11,12 +11,7 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
-
 		public static Level currentLevel = new Testing.TestLevel();	//change this for your default level
-
-
-		//we'll probably want to use random at all times anyway
-		public static Random random = new Random();
 
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");
@@ -28,10 +23,10 @@ namespace Aventuria
 				//remove entities marked for deletion
 				for(int i = entityList.Count-1; i>=0; i--) {
 					if(entityList[i].DeleteFlag) {
-						IMethod.DestroyEntity(entityList[i]);
+						IMethod.InternalDestroyEntity(entityList[i]);
 					}
 				}
-				GC.Collect();
+				//GC.Collect(); the garbage collector should automatically be doing this whenever needed I think
 
 				//logic event
 				foreach(Entity e in entityList) { e.BeginLogic(); }
@@ -40,9 +35,7 @@ namespace Aventuria
 				foreach(Entity e in entityList) { e.EndLogic(); }
 
 				View.Update();
-
-				//TODO - depth sorting (?) - idk if we want it at this moment, sorting the list would take more performance
-
+				
 				Raylib.BeginDrawing();
 				Raylib.ClearBackground(Color.RAYWHITE);
 

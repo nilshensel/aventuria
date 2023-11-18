@@ -16,11 +16,13 @@ namespace Aventuria.Testing
 
 		private Color col;
 
+		private Random random = new Random();
+
 		public GenericDepthEntity() {
 			//X = -128 + Program.random.Next(16, 257);
 			Y = -128 + 48 * genDepthNum;
 
-			Depth = Program.random.Next();
+			Depth = random.Next(1, 11);
 
 			id = genDepthNum;
 			genDepthNum++;
@@ -48,10 +50,8 @@ namespace Aventuria.Testing
 
 		public override void OnDraw() {
 			Raylib.DrawRectangle((int)X, (int)Y, 32, 32, col);
-		}
 
-		public override void OnDestroy() {
-			Console.WriteLine(id);
+			Raylib.DrawText($"{Depth}", (int)X + 48, (int)Y, 20, Color.GRAY);
 		}
 	}
 }

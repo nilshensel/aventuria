@@ -19,11 +19,12 @@ namespace Aventuria.Testing
 		}
 
 		public override void OnDraw() {
-			Raylib.DrawCircle((int)X, (int)Y, 2, Color.PINK);
+			Raylib.DrawCircle((int)X, (int)Y, 16, Color.PINK);
 		}
 
-		public override void OnGUI() {
-			Raylib.DrawText(Convert.ToString(Depth), 16, 16, 20, Color.BLACK);
+		public override void BeginGUI() {
+			Raylib.DrawText($"Current Depth: {Depth}", 16, 16, 20, Color.BLACK);
+			Raylib.DrawText("Left click on a\nsquare to change\nthe circle's depth", 16, 64, 20, Color.GRAY);
 		}
 	}
 }

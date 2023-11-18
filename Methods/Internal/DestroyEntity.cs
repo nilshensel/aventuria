@@ -8,7 +8,7 @@ namespace Aventuria.Methods.Internal
 {
 	internal static partial class IMethod {
 
-		internal static void DestroyEntity(Entity e) {
+		internal static void InternalDestroyEntity(Entity e) {
 			if(e.OnDestroyFlag) e.OnDestroy();
 
 			if(Program.entityList.Contains(e)) Program.entityList.Remove(e);

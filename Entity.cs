@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 
 using Aventuria.Methods;
@@ -6,9 +7,26 @@ using Aventuria.Methods;
 namespace Aventuria
 {
 	public class Entity {
+
+		//constructor
 		protected Entity() {
 			Program.entityList.Add(this);
+
+			//add to depth list
+			//update depth
+				depth = 0;
+
+			//add to new layer
+				if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());	// make new layer if this is the first entity to be added
+				Program.layerList[depth].Add(this);
 		}
+
+		//destructor
+		~Entity() {
+			Console.WriteLine($"{this} was properly removed.");
+			Destroy(false);
+		}
+
 
 		//persistency - entities that aren't marked persistent will be removed from the entity list when a new level is loaded.
 		private bool isPersistent = false;
@@ -84,6 +102,24 @@ namespace Aventuria
 		//hitboxes - TODO
 
 		//sprites - TODO
+		private int depth = 0;
+
+		public int Depth {
+			get { return depth; }
+			set {
+				//remove from old layer		// it would probably be good to check if the layer exists first, but if it didn't that meant something would have gone horribly wrong anyway and we probably *want* that to cause an error
+					Program.layerList[depth].Remove(this);
+					if(Program.layerList[depth].Count <= 0) Program.layerList.Remove(depth);	//remove old layer if list is empty
+					
+				//update depth
+					depth = value;
+
+				//add to new layer
+					if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());	// make new layer if this is the first entity to be added
+					Program.layerList[depth].Add(this);
+			}
+		}
+
 
 		//events
 			//logic
@@ -109,10 +145,17 @@ namespace Aventuria
 			public virtual void EndGUI() { }
 
 			//destroy
+			public bool DeleteFlag = false;
+			public bool OnDestroyFlag = true;
+			/// <summary>
+			/// marks an entity for deletion from the game. 
+			/// </summary>
+			/// <param name="runOnDestroy"></param>
 			public void Destroy(bool runOnDestroy = true) {
-				if (runOnDestroy) OnDestroy();
-				Program.entityList.Remove(this);
+				DeleteFlag = true;
+				OnDestroyFlag = runOnDestroy;
 			}
+
 			public virtual void OnDestroy() { }
 	}
 }

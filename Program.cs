@@ -11,7 +11,7 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
-		public static Level currentLevel = new Testing.TestLevel();	//change this for your default level
+		public static Level currentLevel = new Testing.PlayerTestLevel();	//change this for your default level
 
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");

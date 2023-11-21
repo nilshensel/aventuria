@@ -17,19 +17,78 @@ namespace Aventuria
 
     private bool HealUp = true;
 
-    private double movementSpeed = 6;
-    private double dashSpeed = 12;
-    private double dashDuration = 0.2; // make this a time?
+    private double movementSpeed = 4;
+    private double dashSpeed = 20; 
+    private double dashDuration = 0.1;
     private int dashCD = 3;
 
     private DateTime timeOfLastDash; // initialize this?
     private bool dashing = false;
 
+    Projectile[] projectiles;
+    private int maxAmmunition = 100;
+    private double projectileSpeed = 15;
+    int shotCounter = 0;
+
     public Player()
     {
+      // Todo: spawn position 
       IsPersistent = true;
 
-      // Todo: spawn position 
+      // trying some things
+      projectiles = new Projectile[maxAmmunition];
+      for (int i = 0; i < maxAmmunition; i++)
+      {
+        projectiles[i] = new Projectile(200-i*5f,160,0,0); // initialize projectiles
+      }
+    }
+
+    public override void OnLogic()
+    {
+      if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+      {
+        Heal();
+      }
+
+      if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT))
+      {
+        ShootProjectile(); // todo: delay between shots
+      }
+
+      if (dashing)
+      {
+        double dashTimePassed = (DateTime.Now - timeOfLastDash).TotalSeconds;
+
+        if (dashTimePassed > dashDuration) // dash over
+        {
+          Speed = movementSpeed;
+          dashing = false;
+        }
+      }
+      else
+      {
+        int moveDirectionX = (int)Raylib.IsKeyDown(KeyboardKey.KEY_D) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_A);
+        int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
+
+        Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
+
+        if (moveDirection != new Vector2(0, 0)) // player is moving
+        {
+          Speed = movementSpeed;
+
+          Direction = Method.PointDirection(new Vector2(0, 0), moveDirection);
+
+          if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT))
+          {
+            Dash();
+          }
+        }
+        else // player idle
+        {
+          Direction = 0;
+          Speed = 0;
+        }
+      }
     }
 
     private void Dash()
@@ -56,50 +115,21 @@ namespace Aventuria
 
     private void ShootProjectile()
     {
+      // Todo determine mouse angle from player
+      Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
-    }
-
-    public override void OnLogic()
-    {
-      if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+      if (shotCounter >= 100) // no more ammunition
       {
-        Heal();
+        return;
       }
 
-      if (dashing)
-      {
-        double dashTimePassed = (DateTime.Now - timeOfLastDash).TotalSeconds;
+      double projectileDirection = Method.PointDirection(this.Position, mousePos); // angle of player position and cursor position
 
-        if (dashTimePassed > dashDuration) // dash over
-        {
-          Speed = movementSpeed;
-          dashing = false;
-        }
-      }
-      else
-      {
-        int moveDirectionX = (int)Raylib.IsKeyDown(KeyboardKey.KEY_D) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_A);
-        int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
+      projectiles[shotCounter].Speed = projectileSpeed;
+      projectiles[shotCounter].Position = this.Position;
+      projectiles[shotCounter].Direction = projectileDirection;
 
-        Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
-
-        if (moveDirection != new Vector2(0, 0)) // if player is moving
-        {
-          Speed = movementSpeed;
-
-          Direction = Method.PointDirection(new Vector2(0, 0), moveDirection);
-
-          if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT))
-          {
-            Dash();
-          }
-        }
-        else // player idle
-        {
-          Direction = 0;
-          Speed = 0;
-        }
-      }
+      shotCounter++;
     }
 
     public override void OnDraw()

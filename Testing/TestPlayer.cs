@@ -22,6 +22,8 @@ namespace Aventuria.Testing
 
 		public override void OnLogic()
 		{
+			if(Raylib.IsKeyDown(KeyboardKey.KEY_ENTER)) Level.Load(new TestLevel());
+
 			//moving
 			int rl = Raylib.IsKeyDown(KeyboardKey.KEY_D) - Raylib.IsKeyDown(KeyboardKey.KEY_A);
 			int du = Raylib.IsKeyDown(KeyboardKey.KEY_S) - Raylib.IsKeyDown(KeyboardKey.KEY_W);

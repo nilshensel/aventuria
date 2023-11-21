@@ -11,7 +11,7 @@ namespace Aventuria
 			Program.currentLevel.OnEnd();
 			
 			if(Program.entityList.Count > 0) {
-				for(int i=Program.entityList.Count; i>=0; i--) {
+				for(int i=Program.entityList.Count-1; i>=0; i--) {
 					if(!Program.entityList[i].IsPersistent) Program.entityList[i].Destroy();
 				}
 			}

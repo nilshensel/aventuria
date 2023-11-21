@@ -1,7 +1,6 @@
 ﻿using System;
 using Raylib_cs;
 
-using Aventuria.Methods.Internal;
 using Aventuria.Testing;
 
 namespace Aventuria
@@ -11,7 +10,7 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
-		public static Level currentLevel = new Testing.TestLevel();	//change this for your default level
+		public static Level currentLevel = new Testing.TestLevel2();	//change this for your default level
 
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");
@@ -20,15 +19,7 @@ namespace Aventuria
 			Level.Load(currentLevel);
             
 			while(!Raylib.WindowShouldClose()) {
-				//remove entities marked for deletion
-				for(int i = entityList.Count-1; i>=0; i--) {
-					if(entityList[i].DeleteFlag) {
-						IMethod.InternalDestroyEntity(entityList[i]);
-					}
-				}
-
 				List<Entity> copyList = new List<Entity>(entityList);
-				//GC.Collect(); the garbage collector should automatically be doing this whenever needed I think
 
 				//logic event
 				foreach(Entity e in copyList) { e.BeginLogic(); }

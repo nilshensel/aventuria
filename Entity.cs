@@ -12,7 +12,7 @@ namespace Aventuria
 
 		//constructor
 		protected Entity() {
-			Program.entityList.Add(this);
+				Program.entityList.Add(this);
 
 			//update depth
 				depth = 0;
@@ -191,16 +191,19 @@ namespace Aventuria
 
 		#region destroy
 
-			public bool DeleteFlag = false;
-			public bool OnDestroyFlag = true;
-
 			/// <summary>
 			/// marks an entity for deletion from the game. 
 			/// </summary>
 			/// <param name="runOnDestroy"></param>
 			public void Destroy(bool runOnDestroy = true) {
-				DeleteFlag = true;
-				OnDestroyFlag = runOnDestroy;
+				if(runOnDestroy) OnDestroy();
+
+				if(Program.layerList[Depth].Contains(this)) {
+					Program.layerList[Depth].Remove(this);
+					if(Program.layerList[Depth].Count <= 0) Program.layerList.Remove(Depth);
+				}
+
+				if(Program.entityList.Contains(this)) Program.entityList.Remove(this);
 			}
 
 			public virtual void OnDestroy() { }

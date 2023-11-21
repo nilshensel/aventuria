@@ -14,10 +14,8 @@ namespace Aventuria
 		protected Entity() {
 				Program.entityList.Add(this);
 
-			//update depth
-				depth = 0;
-
 			//add to layer
+				depth = 0;
 				if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());
 				Program.layerList[depth].Add(this);
 		}
@@ -163,11 +161,14 @@ namespace Aventuria
 
 			//logic
 			public void InternalLogic() {	//this should not be public probably. I don't know how to make it so a class in a seperate file would be able to access this otherwise though. will have to change this later probably.
+				//update speed	
 				Speed = Math.Max(0, Speed - Friction);
 				
+				//update position
 				X += (float)HorizontalSpeed;
 				Y += (float)VerticalSpeed;
 
+				//update hitbox
 				Hitbox.X = X;
 				Hitbox.Y = Y;
 			}
@@ -186,13 +187,9 @@ namespace Aventuria
 			public virtual void OnGUI() { }
 			public virtual void EndGUI() { }
 
-		#endregion
-
-
-		#region destroy
-
+			//destroy
 			/// <summary>
-			/// marks an entity for deletion from the game. 
+			/// deletes an entity for deletion from the game. 
 			/// </summary>
 			/// <param name="runOnDestroy"></param>
 			public void Destroy(bool runOnDestroy = true) {

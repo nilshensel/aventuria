@@ -26,13 +26,15 @@ namespace Aventuria
 						IMethod.InternalDestroyEntity(entityList[i]);
 					}
 				}
+
+				List<Entity> copyList = new List<Entity>(entityList);
 				//GC.Collect(); the garbage collector should automatically be doing this whenever needed I think
 
 				//logic event
-				foreach(Entity e in entityList) { e.BeginLogic(); }
-				foreach(Entity e in entityList) { e.OnLogic(); }
-				foreach(Entity e in entityList) { e.InternalLogic(); }
-				foreach(Entity e in entityList) { e.EndLogic(); }
+				foreach(Entity e in copyList) { e.BeginLogic(); }
+				foreach(Entity e in copyList) { e.OnLogic(); }
+				foreach(Entity e in copyList) { e.InternalLogic(); }
+				foreach(Entity e in copyList) { e.EndLogic(); }
 
 				View.Update();
 				

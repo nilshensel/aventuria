@@ -39,6 +39,7 @@ namespace Aventuria.Testing
 				break;
 			}
 
+			SetHitbox(32,32,true);
 		}
 
 		public override void OnLogic() {
@@ -52,6 +53,8 @@ namespace Aventuria.Testing
 			Raylib.DrawRectangle((int)X, (int)Y, 32, 32, col);
 
 			Raylib.DrawText($"{Depth}", (int)X + 48, (int)Y, 20, Color.GRAY);
+
+			DrawHitbox();
 		}
 	}
 }

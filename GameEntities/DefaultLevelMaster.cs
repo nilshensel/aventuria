@@ -1,9 +1,9 @@
 ﻿using Raylib_cs;
 using System.Numerics;
 
-namespace Aventuria.Examples
+namespace Aventuria.GameEntities
 {
-    public class DefaultLevel : Entity
+    public class DefaultLevelMaster : Entity
     {
         private static LevelBuilder levelData;
         private int[,] map;
@@ -16,7 +16,7 @@ namespace Aventuria.Examples
         private Tiles Blank;
         private Vector2 origin;
 
-        public DefaultLevel()
+        public DefaultLevelMaster()
         {
             levelData = new LevelBuilder(columns: 50, rows: 50); // Creates a blank array for the tiles
             map = levelData.textureMap;
@@ -29,7 +29,7 @@ namespace Aventuria.Examples
             origin = new Vector2();
             map = GenerateSpecificMap();
             View.SetTargetPosition(View.windowWidth / 2 - wall_left.FrameWidth, View.windowHeight / 2 - wall_left.FrameHeight, true); //Setting coordinate system to the topleft
-            
+
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
@@ -41,7 +41,7 @@ namespace Aventuria.Examples
             levelData.GenerateRectangle(4, 3, 18, 11); // Paths has to be connected to a wall 
             levelData.GenerateRectangle(9, 4, 7, 2);
             levelData.GenerateRectangle(3, 4, 13, 21);
- 
+
             return map;
 
         }

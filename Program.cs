@@ -1,43 +1,50 @@
 ﻿using System;
-using Aventuria.Examples;
 using Raylib_cs;
 
 namespace Aventuria
 {
-	internal static class Program
+	internal static partial class Program
 	{
 		public static List<Entity> entityList = new List<Entity>();
-		public static Level currentLevel = new Examples.ExampleLevel();	//change this for your default level
+		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
+
+		public static Level currentLevel = new GameLevels.Level0(); //change this for your default level
+
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");
 			Raylib.SetTargetFPS(View.targetFPS);
 
-
-            Level.Load(currentLevel);               
+			Level.Load(currentLevel);
+            
 			while(!Raylib.WindowShouldClose()) {
-				List<Entity> listCopy = new List<Entity>(entityList);	//if an entity gets destroyed, it deletes itself from the entity list. that would cause an error during a foreach loop so we use a copy of the list.
+				List<Entity> copyList = new List<Entity>(entityList);
 
-				foreach(Entity e in listCopy) { e.BeginLogic(); }
-				foreach(Entity e in listCopy) { e.OnLogic(); }
-				foreach(Entity e in listCopy) { e.InternalLogic(); }
-				foreach(Entity e in listCopy) { e.EndLogic(); }
+				//logic event
+				foreach(Entity e in copyList) { e.BeginLogic(); }
+				foreach(Entity e in copyList) { e.OnLogic(); }
+				foreach(Entity e in copyList) { e.InternalLogic(); }
+				foreach(Entity e in copyList) { e.EndLogic(); }
 
 				View.Update();
-
-				//TODO - depth sorting (?) - idk if we want it at this moment, sorting the list would take more performance
-
+				
 				Raylib.BeginDrawing();
 				Raylib.ClearBackground(Color.RAYWHITE);
 
+					//draw event
 					Raylib.BeginMode2D(View.Camera);
-						foreach(Entity e in listCopy) { e.BeginDraw(); }
-						foreach(Entity e in listCopy) { e.OnDraw(); }
-						foreach(Entity e in listCopy) { e.EndDraw(); }
+						foreach(List<Entity> layer in layerList.Values) {
+							foreach(Entity e in layer) { e.BeginDraw(); }
+							foreach(Entity e in layer) { e.OnDraw(); }
+							foreach(Entity e in layer) { e.EndDraw(); }
+						}
 					Raylib.EndMode2D();
 
-					foreach(Entity e in listCopy) { e.BeginGUI(); }
-					foreach(Entity e in listCopy) { e.OnGUI(); }
-					foreach(Entity e in listCopy) { e.EndGUI(); }
+					//gui event
+					foreach(List<Entity> layer in layerList.Values) {
+						foreach(Entity e in layer) { e.BeginGUI(); }
+						foreach(Entity e in layer) { e.OnGUI(); }
+						foreach(Entity e in layer) { e.EndGUI(); }
+					}
 
 				Raylib.EndDrawing();
 			}

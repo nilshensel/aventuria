@@ -8,12 +8,12 @@ using Aventuria.Methods;
 
 namespace Aventuria.Examples
 {
-	internal class ExampleLevel : Level {
-
-		public override void OnStart() {
-			Method.EntityCreate(typeof(ExampleEntity), -(int)(View.windowWidth * 0.5) + 16, -(int)(View.windowHeight * 0.5) + 16);
-			//you can alternatively create an entity by using it's constructor
+	internal class ExampleLevel : Level
+	{
+		public override void OnStart()
+		{
+			new DefaultLevel();
+			
 		}
-
 	}
 }

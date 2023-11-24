@@ -12,9 +12,9 @@ namespace Aventuria
 {
   public static class View
   {
-    public static int windowWidth = 640;
+    public static int windowWidth = 1000;
 
-    public static int windowHeight = 360;
+    public static int windowHeight = 1000   ;
 
     public static int targetFPS = 60;
 

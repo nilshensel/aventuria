@@ -1,97 +1,176 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 
+using Raylib_cs;
 using Aventuria.Methods;
+
 
 namespace Aventuria
 {
 	public class Entity {
+
+		//constructor
 		protected Entity() {
-			Program.entityList.Add(this);
+				Program.entityList.Add(this);
+
+			//add to layer
+				depth = 0;
+				if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());
+				Program.layerList[depth].Add(this);
 		}
 
-		//persistency - entities that aren't marked persistent will be removed from the entity list when a new level is loaded.
-		private bool isPersistent = false;
-		public bool IsPersistent {
-			get { return isPersistent; }
-			set { isPersistent = value; }
-		}
-
-
-		//position
-		private Vector2 position = new Vector2();
-		public Vector2 Position {
-			get { return position; }
-			set { position = value; }
-		}
-		public float X {
-			get { return position.X; }
-			set { position.X = value; }
-		}
-		public float Y {
-			get { return position.Y; }
-			set { position.Y = value; }
+		//destructor
+		~Entity() {
+			Console.WriteLine($"{this} was properly removed.");	//TODO - figure out why the first instance of an entity doesn't get garbage collected; this may not be a problem because it seems to still get removed from the game but maybe this could cause some kinda leak?
+			Destroy(false);
 		}
 
 
-		//movement
-		private double speed = 0;
-		private double horizontalSpeed = 0;
-		private double verticalSpeed = 0;
-		private double direction = 0;
-		private double friction = 0;
-		public double Speed {
-			get { return speed; }
-			set {
-				speed = value;
+		/// <summary>
+		/// Persistency - entities that aren't marked persistent will be removed from the entity list when a new level is loaded.
+		/// </summary>
+		public bool IsPersistent = false;
 
-				horizontalSpeed = Method.LengthDirectionX(speed, direction);
-				verticalSpeed = Method.LengthDirectionY(speed, direction);
+
+		#region position
+
+			public Vector2 Position = new Vector2();
+			public float X {
+				get => Position.X;
+				set => Position.X = value;
 			}
-		}
-		public double HorizontalSpeed {
-			get { return horizontalSpeed; }
-			set {
-				horizontalSpeed = value;
-				speed = Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);	//I think this is correct? contact me if ou get issues from this
-				direction = Method.PointDirection(0,0,horizontalSpeed,verticalSpeed);
+			public float Y {
+				get => Position.Y;
+				set => Position.Y = value;
 			}
-		}
-		public double VerticalSpeed {
-			get { return verticalSpeed; }
-			set {
-				verticalSpeed = value;
-				speed = Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);
-				direction = Method.PointDirection(0,0,horizontalSpeed,verticalSpeed);
+
+		#endregion
+
+
+		#region movement
+
+			private double speed = 0;
+			private double horizontalSpeed = 0;
+			private double verticalSpeed = 0;
+			private double direction = 0;
+
+			public double Friction = 0;
+
+			public double Speed {
+				get { return speed; }
+				set {
+					speed = value;
+
+					horizontalSpeed = Method.LengthDirectionX(speed, direction);
+					verticalSpeed = Method.LengthDirectionY(speed, direction);
+				}
 			}
-		}
-		public double Direction {
-			get { return direction; }
-			set { 
-				direction = value % 360; 
+			public double HorizontalSpeed {
+				get { return horizontalSpeed; }
+				set {
+					horizontalSpeed = value;
+					speed = Method.PointDistance(Position.X, Position.Y, Position.X + horizontalSpeed, Position.Y + verticalSpeed);	//I think this is correct? contact me if ou get issues from this
+					direction = Method.PointDirection(0,0,horizontalSpeed,verticalSpeed);
+				}
+			}
+			public double VerticalSpeed {
+				get { return verticalSpeed; }
+				set {
+					verticalSpeed = value;
+					speed = Method.PointDistance(Position.X, Position.Y, Position.X + horizontalSpeed, Position.Y + verticalSpeed);
+					direction = Method.PointDirection(0,0,horizontalSpeed,verticalSpeed);
+				}
+			}
+			public double Direction {
+				get { return direction; }
+				set { 
+					direction = value % 360; 
 				
-				horizontalSpeed = Method.LengthDirectionX(speed, direction);
-				verticalSpeed = Method.LengthDirectionY(speed, direction);
+					horizontalSpeed = Method.LengthDirectionX(speed, direction);
+					verticalSpeed = Method.LengthDirectionY(speed, direction);
 
-				speed = Method.PointDistance(position.X, position.Y, position.X + horizontalSpeed, position.Y + verticalSpeed);
+					speed = Method.PointDistance(Position.X, Position.Y, Position.X + horizontalSpeed, Position.Y + verticalSpeed);
+				}
 			}
-		}
-		public double Friction {
-			get { return friction; }
-			set { friction = value; }
-		}
 
-		//hitboxes - TODO
+		#endregion
 
-		//sprites - TODO
 
-		//events
+		#region hiboxes
+			
+			public Rectangle Hitbox = new Rectangle(0, 0, 0, 0);
+			public bool HitboxEnabled = false;
+
+			public float HitboxLeft { get => Hitbox.X - Hitbox.Width/2; }
+			public float HitboxTop { get => Hitbox.Y - Hitbox.Height/2; }
+			public float HitboxRight { get => Hitbox.X + Hitbox.Width/2; }
+			public float HitboxBottom { get => Hitbox.Y + Hitbox.Height/2; }
+			
+			/// <summary>
+			/// sets an entity's hitbox width and height.
+			/// <para>optional argument sets whether the hitbox is enabled or disabled</para>
+			/// </summary>
+			/// <param name="width"></param>
+			/// <param name="height"></param>
+			/// <param name="hitboxEnabled"></param>
+			public void SetHitbox(float width, float height, bool? hitboxEnabled = null) {
+				Hitbox.Width = width;
+				Hitbox.Height = height;
+
+				if(hitboxEnabled != null) HitboxEnabled = (bool)hitboxEnabled;
+			}
+
+			/// <summary>
+			/// draws an entity's hitbox
+			/// </summary>
+			public void DrawHitbox() {	
+				Raylib.DrawRectangleLines((int)(Hitbox.X)-1, (int)(Hitbox.Y)-1, (int)Hitbox.Width+1, (int)Hitbox.Height+1, HitboxEnabled ? Color.BLUE : Color.RED);
+			}
+
+		#endregion
+
+
+		#region visuals
+			
+			//sprites - TODO
+
+			//depth
+			private int depth = 0;
+
+			public int Depth {
+				get { return depth; }
+				set {
+					//remove from old layer		// it would probably be good to check if the layer exists first, but if it didn't that meant something would have gone horribly wrong anyway and we probably *want* that to cause an error
+						Program.layerList[depth].Remove(this);
+						if(Program.layerList[depth].Count <= 0) Program.layerList.Remove(depth);	//remove old layer if list is empty
+					
+					//update depth
+						depth = value;
+
+					//add to new layer
+						if(!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());	// make new layer if this is the first entity to be added
+						Program.layerList[depth].Add(this);
+				}
+			}
+
+		#endregion
+
+
+		#region events
+
 			//logic
-			public void InternalLogic() {	//this should not be public probably. I don't know how to make it so a class in a seperate file would be able to access this otherwise though. will have to change this later.
+			public void InternalLogic() {	//this should not be public probably. I don't know how to make it so a class in a seperate file would be able to access this otherwise though. will have to change this later probably.
+				//update speed	
 				Speed = Math.Max(0, Speed - Friction);
 				
+				//update position
 				X += (float)HorizontalSpeed;
 				Y += (float)VerticalSpeed;
+
+				//update hitbox
+				Hitbox.X = X;
+				Hitbox.Y = Y;
 			}
 
 			public virtual void BeginLogic() { }
@@ -100,7 +179,7 @@ namespace Aventuria
 
 			//draw
 			public virtual void BeginDraw() { }
-			public virtual void OnDraw() { }
+			public virtual void OnDraw() { Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLUE); }
 			public virtual void EndDraw() { }
 
 			//GUI
@@ -109,10 +188,23 @@ namespace Aventuria
 			public virtual void EndGUI() { }
 
 			//destroy
+			/// <summary>
+			/// deletes an entity for deletion from the game. 
+			/// </summary>
+			/// <param name="runOnDestroy"></param>
 			public void Destroy(bool runOnDestroy = true) {
-				if (runOnDestroy) OnDestroy();
-				Program.entityList.Remove(this);
+				if(runOnDestroy) OnDestroy();
+
+				if(Program.layerList[Depth].Contains(this)) {
+					Program.layerList[Depth].Remove(this);
+					if(Program.layerList[Depth].Count <= 0) Program.layerList.Remove(Depth);
+				}
+
+				if(Program.entityList.Contains(this)) Program.entityList.Remove(this);
 			}
+
 			public virtual void OnDestroy() { }
+
+		#endregion
 	}
 }

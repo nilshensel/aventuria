@@ -1,8 +1,6 @@
 ﻿using System;
 using Raylib_cs;
 
-using Aventuria.Testing;
-
 namespace Aventuria
 {
 	internal static partial class Program
@@ -10,7 +8,7 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
-		public static Level currentLevel = new Testing.TestLevel2();	//change this for your default level
+		public static Level currentLevel = null; //change this for your default level
 
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");

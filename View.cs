@@ -12,17 +12,17 @@ namespace Aventuria
 {
   public static class View
   {
-    public static int windowWidth = 640;
+    public static int windowWidth = 1000;
 
-    public static int windowHeight = 360;
+    public static int windowHeight = 1000   ;
 
     public static int targetFPS = 60;
 
     public static float delay;
 
-    private static float targetX;	//maybe target X and Y should be a point with fields to access the values?
+    public static float targetX;	//maybe target X and Y should be a point with fields to access the values?
 
-    private static float targetY;	//target x and y should only be changed using SetTargetPosition (outside of the view class), setting these to private
+    public static float targetY;	//target x and y should only be changed using SetTargetPosition (outside of the view class), setting these to private
 
     public static Entity? followEntity;
 

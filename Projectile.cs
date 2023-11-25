@@ -12,17 +12,22 @@ namespace Aventuria
 {
   internal class Projectile : Entity
   {
+    int lifeTimer = 600;
     public Projectile(float X, float Y, double Direction, double Speed)
     {
+      SetHitbox(6, 6, true);
+
+      // todo: fix x, y
       this.X = X;
       this.Y = Y;
       this.Direction = Direction;
       this.Speed = Speed;
     }
 
-    public override void OnDraw()
+    public override void OnLogic()
     {
-      Raylib.DrawCircle((int)this.X, (int)this.Y, 2, Color.BLACK);
+      if (lifeTimer > 0) lifeTimer--;
+      else Destroy();
     }
   }
 }

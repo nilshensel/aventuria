@@ -12,73 +12,87 @@ namespace Aventuria
 {
   internal class Player : Entity
   {
-    private double currentHP = 170;
-    private double maxHP = 200;
+    double currentHP;
+    double maxHP;
+    double movementSpeed;
+    double dashSpeed;
+    double dashDuration;
+    double projSpeed; 
+    int dashCooldown;
+    int shotCooldown;
 
-    private bool HealUp = true;
+    bool dashing = false;
+    bool healUp = true;
+    int dashDurationCounter = 0;
+    int remainingShotCooldown = 0;
+    int remainingDashCooldown = 0; 
+    int healAmount = 50;
 
-    private double movementSpeed = 4;
-    private double dashSpeed = 20; 
-    private double dashDuration = 0.1;
-    private int dashCD = 3;
+    // todo properties for the items
 
-    private DateTime timeOfLastDash; // initialize this?
-    private bool dashing = false;
-
-    Projectile[] projectiles;
-    private int maxAmmunition = 100;
-    private double projectileSpeed = 15;
-    int shotCounter = 0;
-
-    public Player()
+    public Player(int X = 0, int Y = 0, int width = 30, int height = 30, 
+                  double movementSpeed = 5, int dashSpeed = 15, int dashDuration = 10, double projSpeed = 20,
+                  int shotCooldown = 12, int dashCooldown=120, int currentHP=150, int maxHP=200)
     {
-      // Todo: spawn position 
+      SetHitbox(width, height, true);
       IsPersistent = true;
+      Friction = 0;
 
-      // trying some things
-      projectiles = new Projectile[maxAmmunition];
-      for (int i = 0; i < maxAmmunition; i++)
-      {
-        projectiles[i] = new Projectile(200-i*5f,160,0,0); // initialize projectiles
-      }
+      // Todo: fix spawn position 
+      this.X = X;
+      this.Y = Y;
+      this.movementSpeed = movementSpeed;
+      this.dashSpeed = dashSpeed;
+      this.dashDuration = dashDuration;
+      this.projSpeed = projSpeed;
+      this.shotCooldown = shotCooldown;
+      this.dashCooldown = dashCooldown;
+      this.currentHP = currentHP;
+      this.maxHP = maxHP;
+      this.dashSpeed = dashSpeed;
     }
 
     public override void OnLogic()
     {
+
+      if (remainingShotCooldown > 0) remainingShotCooldown--;
+      if (remainingDashCooldown > 0) remainingDashCooldown--;
+
       if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
       {
         Heal();
       }
 
-      if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT))
+      if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0)
       {
-        ShootProjectile(); // todo: delay between shots
+        ShootProjectile();
       }
 
       if (dashing)
       {
-        double dashTimePassed = (DateTime.Now - timeOfLastDash).TotalSeconds;
+        dashDurationCounter++;
 
-        if (dashTimePassed > dashDuration) // dash over
+        if (dashDurationCounter >= dashDuration) // dash over
         {
           Speed = movementSpeed;
           dashing = false;
+          dashDurationCounter = 0;
         }
       }
-      else
+      else 
       {
         int moveDirectionX = (int)Raylib.IsKeyDown(KeyboardKey.KEY_D) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_A);
         int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
 
         Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
 
-        if (moveDirection != new Vector2(0, 0)) // player is moving
+        if (moveDirection != Vector2.Zero) // player is moving
         {
           Speed = movementSpeed;
 
-          Direction = Method.PointDirection(new Vector2(0, 0), moveDirection);
+          Direction = Method.PointDirection(Vector2.Zero, moveDirection);
 
-          if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT))
+          if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
           {
             Dash();
           }
@@ -93,11 +107,9 @@ namespace Aventuria
 
     private void Dash()
     {
-      bool dashUp = (DateTime.Now - timeOfLastDash).TotalSeconds > dashCD;
-
-      if (Speed > 0 && dashUp) // Dash into current direction. Only while already moving and dash not on CD.
+      if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
       {
-        timeOfLastDash = DateTime.Now;
+        remainingDashCooldown = dashCooldown;
         dashing = true;
         Speed = dashSpeed;
       }
@@ -105,44 +117,22 @@ namespace Aventuria
 
     private void Heal()
     {
-      if (HealUp && currentHP < maxHP)
+      if (healUp && currentHP < maxHP)
       {
-        double heal = 50;
-        currentHP = currentHP + heal - (currentHP + heal) % maxHP; // heal up to full hp
-        HealUp = false;
+        currentHP = currentHP + healAmount - (currentHP + healAmount) % maxHP; // heal up to full hp
+        healUp = false;
       }
     }
 
     private void ShootProjectile()
     {
-      // Todo determine mouse angle from player
       Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-      if (shotCounter >= 100) // no more ammunition
-      {
-        return;
-      }
 
       double projectileDirection = Method.PointDirection(this.Position, mousePos); // angle of player position and cursor position
 
-      projectiles[shotCounter].Speed = projectileSpeed;
-      projectiles[shotCounter].Position = this.Position;
-      projectiles[shotCounter].Direction = projectileDirection;
+      Projectile p = new(X+12, Y+12, projectileDirection, projSpeed);
 
-      shotCounter++;
-    }
-
-    public override void OnDraw()
-    {
-
-      double cd = Math.Round((dashCD - (DateTime.Now - timeOfLastDash).TotalSeconds), 0);
-      if (cd <= 0) cd = 0;
-
-      // Player graphic for now
-      Raylib.DrawRectangle((int)this.X, (int)this.Y, 20, 20, Color.RED);
-
-      Raylib.DrawText("Dash (Right Click) CD: " + cd + "\nHeal Up (E): " + HealUp + "\nHP: " + currentHP + " / " + maxHP + "\nX: " + Math.Round(X, 1) + "\nY: " + Math.Round(Y, 1) + "\nDirection: " + Direction, -300, -160, 20, Color.BLACK);
-
+      remainingShotCooldown = shotCooldown;
     }
   }
 }

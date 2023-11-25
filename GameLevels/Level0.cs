@@ -14,6 +14,7 @@ namespace Aventuria.GameLevels
         {
             new GameEntities.DefaultLevelMaster();
 
+            Player player = new Player();
         }
     }
 }

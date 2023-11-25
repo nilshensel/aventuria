@@ -31,7 +31,7 @@ namespace Aventuria.Enemies
 
         public override void attack()
         {
-
+            SkeletonWizardProjectile projectile = new SkeletonWizardProjectile(X, Y);
         }
 
         public override void OnDraw()

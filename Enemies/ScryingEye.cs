@@ -27,7 +27,7 @@ namespace Aventuria.Enemies
 
         public override void attack()
         {
-
+            ScryingEyeProjectile projectile = new ScryingEyeProjectile(X, Y);
         }
 
         public override void OnDraw()

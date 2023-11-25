@@ -8,7 +8,7 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
-		public static Level currentLevel = new GameLevels.Level0(); //change this for your default level
+		public static Level currentLevel = new GameLevels.Level1(); //change this for your default level
 
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");
@@ -28,7 +28,7 @@ namespace Aventuria
 				View.Update();
 				
 				Raylib.BeginDrawing();
-				Raylib.ClearBackground(Color.RAYWHITE);
+				Raylib.ClearBackground(Color.BLACK);
 
 					//draw event
 					Raylib.BeginMode2D(View.Camera);

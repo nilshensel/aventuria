@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 using Raylib_cs;
 using Aventuria.Methods;
 
-namespace Aventuria
+namespace Aventuria.Enemies
 {
     internal class Enemy : Entity
     {
         public Enemy() : base()
         {
-             
+
         }
 
         private double maxHP;
@@ -22,28 +22,33 @@ namespace Aventuria
 
         public double MaxHP
         {
-            get { return MaxHP; }
-            set { MaxHP = value; }
+            get { return maxHP; }
+            set { maxHP = value; }
         }
 
         public double CurrentHP
         {
-            get { return CurrentHP; }
-            set { CurrentHP = value; }
+            get { return currentHP; }
+            set { currentHP = value; }
         }
 
         public int AttackCD
         {
             get { return attackCD; }
-            set { AttackCD = value; }
+            set { attackCD = value; }
         }
+
+        public virtual void move() { }
 
         public virtual void attack() { }
 
-        public virtual void takeDamage() { }
-
-        /*
-        public virtual void heal() { }
-        */
+        public void takeDamage(double amount)
+        {
+            CurrentHP -= amount;
+            if (CurrentHP <= 0)
+            {
+                Destroy();
+            }
+        }
     }
 }

@@ -23,23 +23,25 @@ namespace Aventuria
         {
             Columns = columns;
             Rows = rows;
+            string aventuriaDirectory = Directory.GetCurrentDirectory(); //looking for individuall directory
+            int levelsToGoUp = 3; // Define how many levels to go up
 
-            FloorTextures = new Tiles[] // Loads tiles form repository
+            for (int i = 0; i < levelsToGoUp; i++) // has to back down the paths
             {
-                new Tiles(@"Objects\floor_1.png"),
-                new Tiles(@"Objects\floor_2.png"),
-                new Tiles(@"Objects\floor_3.png"),
-                new Tiles(@"Objects\floor_4.png"),
-                new Tiles(@"Objects\floor_5.png"),
-                new Tiles(@"Objects\floor_6.png"),
-                new Tiles(@"Objects\floor_7.png"),
-                new Tiles(@"Objects\floor_8.png"),
-            };
+                aventuriaDirectory = Directory.GetParent(aventuriaDirectory).FullName;
+            }
 
-            WallLeft = new Tiles(@"Objects\wall_edge_mid_left.png");
-            WallRight = new Tiles(@"Objects\wall_edge_mid_right.png");
-            WallUpDown = new Tiles(@"Objects\wall_left.png");
+            int numberOfFloors = 8;
+            FloorTextures = new Tiles[numberOfFloors]; // loading floors
 
+            for (int i = 0; i < numberOfFloors; i++)
+            {
+                FloorTextures[i] = new Tiles(aventuriaDirectory + @"\Objects\floor_" + (i + 1) + ".png");
+            }
+
+            WallLeft = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_left.png");
+            WallRight = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_right.png");
+            WallUpDown = new Tiles(aventuriaDirectory + @"\Objects\wall_left.png");
             textureMap = GenerateBlankMap();
 
         }

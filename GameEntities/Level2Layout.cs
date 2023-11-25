@@ -8,7 +8,11 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
+<<<<<<<< HEAD:GameEntities/Level2Layout.cs
     internal class Level2Layout : Entity
+========
+    public class Level1Layout : Entity
+>>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
     {
         private static LevelBuilder levelData;
         private int[,] map;
@@ -16,13 +20,21 @@ namespace Aventuria.GameEntities
         private int rows;
         private Tiles wall_left;
         private Tiles wall_right;
+<<<<<<<< HEAD:GameEntities/Level2Layout.cs
         private Tiles wall_top;
+========
+        private Tiles wall_up_down;
+>>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
         private Tiles wall_down;
         private Tiles[] floorTextures;
-        private Tiles Blank;
+
         private Vector2 origin;
 
+<<<<<<<< HEAD:GameEntities/Level2Layout.cs
         public Level2Layout()
+========
+        public Level1Layout()
+>>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
         {
             levelData = new LevelBuilder(columns: 50, rows: 50); // Creates a blank array for the tiles
             map = levelData.textureMap;
@@ -30,8 +42,12 @@ namespace Aventuria.GameEntities
             rows = levelData.Rows;
             wall_left = levelData.WallLeft;
             wall_right = levelData.WallRight;
+<<<<<<<< HEAD:GameEntities/Level2Layout.cs
             wall_top = levelData.WallTop;
             wall_down = levelData.WallDown;
+========
+            wall_up_down = levelData.WallTop;
+>>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
             floorTextures = levelData.FloorTextures;
             origin = new Vector2();
             map = GenerateSpecificMap();
@@ -81,7 +97,15 @@ namespace Aventuria.GameEntities
                     {
                         Raylib.DrawTexturePro(wall_top.tile, wall_top.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
                     }
+<<<<<<<< HEAD:GameEntities/Level2Layout.cs
                     else if (map[y, x] == 4) // Render wall texture on the right edge
+========
+                    else if (map[y, x] == 0) // Render wall texture on the right edge
+                    {
+                        Raylib.DrawTexturePro(wall_down.tile, wall_up_down.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+                    }
+                    else if (map[y, x] != 9) // Render random floor according to the pattern 
+>>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
                     {
                         Raylib.DrawTexturePro(wall_down.tile, wall_top.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
                     }

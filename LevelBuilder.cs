@@ -13,7 +13,8 @@ namespace Aventuria
         public Tiles[] FloorTextures { get; private set; }
         public Tiles WallLeft { get; private set; }
         public Tiles WallRight { get; private set; }
-        public Tiles WallUpDown { get; private set; }
+        public Tiles WallTop { get; private set; }
+        public Tiles WallDown { get; private set; }
         public int[,] textureMap { get; private set; }
 
         public int Columns { get; private set; }
@@ -31,7 +32,7 @@ namespace Aventuria
                 aventuriaDirectory = Directory.GetParent(aventuriaDirectory).FullName;
             }
 
-            int numberOfFloors = 8;
+            int numberOfFloors = 4;
             FloorTextures = new Tiles[numberOfFloors]; // loading floors
 
             for (int i = 0; i < numberOfFloors; i++)
@@ -39,9 +40,10 @@ namespace Aventuria
                 FloorTextures[i] = new Tiles(aventuriaDirectory + @"\Objects\floor_" + (i + 1) + ".png");
             }
 
-            WallLeft = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_left.png");
-            WallRight = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_right.png");
-            WallUpDown = new Tiles(aventuriaDirectory + @"\Objects\wall_left.png");
+            WallLeft = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_tshape_left.png");
+            WallRight = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_tshape_right.png");
+            WallTop = new Tiles(aventuriaDirectory + @"\Objects\wall_top.png");
+            WallDown = new Tiles(aventuriaDirectory + @"\Objects\wall_bottom.png");
             textureMap = GenerateBlankMap();
 
         }
@@ -55,7 +57,7 @@ namespace Aventuria
             {
                 for (int x = 0; x <= Rows; x++)
                 {
-                    textureMap[x, y] = 9; // Array gets filled with 9 / 9 stands for blank
+                    textureMap[x, y] = 0; // Array gets filled with 9 / 9 stands for blank
                 }
             }
 
@@ -69,26 +71,33 @@ namespace Aventuria
             {
                 for (int x = startX; x < startX + columns; x++)
                 {
-                    if (textureMap[y, x] == 0 || textureMap[y, x] == 1 || textureMap[y, x] == 2) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
+                    if (textureMap[y, x] == 1 || textureMap[y, x] == 2 || textureMap[y, x] == 3 || textureMap[y, x] == 4) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
                     {
-                        { textureMap[y, x] = random.Next(3, 6); } 
+                        { textureMap[y, x] = random.Next(5, 8); } 
                     }
                     else if (x == startX) // Left border
                     {
-                        textureMap[y, x] = 2;
+                        textureMap[y, x] = 1;
                     }
                     else if (x == startX + columns - 1) // Right border
                     {
-                        textureMap[y, x] = 1;
+                        textureMap[y, x] = 2;
                     }
-                    else if (y == startY || y == startY + rows - 1) // Top and bottom borders
+                    else if (y == startY ) // Top and bottom borders
                     {
-                        textureMap[y, x] = 0;
+                        textureMap[y, x] = 3;
+                        
+                    }
+                    else if ( y == startY + rows - 1) // Top and bottom borders
+                    {
+                        textureMap[y, x] = 4;
+
                     }
                     else
                     {
-                        textureMap[y, x] = random.Next(3, 6); //Floor
+                        textureMap[y, x] = random.Next(5, 8); //Floor
                     }
+
                 }
             }
             return textureMap;

@@ -8,11 +8,11 @@ using Aventuria.Methods;
 
 namespace Aventuria.GameLevels
 {
-    internal class Level0 : Level
+    internal class Level1 : Level
     {
         public override void OnStart()
         {
-            new GameEntities.DefaultLevelMaster();
+            new GameEntities.Level2Layout();
 
         }
     }

@@ -19,16 +19,10 @@ namespace Aventuria.GameEntities
         private Tiles wall_right_addon;
         private Tiles wall_top_addon;
         private Tiles wall_down_addon;
-
         private Tiles[] floorTextures;
         private Tiles Blank;
         private Vector2 origin;
-
-<<<<<<<< HEAD:GameEntities/Level2Layout.cs
-        public Level2Layout()
-========
         public Level1Layout()
->>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
         {
             levelData = new LevelBuilder(columns: 60, rows: 60); // Creates a blank array for the tiles
             map = levelData.textureMap;
@@ -55,14 +49,21 @@ namespace Aventuria.GameEntities
             levelData.GenerateRectangle(4, 3, 18, 11); // Paths has to be connected to a wall 
             levelData.GenerateRectangle(8, 4, 8, 2);
             levelData.GenerateRectangle(3, 4, 13, 21);
-
+            for (int i = 0; i < rows; i++)
+            {
+                for (int j = 0; j < columns; j++)
+                {
+                    Console.Write(map[i, j] + " ");
+                }
+                Console.WriteLine();
+            }
             return map;
 
         }
         public int[,] GetMap()
-                {
+        {
             return map;
-            }
+        }
 
         public LevelBuilder GetLevelBuilderInstance()
         {
@@ -82,26 +83,24 @@ namespace Aventuria.GameEntities
                         Raylib.DrawTexturePro(wall.tile, wall.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
 
                         if (map[y, x] == 2) // Render wall texture on the right
-                    {
+                        {
                             Raylib.DrawTexturePro(wall_right_addon.tile, wall_right_addon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                    }
+                        }
                         else if (map[y, x] == 1) // Render wall texture on the left
-                    {
-                            Raylib.DrawTexturePro(wall_left_addon.tile, wall_top_addon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                    }
+                        {
+                            Raylib.DrawTexturePro(wall_left_addon.tile, wall_left_addon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+                        }
                         if (map[y, x] == 1 && map[y, x + 1] == 3 && map[y + 1, x] == 1 || map[y, x] == 2 && map[y, x - 1] == 3 && map[y + 1, x] == 2 || map[y, x] == 3)
-                    {
+                        {
                             Raylib.DrawTexturePro(wall_top_addon.tile, wall_top_addon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                    }
+                        }
                         else if (map[y, x] == 4 || map[y, x] == 1 && map[y, x + 1] == 4 && map[y - 1, x] == 1 || map[y, x] == 2 && map[y, x - 1] == 4 && map[y - 1, x] == 2) // Render wall texture on the bottom
-                    {
+                        {
                             Raylib.DrawTexturePro(wall_down_addon.tile, wall_top_addon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
 
-                    }
-                    else if (map[y, x] != 9) // Render random floor according to the pattern 
->>>>>>>> 019b1c22c7ffd7a6ae4f524a42bb5642e230f492:GameEntities/Level1Layout.cs
-                    {
-                        Raylib.DrawTexturePro(wall_down.tile, wall_top.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+                        }
+                        
+                        
                     }
                     else if (map[y, x] == 5 || map[y, x] == 6 || map[y, x] == 7 || map[y, x] == 8 || map[y, x] == 9) // Render random floor according to the pattern 
                     {
@@ -114,3 +113,4 @@ namespace Aventuria.GameEntities
         }
     }
 }
+

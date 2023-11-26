@@ -11,20 +11,19 @@ namespace Aventuria.Enemies
 {
     internal class GobliinBomb : Enemy
     {
-        public GobliinBomb() : base()
+        public GobliinBomb(float x, float y) : base()
         {
-            this.MaxHP = 200;
+            this.X = x;
+            this.Y = y;
+            SetHitbox(32, 32, true);
+
+            this.MaxHP = 150;
             this.CurrentHP = MaxHP;
             this.AttackCD = 60;
-
-            this.X = 20;
-            this.Y = 5;
-            SetHitbox(20, 20, true);
         }
 
         public override void move()
         {
-
         }
 
         public override void attack()
@@ -35,7 +34,7 @@ namespace Aventuria.Enemies
 
         public override void OnDraw()
         {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLUE);
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.YELLOW);
         }
 
         public override void OnLogic()

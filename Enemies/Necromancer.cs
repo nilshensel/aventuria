@@ -11,22 +11,22 @@ namespace Aventuria.Enemies
 {
     internal class Necromancer : Enemy
     {
-        public Necromancer() : base()
+        public Necromancer(float x, float y) : base()
         {
+            this.X = x;
+            this.Y = y;
+            SetHitbox(64, 64, true);
+
             this.MaxHP = 500;
             this.CurrentHP = MaxHP;
-            this.AttackCD = 60;
-
-            this.X = 5;
-            this.Y = 5;
-            SetHitbox(20, 20, true);
+            this.AttackCD = 120;
         }
 
         private int CDCounter = 0;
 
         public override void move()
         {
-            
+
         }
 
         public override void attack()
@@ -43,7 +43,7 @@ namespace Aventuria.Enemies
 
         public override void OnDraw()
         {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLUE);
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.RED);
         }
 
         public override void OnLogic()

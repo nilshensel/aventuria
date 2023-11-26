@@ -11,19 +11,19 @@ namespace Aventuria.Enemies
 {
     internal class ScryingEye : Enemy
     {
-        public ScryingEye() : base()
+        public ScryingEye(float x, float y) : base()
         {
-            this.MaxHP = 200;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 60;
+            this.X = x;
+            this.Y = y;
+            SetHitbox(48, 48, true);
 
-            this.X = 10;
-            this.Y = 5;
-            SetHitbox(20, 20, true);
+            this.MaxHP = 250;
+            this.CurrentHP = MaxHP;
+            this.AttackCD = 180;
         }
 
         private int CDCounter = 0;
-        private bool active;
+        private bool active = false;
 
         public override void attack()
         {

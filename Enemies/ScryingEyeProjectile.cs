@@ -15,12 +15,27 @@ namespace Aventuria.Enemies
         {
             this.X = x;
             this.Y = y;
+            SetHitbox(4, 4, false);
+        }
+
+        private int lifetime = 300;
+        private int time = 0;
+
+        public override void OnDraw()
+        {
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLACK);
         }
 
         public override void OnLogic()
         {
-            //...
-            Destroy();
+            if(time < lifetime)
+            {
+                time++;
+            }
+            else
+            {
+                Destroy();
+            }
         }
 
     }

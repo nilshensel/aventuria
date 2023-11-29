@@ -12,9 +12,7 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            GameEntities.Level1Layout level1layout = new GameEntities.Level1Layout();
-            new GameEntities.HoleObsticle(level1layout);
-
+            new GameEntities.Level1Layout();
         }
     }
 }

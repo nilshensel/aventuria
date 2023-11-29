@@ -16,11 +16,8 @@ namespace Aventuria
         public Tiles WallRightAddon { get; private set; }
         public Tiles WallTopAddon { get; private set; }
         public Tiles WallDownAddon { get; private set; }
-        public Tiles Edge { get;private set; }
-        public Tiles WallLeft { get; private set; }
-        public Tiles WallRight { get; private set; }
-        public Tiles WallTop { get; private set; }
-        public Tiles WallDown { get; private set; }
+        public Tiles[] Obsticles { get;private set; }
+
         public int[,] textureMap { get; private set; }
 
         public int Columns { get; private set; }
@@ -30,32 +27,22 @@ namespace Aventuria
         {
             Columns = columns;
             Rows = rows;
-            string aventuriaDirectory = Directory.GetCurrentDirectory(); //looking for individuall directory
-            int levelsToGoUp = 3; // Define how many levels to go up
-
-            for (int i = 0; i < levelsToGoUp; i++) // has to back down the paths
-            {
-                aventuriaDirectory = Directory.GetParent(aventuriaDirectory).FullName;
-            }
-
             int numberOfFloors = 4;
             FloorTextures = new Tiles[numberOfFloors]; // loading floors
 
             for (int i = 0; i < numberOfFloors; i++)
             {
-                FloorTextures[i] = new Tiles(aventuriaDirectory + @"\Objects\floor_" + (i + 1) + ".png");
+                FloorTextures[i] = new Tiles(@"\Objects\floor_" + (i + 1) + ".png");
             }
-            Wall = new Tiles(aventuriaDirectory + @"\Objects\wall_left.png");
-            WallLeftAddon = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_left.png");
-            WallRightAddon = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_right.png");
-            WallTopAddon = new Tiles(aventuriaDirectory + @"\Objects\wall_top_addon.png");
-            WallDownAddon = new Tiles(aventuriaDirectory + @"\Objects\wall_bottom_addon.png");
-            Edge = new Tiles(aventuriaDirectory + @"\Objects\edge_down.png");
+            Obsticles = new Tiles[2];
+            Obsticles[0] = new Tiles(@"\Objects\edge_down.png");
+            Obsticles[1] = new Tiles ( @"\Objects\wall_hole_1.png");
 
-            WallLeft = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_tshape_left.png");
-            WallRight = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_tshape_right.png");
-            WallTop = new Tiles(aventuriaDirectory + @"\Objects\wall_top.png");
-            WallDown = new Tiles(aventuriaDirectory + @"\Objects\wall_bottom.png");
+            Wall = new Tiles( @"\Objects\wall_left.png");
+            WallLeftAddon = new Tiles(@"\Objects\wall_edge_mid_left.png");
+            WallRightAddon = new Tiles(@"\Objects\wall_edge_mid_right.png");
+            WallTopAddon = new Tiles(@"\Objects\wall_top_addon.png");
+            WallDownAddon = new Tiles(@"\Objects\wall_bottom_addon.png");
             textureMap = GenerateBlankMap();
 
         }
@@ -86,13 +73,23 @@ namespace Aventuria
             {
                 for (int x = startX; x < startX + columns; x++)
                 {
-                    if (textureMap[y, x] == 1 || textureMap[y, x] == 2 || textureMap[y, x] == 3 || textureMap[y, x] == 4) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
+                    if (textureMap[y, x] <= 4 && !(textureMap[y, x] == 0)) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
                     {
-                        { textureMap[y, x] = random.Next(5, 9); }
+                        if ((x == startX || x == startX + columns - 1) && (y == startY || y == startY + rows - 1))
+
+                        {
+                            textureMap[y, x] = -1;
+                        }
+                        else
+                            textureMap[y, x] = random.Next(5, 9);
                     }
                     else if (x == startX) // Left border
                     {
                         textureMap[y, x] = 1;
+                    }
+                    else if (x == startX + columns - 1) // Right border
+                    {
+                        textureMap[y, x] = 2;
                     }
                     else if (x == startX + columns - 1) // Right Addon
                     {
@@ -119,7 +116,7 @@ namespace Aventuria
         }
         #endregion
 
-        public int[,] PlaceEntity(int y, int x, int number)
+        public int[,] PlaceHole(int y, int x, int number)
         {
             textureMap[y, x] = number;
             return textureMap;

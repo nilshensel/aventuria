@@ -17,8 +17,17 @@ namespace Aventuria
 
         public Tiles(string path)
         {
+            string aventuriaDirectory = Directory.GetCurrentDirectory(); //looking for individuall directory
+            int levelsToGoUp = 3; // Define how many levels to go up
+
+            for (int i = 0; i < levelsToGoUp; i++) // has to back down the paths
+            {
+                aventuriaDirectory = Directory.GetParent(aventuriaDirectory).FullName;
+            }
+
             this.path = path;
-            this.tile = Raylib.LoadTexture(path);
+            this.tile = Raylib.LoadTexture(aventuriaDirectory + path);
+
             InitializeRectangles(); // Call a method to initialize rectangles
         }
 

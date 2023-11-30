@@ -1,20 +1,15 @@
-﻿using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Numerics;
+using Raylib_cs;
 
-using System.Numerics;
+using static EngineSettings.Defaults;
 
 namespace Aventuria
 {
   public static class View
   {
-    public static int windowWidth = 1000;
+    public static int windowWidth = WindowWidth;
 
-    public static int windowHeight = 1000   ;
+    public static int windowHeight = WindowHeight;
 
     public static int targetFPS = 60;
 

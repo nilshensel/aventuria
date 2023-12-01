@@ -8,7 +8,10 @@ namespace Aventuria
 	internal static partial class Program
 	{
 		public static List<Entity> entityList = new List<Entity>();
-		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
+
+    public static Player player;
+
+    public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
 		public static Level currentLevel = DefaultLevel; //engine settings have been moved to EngineSettings.cs! set the default level there and do not change anything in this file!
 														 // if there's a setting missing for something that you want changed tell me before changing anything in this file!
@@ -17,7 +20,11 @@ namespace Aventuria
 			Raylib.SetTargetFPS(View.targetFPS);
 
 			Level.Load(currentLevel);
-            
+
+      player = new Player();
+
+			View.followEntity = player;
+
 			while(!Raylib.WindowShouldClose()) {
 				List<Entity> copyList = new List<Entity>(entityList);
 

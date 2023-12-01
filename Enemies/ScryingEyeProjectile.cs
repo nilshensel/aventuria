@@ -13,9 +13,12 @@ namespace Aventuria.Enemies
     {
         public ScryingEyeProjectile(float x, float y)
         {
-            this.X = x;
-            this.Y = y;
+            X = x;
+            Y = y;
             SetHitbox(4, 4, false);
+
+            Speed = 4;
+            Direction = 0; // to add: direction player
         }
 
         private int lifetime = 300;

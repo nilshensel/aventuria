@@ -13,33 +13,22 @@ namespace Aventuria.Enemies
     {
         public Necromancer(float x, float y) : base()
         {
-            this.X = x;
-            this.Y = y;
+            X = x;
+            Y = y;
             SetHitbox(64, 64, true);
 
-            this.MaxHP = 500;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 120;
+            Speed = 2;
+            MaxHP = 500;
+            CurrentHP = MaxHP;
+            AttackCD = 120;
         }
 
         private int CDCounter = 0;
-
-        public override void move()
-        {
-
-        }
 
         public override void attack()
         {
             
         }
-
-        /* could have
-        public void spawnAllies()
-        {
-            
-        }
-        */
 
         public override void OnDraw()
         {
@@ -48,15 +37,14 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            //to add: if close enough to player
-            if(CDCounter == AttackCD)
+            if(CDCounter == AttackCD) //to add: && if close enough to player
             {
                 attack();
                 CDCounter = 0;
             }
             else
             {
-                move();
+                Direction = 0; // should be Method.PointDirection(this.Position, player.Position);
                 CDCounter++;
             }
         }

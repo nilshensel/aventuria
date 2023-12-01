@@ -11,9 +11,13 @@ namespace Aventuria
     public class LevelBuilder
     {
         public Tiles[] FloorTextures { get; private set; }
-        public Tiles WallLeft { get; private set; }
-        public Tiles WallRight { get; private set; }
-        public Tiles WallUpDown { get; private set; }
+        public Tiles Wall { get; private set; }
+        public Tiles WallLeftAddon { get; private set; }
+        public Tiles WallRightAddon { get; private set; }
+        public Tiles WallTopAddon { get; private set; }
+        public Tiles WallDownAddon { get; private set; }
+        public Tiles[] Obsticles { get;private set; }
+
         public int[,] textureMap { get; private set; }
 
         public int Columns { get; private set; }
@@ -23,29 +27,26 @@ namespace Aventuria
         {
             Columns = columns;
             Rows = rows;
-            string aventuriaDirectory = Directory.GetCurrentDirectory(); //looking for individuall directory
-            int levelsToGoUp = 3; // Define how many levels to go up
-
-            for (int i = 0; i < levelsToGoUp; i++) // has to back down the paths
-            {
-                aventuriaDirectory = Directory.GetParent(aventuriaDirectory).FullName;
-            }
-
-            int numberOfFloors = 8;
+            int numberOfFloors = 4;
             FloorTextures = new Tiles[numberOfFloors]; // loading floors
 
             for (int i = 0; i < numberOfFloors; i++)
             {
-                FloorTextures[i] = new Tiles(aventuriaDirectory + @"\Objects\floor_" + (i + 1) + ".png");
+                FloorTextures[i] = new Tiles(@"\Objects\floor_" + (i + 1) + ".png");
             }
+            Obsticles = new Tiles[2];
+            Obsticles[0] = new Tiles(@"\Objects\edge_down.png");
+            Obsticles[1] = new Tiles ( @"\Objects\wall_hole_1.png");
 
-            WallLeft = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_left.png");
-            WallRight = new Tiles(aventuriaDirectory + @"\Objects\wall_edge_mid_right.png");
-            WallUpDown = new Tiles(aventuriaDirectory + @"\Objects\wall_left.png");
+            Wall = new Tiles( @"\Objects\wall_left.png");
+            WallLeftAddon = new Tiles(@"\Objects\wall_edge_mid_left.png");
+            WallRightAddon = new Tiles(@"\Objects\wall_edge_mid_right.png");
+            WallTopAddon = new Tiles(@"\Objects\wall_top_addon.png");
+            WallDownAddon = new Tiles(@"\Objects\wall_bottom_addon.png");
             textureMap = GenerateBlankMap();
 
         }
-
+        #region BlankMap
         private int[,] GenerateBlankMap() //Generates a 2D Array according to the given rows and Columns
         {
             int[,] textureMap = new int[Rows + 1, Columns + 1];
@@ -55,12 +56,15 @@ namespace Aventuria
             {
                 for (int x = 0; x <= Rows; x++)
                 {
-                    textureMap[x, y] = 9; // Array gets filled with 9 / 9 stands for blank
+                    textureMap[x, y] = 0; // Array gets filled with 9 / 9 stands for blank
                 }
             }
 
             return textureMap;
         }
+        #endregion
+
+        #region GenerateRectangle
         public int[,] GenerateRectangle(int rows, int columns, int startY, int startX) // Creates rectangles y and x are for the position of the object and rows and columns are for the size 
         {
             Random random = new Random();
@@ -69,33 +73,57 @@ namespace Aventuria
             {
                 for (int x = startX; x < startX + columns; x++)
                 {
-                    if (textureMap[y, x] == 0 || textureMap[y, x] == 1 || textureMap[y, x] == 2) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
+                    if (textureMap[y, x] <= 4 && !(textureMap[y, x] == 0)) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
                     {
-                        { textureMap[y, x] = random.Next(3, 6); } 
+                        if ((x == startX || x == startX + columns - 1) && (y == startY || y == startY + rows - 1))
+
+                        {
+                            textureMap[y, x] = -1;
+                        }
+                        else
+                            textureMap[y, x] = random.Next(5, 9);
                     }
                     else if (x == startX) // Left border
                     {
-                        textureMap[y, x] = 2;
+                        textureMap[y, x] = 1;
                     }
                     else if (x == startX + columns - 1) // Right border
                     {
-                        textureMap[y, x] = 1;
+                        textureMap[y, x] = 2;
                     }
-                    else if (y == startY || y == startY + rows - 1) // Top and bottom borders
+                    else if (x == startX + columns - 1) // Right Addon
                     {
-                        textureMap[y, x] = 0;
+                        textureMap[y, x] = 2;
+                    }
+                    else if (y == startY ) // Top and bottom borders
+                    {
+                        textureMap[y, x] = 3;
+                        
+                    }
+                    else if ( y == startY + rows - 1) // Top and bottom borders
+                    {
+                        textureMap[y, x] = 4;
+
                     }
                     else
                     {
-                        textureMap[y, x] = random.Next(3, 6); //Floor
+                        textureMap[y, x] = random.Next(5, 9); //Floor
                     }
+
                 }
             }
             return textureMap;
         }
+        #endregion
 
+        public int[,] PlaceHole(int y, int x, int number)
+        {
+            textureMap[y, x] = number;
+            return textureMap;
+        }
     }
 
 }
+
 
 

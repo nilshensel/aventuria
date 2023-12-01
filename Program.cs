@@ -1,6 +1,8 @@
 ﻿using System;
 using Raylib_cs;
 
+using static EngineSettings.Defaults;
+
 namespace Aventuria
 {
 	internal static partial class Program
@@ -8,8 +10,8 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
-		public static Level currentLevel = new GameLevels.Level0(); //change this for your default level
-
+		public static Level currentLevel = DefaultLevel; //engine settings have been moved to EngineSettings.cs! set the default level there and do not change anything in this file!
+														 // if there's a setting missing for something that you want changed tell me before changing anything in this file!
 		static void Main(string[] args) {
 			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");
 			Raylib.SetTargetFPS(View.targetFPS);
@@ -28,7 +30,7 @@ namespace Aventuria
 				View.Update();
 				
 				Raylib.BeginDrawing();
-				Raylib.ClearBackground(Color.RAYWHITE);
+				Raylib.ClearBackground(BackgroundColor);
 
 					//draw event
 					Raylib.BeginMode2D(View.Camera);

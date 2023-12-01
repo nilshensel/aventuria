@@ -13,21 +13,17 @@ namespace Aventuria.Enemies
     {
         public SkeletonWizard(float x, float y) : base()
         {
-            this.X = x;
-            this.Y = y;
+            X = x;
+            Y = y;
             SetHitbox(48, 48, true);
 
-            this.MaxHP = 150;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 300;
+            Speed = 3;
+            MaxHP = 150;
+            CurrentHP = MaxHP;
+            AttackCD = 300;
         }
 
         private int CDCounter = 0;
-
-        public override void move()
-        {
-
-        }
 
         public override void attack()
         {
@@ -48,7 +44,7 @@ namespace Aventuria.Enemies
             }
             else
             {
-                move();
+                Direction = 0; // to add: opposite direction player
                 CDCounter++;
             }
         }

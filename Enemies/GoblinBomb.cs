@@ -9,21 +9,17 @@ using Aventuria.Methods;
 
 namespace Aventuria.Enemies
 {
-    internal class GobliinBomb : Enemy
+    internal class GoblinBomb : Enemy
     {
-        public GobliinBomb(float x, float y) : base()
+        public GoblinBomb(float x, float y) : base()
         {
-            this.X = x;
-            this.Y = y;
+            X = x;
+            Y = y;
             SetHitbox(32, 32, true);
 
-            this.MaxHP = 150;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 60;
-        }
-
-        public override void move()
-        {
+            Speed = 4;
+            MaxHP = 150;
+            CurrentHP = MaxHP;
         }
 
         public override void attack()
@@ -39,16 +35,15 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            /*
-            if (close enough to player)
+            
+            if (false) //condition: if close enough to player
             {
                 attack();
             }
             else
             {
-                move();
+                Direction = 0; // to add: direction player
             }
-            */
         }
 
     }

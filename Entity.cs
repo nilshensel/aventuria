@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Numerics;
+﻿using System.Numerics;
 
 using Raylib_cs;
 using Aventuria.Methods;
@@ -38,11 +36,17 @@ namespace Aventuria
 			public Vector2 Position = new Vector2();
 			public float X {
 				get => Position.X;
-				set => Position.X = value;
+				set {
+					Position.X = value;
+					Hitbox.X = value;
+				}
 			}
 			public float Y {
 				get => Position.Y;
-				set => Position.Y = value;
+				set {
+					Position.Y = value;
+					Hitbox.Y = value;
+				}
 			}
 
 		#endregion
@@ -167,10 +171,6 @@ namespace Aventuria
 				//update position
 				X += (float)HorizontalSpeed;
 				Y += (float)VerticalSpeed;
-
-				//update hitbox
-				Hitbox.X = X;
-				Hitbox.Y = Y;
 			}
 
 			public virtual void BeginLogic() { }

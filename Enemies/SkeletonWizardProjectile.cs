@@ -14,21 +14,17 @@ namespace Aventuria.Enemies
     {
         public SkeletonWizardProjectile(float x, float y)
         {
-            this.X = x;
-            this.Y = y;
+            X = x;
+            Y = y;
             SetHitbox(16, 16, true);
 
-            this.MaxHP = 50;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 120;
+            Speed = 1;
+            MaxHP = 50;
+            CurrentHP = MaxHP;
+            AttackCD = 120;
         }
 
         private int CDCounter = 0;
-
-        public override void move()
-        {
-
-        }
 
         public override void attack()
         {
@@ -42,15 +38,14 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            //to add: if close enough to player
-            if (CDCounter == AttackCD)
+            if (CDCounter == AttackCD) //to add: if close enough to player
             {
                 attack();
                 CDCounter = 0;
             }
             else
             {
-                move();
+                Direction = 0; // to add: direction player
                 CDCounter++;
             }
 

@@ -13,13 +13,13 @@ namespace Aventuria.Enemies
     {
         public ScryingEye(float x, float y) : base()
         {
-            this.X = x;
-            this.Y = y;
+            X = x;
+            Y = y;
             SetHitbox(48, 48, true);
 
-            this.MaxHP = 250;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 180;
+            MaxHP = 250;
+            CurrentHP = MaxHP;
+            AttackCD = 180;
         }
 
         private int CDCounter = 0;
@@ -37,12 +37,10 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            /* 
-            if(!active && //player is close enough)
+            if (!active) //to add: && if close enough to player
             {
                 active  = true;
-            } 
-            */
+            }
 
             if (active && CDCounter == AttackCD)
             {

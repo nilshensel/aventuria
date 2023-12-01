@@ -6,32 +6,32 @@ using System.Threading.Tasks;
 
 using Raylib_cs;
 using Aventuria.Methods;
+using Aventuria.GameLevels;
+using Aventuria.GameEntities;
+using System.Numerics;
 
 namespace Aventuria.Enemies
 {
-    internal class GobliinSword : Enemy
+    internal class GoblinSword : Enemy
     {
-        public GobliinSword(float x, float y) : base()
+        public GoblinSword(float x, float y) : base()
         {
-            this.X = x;
-            this.Y = y;
+
+            X = x;
+            Y = y;
             SetHitbox(32, 32, true);
 
-            this.MaxHP = 150;
-            this.CurrentHP = MaxHP;
-            this.AttackCD = 60;
+            Speed = 4;
+            MaxHP = 150;
+            CurrentHP = MaxHP;
+            AttackCD = 60;
         }
 
         private int CDCounter = 0;
 
-        public override void move()
-        {
-
-        }
-
         public override void attack()
         {
-
+            
         }
 
         public override void OnDraw()
@@ -41,15 +41,14 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            //to add: if close enough to player
-            if (CDCounter == AttackCD)
+            if (CDCounter == AttackCD) //to add: && if close enough to player
             {
                 attack();
                 CDCounter = 0;
             }
             else
             {
-                move();
+                Direction = 0; // to add: direction player
                 CDCounter++;
             }
         }

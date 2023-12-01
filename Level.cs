@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using Aventuria.GameLevels;
 namespace Aventuria
 {
 	internal class Level {
@@ -19,7 +14,7 @@ namespace Aventuria
 			Program.currentLevel = level;
 
 			Program.currentLevel.OnStart();
-		}
+        }
 
 		public virtual void OnStart() {}
 		public virtual void OnEnd() {}

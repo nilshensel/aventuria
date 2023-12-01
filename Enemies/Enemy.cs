@@ -38,8 +38,6 @@ namespace Aventuria.Enemies
             set { attackCD = value; }
         }
 
-        public virtual void move() { }
-
         public virtual void attack() { }
 
         public void takeDamage(double amount)

@@ -14,8 +14,6 @@ namespace Aventuria.GameLevels
          public override void OnStart()
         {
             new GameEntities.Level1Layout();
-            Player player = new Player();
-            Necromancer necromancer = new Necromancer(128, 128);
         }
 
     }

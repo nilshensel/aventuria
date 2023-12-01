@@ -44,7 +44,7 @@ namespace Aventuria.Enemies
             }
             else
             {
-                Direction = 0; // should be Method.PointDirection(this.Position, player.Position);
+                Direction = Method.PointDirection(this.Position, Program.player.Position);
                 CDCounter++;
             }
         }

@@ -18,7 +18,7 @@ namespace Aventuria.Enemies
             SetHitbox(4, 4, false);
 
             Speed = 4;
-            Direction = 0; // to add: direction player
+            Direction = Method.PointDirection(this.Position, Program.player.Position);
         }
 
         private int lifetime = 300;

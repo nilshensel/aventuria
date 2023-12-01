@@ -26,25 +26,33 @@ namespace Aventuria
 
 
 		/// <summary>
-		/// Persistency - entities that aren't marked persistent will be removed from the entity list when a new level is loaded.
+		/// Persistency - entities that aren't marked persistent will be removed from the entity list when a different level is loaded.
 		/// </summary>
 		public bool IsPersistent = false;
 
 
 		#region position
 
-			public Vector2 Position = new Vector2();
+			private Vector2 position = new Vector2();
+			public Vector2 Position {
+				get => position;
+				set {
+					X = value.X;
+					Y = value.Y;
+				}
+			}
+
 			public float X {
 				get => Position.X;
 				set {
-					Position.X = value;
+					position.X = value;
 					Hitbox.X = value;
 				}
 			}
 			public float Y {
 				get => Position.Y;
 				set {
-					Position.Y = value;
+					position.Y = value;
 					Hitbox.Y = value;
 				}
 			}

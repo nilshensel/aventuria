@@ -12,8 +12,7 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new GameEntities.BossLevelLayout();
-            Player player = new Player();
+            new GameEntities.Level1Layout();            //View.followEntity = player;
         }
     }
 }

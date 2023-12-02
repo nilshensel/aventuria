@@ -67,8 +67,12 @@ namespace Aventuria.GameEntities
 
         public void GenerateObsticle()
         {
+            new ColumnObsticle(385, 660);
+            new ColumnObsticle(352, 660);
+            new ColumnObsticle(385, 690);
+            new ColumnObsticle(352, 690);
+            new Chest(768, 765);
         }
 
     }
 }
-

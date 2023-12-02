@@ -23,6 +23,17 @@ namespace Aventuria
     int remainingDashCooldown = 0; 
     int healAmount = 50;
 
+    // todo
+    public void takeDamage(double amount)
+    {
+      currentHP -= amount;
+      if (currentHP <= 0)
+      {
+        Destroy();
+      }
+    }
+
+
     // todo properties for the items
 
     public Player(int X = 0, int Y = 0, int width = 30, int height = 30, 

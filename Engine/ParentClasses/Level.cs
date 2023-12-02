@@ -1,6 +1,8 @@
 ﻿
-namespace Aventuria {
-	internal class Level {
+namespace Aventuria
+{
+	internal class Level 
+	{
 		/// <summary>
 		/// loads a level. non-persistent entities get destroyed before a level is loaded!
 		/// </summary>

@@ -1,7 +1,6 @@
 ﻿using Raylib_cs;
-using Aventuria;
 
-namespace EngineSettings
+namespace Aventuria
 {
 	// these settings will be applied once on game start.
 	

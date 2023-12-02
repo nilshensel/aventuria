@@ -1,11 +1,11 @@
 ﻿using System.Numerics;
 using Raylib_cs;
 
-using static EngineSettings.Defaults;
+using static Aventuria.Defaults;
 
 namespace Aventuria
 {
-  public static class View
+    public static class View
   {
     public static int windowWidth = WindowWidth;
 
@@ -52,7 +52,6 @@ namespace Aventuria
       if (followEntity != null)
       {
         targetX = followEntity.X;
-
         targetY = followEntity.Y;
       }
       SetTargetPosition(targetX, targetY, true);

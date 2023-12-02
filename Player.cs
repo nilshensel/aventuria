@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Numerics;
 
 using Raylib_cs;
 using Aventuria.Methods;
 
 namespace Aventuria
 {
-  internal class Player : Entity
+    internal class Player : Entity
   {
     double currentHP;
     double maxHP;

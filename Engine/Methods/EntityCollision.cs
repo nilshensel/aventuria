@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Numerics;
-
+﻿
 using Raylib_cs;
 
 namespace Aventuria.Methods
 {
-	public static partial class Collision {
+    public static partial class Collision {
 		
 		/// <summary>
 		/// checks if an entity is colliding with another entity

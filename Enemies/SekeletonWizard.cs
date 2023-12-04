@@ -17,7 +17,7 @@ namespace Aventuria.Enemies
             Y = y;
             SetHitbox(48, 48, true);
 
-            Speed = 3;
+            //Speed = 3;
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 300;

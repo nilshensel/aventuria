@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using Raylib_cs;
 using Aventuria.Methods;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.Enemies
 {
@@ -17,7 +18,7 @@ namespace Aventuria.Enemies
             Y = y;
             SetHitbox(32, 32, true);
 
-            Speed = 4;
+            //Speed = 4;
             MaxHP = 150;
             CurrentHP = MaxHP;
         }
@@ -42,7 +43,7 @@ namespace Aventuria.Enemies
             }
             else
             {
-                Direction = Method.PointDirection(this.Position, Program.player.Position);
+                Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
             }
         }
 

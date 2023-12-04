@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using Raylib_cs;
 using Aventuria.Methods;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.Enemies
 {
@@ -18,7 +19,7 @@ namespace Aventuria.Enemies
             SetHitbox(4, 4, false);
 
             Speed = 4;
-            Direction = Method.PointDirection(this.Position, Program.player.Position);
+            Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
         }
 
         private int lifetime = 300;

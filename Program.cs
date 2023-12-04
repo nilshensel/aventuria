@@ -1,20 +1,16 @@
-﻿using Aventuria.Enemies;
+﻿
 using Raylib_cs;
 
-using static EngineSettings.Defaults;
+using static Aventuria.Defaults;
+using Aventuria.Helpers;
+using Aventuria.Enemies;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria
 {
     internal static partial class Program
     {
         public static List<Entity> entityList = new List<Entity>();
-
-        public static Player player;
-        public static GoblinBomb goblinB;
-        public static GoblinSword goblinS;
-        public static Necromancer necromancer;
-        public static ScryingEye scryingEye;
-        public static SkeletonWizard skeletonWizard;
 
         public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
@@ -27,12 +23,7 @@ namespace Aventuria
 
             Level.Load(currentLevel);
 
-            player = new Player();
-            necromancer = new Necromancer(128, 128);
-            goblinB = new GoblinBomb(128, 264);
-            goblinS = new GoblinSword(264, 128);
-
-            View.followEntity = player;
+             View.followEntity = EntitySpawner.player;
 
             while (!Raylib.WindowShouldClose())
             {

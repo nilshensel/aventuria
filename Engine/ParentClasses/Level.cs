@@ -1,7 +1,12 @@
 ﻿using Aventuria.GameLevels;
 namespace Aventuria
 {
-	internal class Level {
+	internal class Level 
+	{
+		/// <summary>
+		/// loads a level. non-persistent entities get destroyed before a level is loaded!
+		/// </summary>
+		/// <param name="level"></param>
 		public static void Load(Level level) {
 			Program.currentLevel.OnEnd();
 			
@@ -16,7 +21,14 @@ namespace Aventuria
 			Program.currentLevel.OnStart();
         }
 
+		/// <summary>
+		/// the method that gets called for a single frame when this level is loaded
+		/// </summary>
 		public virtual void OnStart() {}
+
+		/// <summary>
+		/// the method that gets called for a single frame when this level is unloaded
+		/// </summary>
 		public virtual void OnEnd() {}
 
 	}

@@ -1,10 +1,5 @@
 ﻿using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
@@ -14,7 +9,7 @@ namespace Aventuria.GameEntities
         internal int[,] map;
         internal int columns;
         internal int rows;
-        private Tiles wall;
+        public Tiles wall;
         private Tiles wall_left_addon;
         private Tiles wall_right_addon;
         private Tiles wall_top_addon;

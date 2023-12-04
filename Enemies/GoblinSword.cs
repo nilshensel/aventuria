@@ -9,6 +9,7 @@ using Aventuria.Methods;
 using Aventuria.GameLevels;
 using Aventuria.GameEntities;
 using System.Numerics;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.Enemies
 {
@@ -21,7 +22,7 @@ namespace Aventuria.Enemies
             Y = y;
             SetHitbox(32, 32, true);
 
-            Speed = 4;
+            //Speed = 4;
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 60;
@@ -48,7 +49,7 @@ namespace Aventuria.Enemies
             }
             else
             {
-                Direction = Method.PointDirection(this.Position, Program.player.Position);
+                Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
                 CDCounter++;
             }
         }

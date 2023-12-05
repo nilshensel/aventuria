@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace Aventuria.Methods
 {
-	internal static partial class Method {
+	public static partial class Method {
 		public static double PointDistance(double X1, double Y1, double X2, double Y2) {
 			// a² + b² = c²
 			double Xdist = Math.Pow(X2 - X1, 2);

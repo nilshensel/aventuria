@@ -9,6 +9,7 @@ using Raylib_cs;
 
 namespace Aventuria.Methods
 {
+	/*
     public static partial class Collision {
 		
 		/// <summary>
@@ -20,10 +21,10 @@ namespace Aventuria.Methods
 		/// <returns>returns the first entity found, or null if none was found</returns>
 		public static Entity? CollisionRectangle(Rectangle rectangle, Type? targetType = null) {
 			foreach(Entity e in Program.entityList) {
-				if(!e.HitboxEnabled) continue;
+				if(!e.Hitbox.Enabled) continue;
 				if(targetType != null && e.GetType() != targetType) continue;
 
-				if(Raylib.CheckCollisionRecs(rectangle, e.Hitbox)) return e;
+				if(Raylib.CheckCollisionRecs(rectangle, e.Hitbox.Rect)) return e;
 			}
 
 			return null;
@@ -40,10 +41,10 @@ namespace Aventuria.Methods
 			List<Entity> returnList = new List<Entity>();
 
 			foreach(Entity e in Program.entityList) {
-				if(!e.HitboxEnabled) continue;
+				if(!e.Hitbox.Enabled) continue;
 				if(targetType != null && e.GetType() != targetType) continue;
 
-				if(Raylib.CheckCollisionRecs(rectangle, e.Hitbox)) returnList.Add(e);
+				if(Raylib.CheckCollisionRecs(rectangle, e.Hitbox.Rect)) returnList.Add(e);
 			}
 
 			return returnList;
@@ -59,10 +60,10 @@ namespace Aventuria.Methods
 		/// <returns>returns the first entity found, or null if none was found</returns>
 		public static Entity? CollisionCircle(Vector2 center, float radius, Type? targetType = null) {
 			foreach(Entity e in Program.entityList) {
-				if(!e.HitboxEnabled) continue;
+				if(!e.Hitbox.Enabled) continue;
 				if(targetType != null && e.GetType() != targetType) continue;
 
-				if(Raylib.CheckCollisionCircleRec(center, radius, e.Hitbox)) return e;
+				if(Raylib.CheckCollisionCircleRec(center, radius, e.Hitbox.Rect)) return e;
 			}
 
 			return null;
@@ -79,13 +80,14 @@ namespace Aventuria.Methods
 			List<Entity> returnList = new List<Entity>();
 
 			foreach(Entity e in Program.entityList) {
-				if(!e.HitboxEnabled) continue;
+				if(!e.Hitbox.Enabled) continue;
 				if(targetType != null && e.GetType() != targetType) continue;
 
-				if(Raylib.CheckCollisionCircleRec(center, radius, e.Hitbox)) returnList.Add(e);
+				if(Raylib.CheckCollisionCircleRec(center, radius, e.Hitbox.Rect)) returnList.Add(e);
 			}
 
 			return returnList;
 		}
     }
+	*/
 }

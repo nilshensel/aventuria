@@ -13,7 +13,7 @@ namespace Aventuria.GameEntities
 
         public ColumnObsticle(int X, int Y, int width = 16, int height = 30)
         {
-            SetHitbox(width, height, true);
+			Hitbox = new EntityHitbox(width, height);
             this.X = X;
             this.Y = Y;
             hole = new Tiles(@"\Objects\column.png");

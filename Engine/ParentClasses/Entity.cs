@@ -2,12 +2,11 @@
 
 using Raylib_cs;
 using Aventuria.Methods;
-
 using Aventuria.TextureManagement;
 
 namespace Aventuria
 {
-    public class Entity
+	public class Entity
     {
 
         //constructor
@@ -127,38 +126,9 @@ namespace Aventuria
         #endregion
 
 
-        #region hiboxes
+        #region hitboxes
 
-        public Rectangle Hitbox = new Rectangle(0, 0, 0, 0);
-        public bool HitboxEnabled = false;
-
-        public float HitboxLeft { get => Hitbox.X - Hitbox.Width / 2; }
-        public float HitboxTop { get => Hitbox.Y - Hitbox.Height / 2; }
-        public float HitboxRight { get => Hitbox.X + Hitbox.Width / 2; }
-        public float HitboxBottom { get => Hitbox.Y + Hitbox.Height / 2; }
-
-        /// <summary>
-        /// sets an entity's hitbox width and height.
-        /// <para>optional argument sets whether the hitbox is enabled or disabled</para>
-        /// </summary>
-        /// <param name="width"></param>
-        /// <param name="height"></param>
-        /// <param name="hitboxEnabled"></param>
-        public void SetHitbox(float width, float height, bool? hitboxEnabled = null)
-        {
-            Hitbox.Width = width;
-            Hitbox.Height = height;
-
-            if (hitboxEnabled != null) HitboxEnabled = (bool)hitboxEnabled;
-        }
-
-        /// <summary>
-        /// draws an entity's hitbox
-        /// </summary>
-        public void DrawHitbox()
-        {
-            Raylib.DrawRectangleLines((int)Hitbox.X - 1, (int)Hitbox.Y - 1, (int)Hitbox.Width + 1, (int)Hitbox.Height + 1, HitboxEnabled ? Color.BLUE : Color.RED);
-        }
+			public EntityHitbox Hitbox = new EntityHitbox();
 
         #endregion
 
@@ -170,8 +140,10 @@ namespace Aventuria
 
         private Rectangle drawDest = new Rectangle(); //internal rectangle for drawing the entity's texture
 
-        private float drawXscale = 1;   //the horizontal scale at which the texture will be drawn
-        private float drawYscale = 1;   //the vertical scale at which the texture will be drawn
+		private double drawRotation = 0;
+
+        private int drawXscale = 1;   //the horizontal scale at which the texture will be drawn
+        private int drawYscale = 1;   //the vertical scale at which the texture will be drawn
 
         public float TextureFrame = 0;  //the current frame of the texture that will be drawn
         public float TextureSpeed = 0.1f;   //how fast the frame will update
@@ -195,31 +167,27 @@ namespace Aventuria
             }
         }
 
-        public float DrawXScale
+		public double DrawRotation
+		{
+			get => drawRotation;
+			set => drawRotation = value%360;
+		}
+
+        public int DrawXScale
         {
             get => drawXscale;
-            set
-            {
-                drawXscale = Math.Clamp(value, -1, 1);
-
-                if (MTexture != null)
-                {
-                    drawDest.Width = value * MTexture.Width;
-                }
-            }
+            set 
+			{
+				if(value != 0) drawXscale = Math.Sign(value);
+			}
         }
-        public float DrawYScale
+        public int DrawYScale
         {
             get => drawYscale;
-            set
-            {
-                drawYscale = Math.Clamp(value, -1, 1);
-
-                if (MTexture != null)
-                {
-                    drawDest.Height = value * MTexture.Height;
-                }
-            }
+            set 
+			{
+				if(value != 0) drawYscale = Math.Sign(value);
+			} 
         }
 
         /// <summary>
@@ -235,6 +203,7 @@ namespace Aventuria
                 (int)Y,
                 DrawXScale,
                 DrawYScale,
+				(float)drawRotation,
                 BlendColor
             );
 

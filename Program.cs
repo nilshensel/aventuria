@@ -2,6 +2,7 @@
 using Raylib_cs;
 
 using static Aventuria.Defaults;
+
 using Aventuria.Helpers;
 
 namespace Aventuria
@@ -21,10 +22,6 @@ namespace Aventuria
 			Raylib.SetTargetFPS(View.targetFPS);
 
 			Level.Load(currentLevel);
-
-      player = new Player();
-
-			View.followEntity = player;
 
 			while(!Raylib.WindowShouldClose()) {
 				List<Entity> copyList = new List<Entity>(entityList);

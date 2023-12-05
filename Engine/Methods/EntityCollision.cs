@@ -3,6 +3,7 @@ using Raylib_cs;
 
 namespace Aventuria.Methods
 {
+	/*
     public static partial class Collision {
 		
 		/// <summary>
@@ -12,8 +13,8 @@ namespace Aventuria.Methods
 		/// <param name="otherEntity"></param>
 		/// <returns>true if they are colliding, false if not</returns>
 		public static bool EntityCollision(Entity entity, Entity otherEntity) {
-			if(!entity.HitboxEnabled || !otherEntity.HitboxEnabled) return false;
-			return Raylib.CheckCollisionRecs(entity.Hitbox, otherEntity.Hitbox);
+			if(!entity.Hitbox.Enabled || !otherEntity.Hitbox.Enabled) return false;
+			return Raylib.CheckCollisionRecs(entity.Hitbox.Rect, otherEntity.Hitbox.Rect);
 		}
 
 
@@ -24,13 +25,13 @@ namespace Aventuria.Methods
 		/// <param name="otherType"></param>
 		/// <returns> the first entity that is found, or null if there is none </returns>
 		public static Entity? EntityCollision(Entity entity, Type? otherType = null) {
-			if(!entity.HitboxEnabled) return null;
+			if(!entity.Hitbox.Enabled) return null;
 
 			foreach(Entity e in Program.entityList) {
-				if(!e.HitboxEnabled) continue;
+				if(!e.Hitbox.Enabled) continue;
 				if(otherType != null && e.GetType() != otherType) continue;
 
-				if(Raylib.CheckCollisionRecs(entity.Hitbox, e.Hitbox)) return e;
+				if(Raylib.CheckCollisionRecs(entity.Hitbox.Rect, e.Hitbox.Rect)) return e;
 			}
 
 			return null;
@@ -44,16 +45,17 @@ namespace Aventuria.Methods
 		/// <returns> a List of entities that were found </returns>
 		public static List<Entity> EntityCollisionList(Entity entity, Type? otherType = null) {
 			List<Entity> returnList = new List<Entity>();
-			if(!entity.HitboxEnabled) return returnList;
+			if(!entity.Hitbox.Enabled) return returnList;
 
 			foreach(Entity e in Program.entityList) {
-				if(!e.HitboxEnabled) continue;
+				if(!e.Hitbox.Enabled) continue;
 				if(otherType != null && e.GetType() != otherType) continue;
 
-				if(Raylib.CheckCollisionRecs(entity.Hitbox, e.Hitbox)) returnList.Add(e);
+				if(Raylib.CheckCollisionRecs(entity.Hitbox.Rect, e.Hitbox.Rect)) returnList.Add(e);
 			}
 
 			return returnList;
 		}
 	}
+	*/
 }

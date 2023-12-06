@@ -14,7 +14,7 @@ namespace Aventuria.GameEntities
 	{
 		
 		public TestCollider() {
-			Hitbox = new EntityHitbox(32, 32);
+			Hitbox.Set(32, 32);
 
 			Random r = new Random();
 

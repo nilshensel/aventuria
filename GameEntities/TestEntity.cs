@@ -26,7 +26,7 @@ namespace Aventuria.GameEntities
 			TextureSpeed = 0.25f;
 			
 			//hitbox
-			Hitbox = new EntityHitbox(15, 13, new Vector2(8, 5));
+			Hitbox.Set(16, 13, new Vector2(8, 5));
 
 			//movement
 			Friction = 1;

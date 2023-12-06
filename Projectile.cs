@@ -6,7 +6,7 @@ namespace Aventuria
     int lifeTimer = 600;
     public Projectile(float X, float Y, double Direction, double Speed)
     {
-	  Hitbox = new EntityHitbox(6,6);
+	  Hitbox.Set(6,6);
 
       // todo: fix x, y
       this.X = X;

@@ -1,8 +1,11 @@
 ﻿using System.Numerics;
 
 using Raylib_cs;
-using Aventuria.Methods;
+
+using Aventuria.Collision;
 using Aventuria.TextureManagement;
+
+using Aventuria.Methods;
 
 namespace Aventuria
 {
@@ -18,6 +21,9 @@ namespace Aventuria
             depth = 0;
             if (!Program.layerList.ContainsKey(depth)) Program.layerList.Add(depth, new List<Entity>());
             Program.layerList[depth].Add(this);
+
+			//set up hitbox
+			Hitbox = new EntityHitbox(this);
         }
 
         //destructor
@@ -53,7 +59,6 @@ namespace Aventuria
             set
             {
                 position.X = value;
-                Hitbox.X = value;
             }
         }
         public float Y
@@ -62,7 +67,6 @@ namespace Aventuria
             set
             {
                 position.Y = value;
-                Hitbox.Y = value;
             }
         }
 
@@ -129,32 +133,13 @@ namespace Aventuria
 		#region scale
 			//raylib's draw methods work really weirdly with scaling. for the moment I reccomend keeping these to 1/-1.
 
-			private float xScale = 1;
-			private float yScale = 1;
-
-			public float XScale  {
-				get => xScale;
-				set {
-					if(value == xScale) return;
-
-					xScale = value;
-					Hitbox.Origin.X = Hitbox.Width - Hitbox.Origin.X;
-				}
-			}
-
-			public float YScale {
-				get => yScale;
-				set {
-					if(value == yScale) return;
-
-					yScale = value;
-					Hitbox.Origin.Y = Hitbox.Height - Hitbox.Origin.Y;
-				}
-			}
+			public float XScale = 1;
+			public float YScale = 1;
 		#endregion
 
+
 		#region hitboxes
-			public EntityHitbox Hitbox = new EntityHitbox();
+			public Hitbox Hitbox;
         #endregion
 
 

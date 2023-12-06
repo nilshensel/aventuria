@@ -61,7 +61,7 @@ namespace Aventuria
 
         public void Draw()
         {
-            Raylib.DrawRectangleLines((int)X - 1, (int)Y - 1, (int)Width + 1, (int)Height + 1, Enabled ? Color.RED : Color.BLUE);
+            Raylib.DrawRectangleLines((int)X-1, (int)Y-1, (int)Width+2, (int)Height+2, Enabled ? Color.RED : Color.BLUE);
         }
     }
 }

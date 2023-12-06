@@ -11,19 +11,19 @@ namespace Aventuria
 	{
 		public static List<Entity> entityList = new List<Entity>();
 
-    public static Player player;
-
     public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
 
 		public static Level currentLevel = DefaultLevel; //engine settings have been moved to EngineSettings.cs! set the default level there and do not change anything in this file!
 														 // if there's a setting missing for something that you want changed tell me before changing anything in this file!
 		static void Main(string[] args) {
-			Raylib.InitWindow(View.windowWidth, View.windowHeight, "Raylib Game");
-			Raylib.SetTargetFPS(View.targetFPS);
+			View.WindowInit();
 
 			Level.Load(currentLevel);
 
 			while(!Raylib.WindowShouldClose()) {
+				if(Raylib.IsKeyPressed(KeyboardKey.KEY_F11)) View.toggleFullscreen();
+				if(Raylib.IsKeyDown(KeyboardKey.KEY_ENTER) && Raylib.IsKeyPressed(KeyboardKey.KEY_LEFT_ALT)) View.toggleFullscreen();
+
 				List<Entity> copyList = new List<Entity>(entityList);
 
 				//logic event

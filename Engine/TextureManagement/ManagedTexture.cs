@@ -13,7 +13,7 @@ namespace Aventuria.TextureManagement
 
 		public int TotalWidth { get => Texture.Width; }	//the width of the whole image strip
 
-		public Vector2 Origin = new Vector2();
+		public Vector2 Origin = new Vector2(0,0);
 
 		//constructor
 		public ManagedTexture(Texture2D tex, Vector2 origin, int frameCount = 1) 

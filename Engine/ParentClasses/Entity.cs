@@ -123,13 +123,38 @@ namespace Aventuria
             }
         }
 
-        #endregion
+		#endregion
 
 
-        #region hitboxes
+		#region scale
+			//raylib's draw methods work really weirdly with scaling. for the moment I reccomend keeping these to 1/-1.
 
+			private float xScale = 1;
+			private float yScale = 1;
+
+			public float XScale  {
+				get => xScale;
+				set {
+					if(value == xScale) return;
+
+					xScale = value;
+					Hitbox.Origin.X = Hitbox.Width - Hitbox.Origin.X;
+				}
+			}
+
+			public float YScale {
+				get => yScale;
+				set {
+					if(value == yScale) return;
+
+					yScale = value;
+					Hitbox.Origin.Y = Hitbox.Height - Hitbox.Origin.Y;
+				}
+			}
+		#endregion
+
+		#region hitboxes
 			public EntityHitbox Hitbox = new EntityHitbox();
-
         #endregion
 
 
@@ -138,19 +163,14 @@ namespace Aventuria
         //sprites
         private ManagedTexture? texture = null; //the managed texture the entity uses
 
-        private Rectangle drawDest = new Rectangle(); //internal rectangle for drawing the entity's texture
-
 		private double drawRotation = 0;
-
-        private int drawXscale = 1;   //the horizontal scale at which the texture will be drawn
-        private int drawYscale = 1;   //the vertical scale at which the texture will be drawn
 
         public float TextureFrame = 0;  //the current frame of the texture that will be drawn
         public float TextureSpeed = 0.1f;   //how fast the frame will update
 
         public Color BlendColor = Color.WHITE;  //the color that the texture will blend with
 
-        public ManagedTexture? MTexture
+        public ManagedTexture? Texture
         {
             get => texture;
             set
@@ -159,9 +179,6 @@ namespace Aventuria
 
                 if (texture != null)
                 {
-                    drawDest.Width = DrawXScale * texture.Texture.Width;
-                    drawDest.Height = DrawYScale * texture.Texture.Height;
-
                     TextureFrame %= texture.FrameCount;
                 }
             }
@@ -173,36 +190,19 @@ namespace Aventuria
 			set => drawRotation = value%360;
 		}
 
-        public int DrawXScale
-        {
-            get => drawXscale;
-            set 
-			{
-				if(value != 0) drawXscale = Math.Sign(value);
-			}
-        }
-        public int DrawYScale
-        {
-            get => drawYscale;
-            set 
-			{
-				if(value != 0) drawYscale = Math.Sign(value);
-			} 
-        }
-
         /// <summary>
         /// default way to draw an entitie's sprite
         /// </summary>
         public void DrawSelf()
         {
-            if (MTexture == null) return;
+            if (Texture == null) return;
             TextureManager.DrawMTextureExt(
-                MTexture,
+                Texture,
                 (int)TextureFrame,
                 (int)X,
                 (int)Y,
-                DrawXScale,
-                DrawYScale,
+                XScale,
+                YScale,
 				(float)drawRotation,
                 BlendColor
             );
@@ -247,12 +247,10 @@ namespace Aventuria
 
 
             //update texture
-            if (MTexture != null)
+            if (Texture != null)
             {
                 TextureFrame += TextureSpeed;
-                TextureFrame %= MTexture.FrameCount;
-
-                drawDest.X = (int)TextureFrame * drawDest.Width;
+                TextureFrame %= Texture.FrameCount;
             }
         }
 

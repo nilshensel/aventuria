@@ -16,18 +16,27 @@ namespace Aventuria.GameEntities
 	internal class TestEntity : Entity
 	{
 		public TestEntity() {
-			TextureManager.LoadMTexture("testWizard", @"Objects\wizard_idle_strip2.png", new Vector2(16, 16), 2);
-			MTexture = TextureManager.Get("testWizard");
-
-			Console.WriteLine(Defaults.DirectoryString);
-
-			TextureManager.LoadMTexture("wand", @"Objects\wand.png", new Vector2(7,7));
+			//textures
+			TextureManager.LoadMTexture("gobbomb_idle", @"Objects\gobbomb_idle.png", new Vector2(14, 12), 2);
+			TextureManager.LoadMTexture("gobbomb_run", @"Objects\gobbomb_run.png", new Vector2(14, 12), 6);
 			
-			Hitbox = new EntityHitbox(32, 32, new Vector2(16, 16));
+			TextureManager.LoadMTexture("wand", @"Objects\wand.png", new Vector2(6,4));
 
+			Texture = TextureManager.Get("gobbomb_idle");
+			TextureSpeed = 0.25f;
+			
+			//hitbox
+			Hitbox = new EntityHitbox(15, 13, new Vector2(8, 5));
+
+			//movement
 			Friction = 1;
+
+			View.followEntity = this;
 		}
 
+		private readonly double runSpeed = 4;
+
+		private readonly double weaponDistance = 16;
 
 		public override void OnLogic()
 		{
@@ -36,16 +45,26 @@ namespace Aventuria.GameEntities
 
 			if(rl != 0 || du != 0) {
 				Direction = Method.PointDirection(0, 0, rl, du);
-				Speed = 4;
+				Speed = runSpeed;
 			}
 
-			if(HorizontalSpeed != 0) DrawXScale = (int)HorizontalSpeed;
+
+			if(Speed > 0) {
+				Texture = TextureManager.Get("gobbomb_run");
+				TextureSpeed = 0.25f;
+			}
+			else {
+				Texture = TextureManager.Get("gobbomb_idle");
+				TextureSpeed = 0.05f;
+			}
+
+			if(Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
 			rl = Raylib.IsKeyDown(KeyboardKey.KEY_RIGHT) - Raylib.IsKeyDown(KeyboardKey.KEY_LEFT);
 			DrawRotation -= rl;
 
 			du = Raylib.IsKeyDown(KeyboardKey.KEY_DOWN) - Raylib.IsKeyDown(KeyboardKey.KEY_UP);
-			DrawYScale = du;
+			if(du != 0) YScale = du;
 		}
 
 		public override void BeginDraw()
@@ -53,10 +72,11 @@ namespace Aventuria.GameEntities
 			Hitbox.Draw();
 
 			double wandDir = Method.PointDirection(X, Y, Method.GetMouseWorldX(), Method.GetMouseWorldY());
-			double Xpos = X + Method.LengthDirectionX(48, wandDir);
-			double Ypos = Y + Method.LengthDirectionY(48, wandDir);
+			double Xpos = X + Method.LengthDirectionX(weaponDistance, wandDir);
+			double Ypos = Y + Method.LengthDirectionY(weaponDistance, wandDir);
 
-			TextureManager.DrawMTextureExt(TextureManager.Get("wand"), 0, (int)Xpos, (int)Ypos, 1, 1, (float)wandDir, Color.WHITE);
+			TextureManager.DrawMTextureExt(TextureManager.Get("wand"), 0, (int)Xpos, (int)Ypos, 1, YScale*XScale, (float)wandDir, Color.WHITE);
+			
 		}
 	}
 }

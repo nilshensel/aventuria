@@ -88,7 +88,12 @@ namespace Aventuria.TextureManagement
 				Rectangle sourceRec = new Rectangle(texture.Width * frame, 0, texture.Width * Math.Clamp(xScale, -1, 1), texture.Height * Math.Clamp(yScale, -1, 1));
 				Rectangle destRec = new Rectangle(X, Y, texture.Width * Math.Abs(xScale), texture.Height * Math.Abs(yScale));
 
-				Raylib.DrawTexturePro(texture.Texture, sourceRec, destRec, texture.Origin, -rotation, blendColor);
+				Vector2 origin = new Vector2(
+					Math.Sign(xScale) == 1 ? texture.Origin.X : texture.Width - texture.Origin.X,
+					Math.Sign(yScale) == 1 ? texture.Origin.Y : texture.Height - texture.Origin.Y
+				);
+
+				Raylib.DrawTexturePro(texture.Texture, sourceRec, destRec, origin, -rotation, blendColor);
 			}
 
 		#endregion

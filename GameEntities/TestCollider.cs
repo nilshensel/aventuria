@@ -15,6 +15,12 @@ namespace Aventuria.GameEntities
 		
 		public TestCollider() {
 			Hitbox = new EntityHitbox(32, 32);
+
+			Random r = new Random();
+
+			X = r.Next(256);
+			Y = r.Next(256);
+
 		}
 		
 		public override void BeginDraw()

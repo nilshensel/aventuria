@@ -13,6 +13,9 @@ namespace Aventuria.GameLevels
 		public override void OnStart()
 		{
 			new TestCollider();
+			new TestCollider();
+			new TestCollider();
+			new TestCollider();
 
 			new TestEntity();
 		}

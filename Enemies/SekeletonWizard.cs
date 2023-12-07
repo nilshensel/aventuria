@@ -16,8 +16,6 @@ namespace Aventuria.Enemies
             X = x;
             Y = y;
             Hitbox.Set(48, 48);
-
-            Speed = 3;
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 300;
@@ -44,7 +42,7 @@ namespace Aventuria.Enemies
             }
             else
             {
-                Direction = 0; // to add: opposite direction player
+                moveAway(3);
                 CDCounter++;
             }
         }

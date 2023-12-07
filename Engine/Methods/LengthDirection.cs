@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.Methods
 {
-	internal static partial class Method {
+	public static partial class Method {
 		public static double LengthDirectionX(double length, double direction) {
 			return length * Math.Cos(direction * Math.PI / -180);
 		}

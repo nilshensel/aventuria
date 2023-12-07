@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace Aventuria.Methods
 {
-	internal static partial class Method {
+	public static partial class Method {
 		public static double PointDirection(double originX, double originY, double targetX, double targetY) {
 			double radians = Math.Atan2(originY - targetY, targetX - originX);
 			double degrees = radians * (180 / Math.PI);

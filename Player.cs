@@ -40,7 +40,7 @@ namespace Aventuria
                   double movementSpeed = 5, int dashSpeed = 15, int dashDuration = 10, double projSpeed = 20,
                   int shotCooldown = 12, int dashCooldown=120, int currentHP=150, int maxHP=200)
     {
-      SetHitbox(width, height, true);
+      Hitbox.Set(6,6);
       IsPersistent = true;
       Friction = 0;
 
@@ -58,7 +58,12 @@ namespace Aventuria
       this.dashSpeed = dashSpeed;
     }
 
-    public override void OnLogic()
+
+        public override void OnDraw()
+        {
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.WHITE);
+        }
+        public override void OnLogic()
     {
 
       if (remainingShotCooldown > 0) remainingShotCooldown--;

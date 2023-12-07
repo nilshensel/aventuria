@@ -1,6 +1,8 @@
 ﻿using Raylib_cs;
 using System.Numerics;
 
+
+
 namespace Aventuria.GameEntities
 {
     internal class Level1Layout : Entity
@@ -32,7 +34,7 @@ namespace Aventuria.GameEntities
             obsticles = levelData.Obsticles; 
             origin = new Vector2();
             map = GenerateSpecificMap();
-            View.SetTargetPosition(View.windowWidth / 2 - wall.FrameWidth, View.windowHeight / 2 - wall.FrameHeight, true); //Setting coordinate system to the topleft
+            View.SetTargetPosition(View.WindowWidth / 2 - wall.FrameWidth, View.WindowHeight / 2 - wall.FrameHeight, true); //Setting coordinate system to the topleft
             GenerateHoles();
             GenerateObsticle();
         }

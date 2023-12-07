@@ -18,9 +18,6 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnPlayer("Level1");
             EntitySpawner.spawnGoblinBomb("Level1");
             EntitySpawner.spawnGoblinSword("Level1");
-            EntitySpawner.spawnNecromacer("Level1");
-            EntitySpawner.spawnScryingEye("Level1");
-            EntitySpawner.spawnSkeletonWizard("Level1");
         }
 
     }

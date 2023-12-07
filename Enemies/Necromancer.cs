@@ -16,20 +16,15 @@ namespace Aventuria.Enemies
         {
             X = x;
             Y = y;
-            SetHitbox(64, 64, true);
+            Hitbox.Set(64, 64);
 
-            //Speed = 2;
+            Speed = 2;
             MaxHP = 500;
             CurrentHP = MaxHP;
             AttackCD = 120;
         }
 
         private int CDCounter = 0;
-
-        public override void attack()
-        {
-            
-        }
 
         public override void OnDraw()
         {
@@ -40,7 +35,7 @@ namespace Aventuria.Enemies
         {
             if(CDCounter == AttackCD) //to add: && if close enough to player
             {
-                attack();
+                attack(40);
                 CDCounter = 0;
             }
             else

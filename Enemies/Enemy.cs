@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using Aventuria.Engine.Methods;
 using Raylib_cs;
-using Aventuria.Methods;
 
 namespace Aventuria.Enemies
 {
@@ -39,6 +33,11 @@ namespace Aventuria.Enemies
         }
 
         public virtual void attack() { }
+
+        public virtual void attack(double amount)
+        {
+            EntitySpawner.player.takeDamage(amount);
+        }
 
         public void takeDamage(double amount)
         {

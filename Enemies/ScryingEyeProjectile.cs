@@ -16,7 +16,7 @@ namespace Aventuria.Enemies
         {
             X = x;
             Y = y;
-            SetHitbox(4, 4, false);
+            Hitbox.Set(4, 4);
 
             Speed = 4;
             Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);

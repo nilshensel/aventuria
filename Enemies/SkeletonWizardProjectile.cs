@@ -16,7 +16,7 @@ namespace Aventuria.Enemies
         {
             X = x;
             Y = y;
-            SetHitbox(16, 16, true);
+            Hitbox.Set(16, 16);
 
             Speed = 1;
             MaxHP = 50;

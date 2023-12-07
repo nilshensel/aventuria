@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using Aventuria.Engine.Methods;
+using Raylib_cs;
 
 namespace Aventuria.Enemies
 {
@@ -16,17 +10,9 @@ namespace Aventuria.Enemies
         {
             X = x;
             Y = y;
-            SetHitbox(32, 32, true);
-
-            //Speed = 4;
+            Hitbox.Set(32, 32);
             MaxHP = 150;
             CurrentHP = MaxHP;
-        }
-
-        public override void attack()
-        {
-            //...
-            Destroy();
         }
 
         public override void OnDraw()
@@ -36,13 +22,15 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            
-            if (false) //condition: if close enough to player
+
+            if (Method.EntityCollisionPlace(this, this.Position, EntitySpawner.player))
             {
-                attack();
+                attack(40);
+                Destroy();
             }
             else
             {
+                Speed = 4;
                 Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
             }
         }

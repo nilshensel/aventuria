@@ -16,7 +16,6 @@ namespace Aventuria.Engine.Methods
         public static void spawnPlayer(string level)
         {
             player = new Player();
-            randomPosition(player, level);
         }
 
         public static void spawnGoblinBomb(string level)

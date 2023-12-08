@@ -1,10 +1,5 @@
 ﻿using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
@@ -18,7 +13,7 @@ namespace Aventuria.GameEntities
 
         public ColumnObsticle(int X, int Y, int width = 16, int height = 30)
         {
-            SetHitbox(width, height, true);
+			Hitbox.Set(width, height);
             this.X = X;
             this.Y = Y;
             hole = new Tiles(@"\Objects\column.png");

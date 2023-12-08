@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Numerics;
 
 using Raylib_cs;
 using Aventuria.Methods;
 
 namespace Aventuria
 {
-  internal class Player : Entity
+    internal class Player : Entity
   {
     double currentHP;
     double maxHP;
@@ -28,13 +23,24 @@ namespace Aventuria
     int remainingDashCooldown = 0; 
     int healAmount = 50;
 
+    // todo
+    public void takeDamage(double amount)
+    {
+      currentHP -= amount;
+      if (currentHP <= 0)
+      {
+        Destroy();
+      }
+    }
+
+
     // todo properties for the items
 
     public Player(int X = 0, int Y = 0, int width = 30, int height = 30, 
                   double movementSpeed = 5, int dashSpeed = 15, int dashDuration = 10, double projSpeed = 20,
                   int shotCooldown = 12, int dashCooldown=120, int currentHP=150, int maxHP=200)
     {
-      SetHitbox(width, height, true);
+      Hitbox.Set(6,6);
       IsPersistent = true;
       Friction = 0;
 
@@ -52,7 +58,12 @@ namespace Aventuria
       this.dashSpeed = dashSpeed;
     }
 
-    public override void OnLogic()
+
+        public override void OnDraw()
+        {
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.WHITE);
+        }
+        public override void OnLogic()
     {
 
       if (remainingShotCooldown > 0) remainingShotCooldown--;

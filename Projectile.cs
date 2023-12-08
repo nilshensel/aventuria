@@ -1,21 +1,12 @@
-﻿using Aventuria.Methods;
-using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Reflection.Metadata;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace Aventuria
 {
-  internal class Projectile : Entity
+    internal class Projectile : Entity
   {
     int lifeTimer = 600;
     public Projectile(float X, float Y, double Direction, double Speed)
     {
-      SetHitbox(6, 6, true);
+	  Hitbox.Set(6,6);
 
       // todo: fix x, y
       this.X = X;

@@ -11,7 +11,7 @@ namespace Aventuria.GameEntities
         internal int[,] map;
         internal int columns;
         internal int rows;
-        private Tiles wall;
+        public Tiles wall;
         private Tiles wall_left_addon;
         private Tiles wall_right_addon;
         private Tiles wall_top_addon;

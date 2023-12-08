@@ -58,7 +58,12 @@ namespace Aventuria
       this.dashSpeed = dashSpeed;
     }
 
-    public override void OnLogic()
+
+        public override void OnDraw()
+        {
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.WHITE);
+        }
+        public override void OnLogic()
     {
 
       if (remainingShotCooldown > 0) remainingShotCooldown--;

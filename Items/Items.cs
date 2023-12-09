@@ -1,5 +1,7 @@
-﻿using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
+using Raylib_cs;
 using System;
+using System.Numerics;
 
 namespace Aventuria.Items
 {
@@ -32,9 +34,8 @@ namespace Aventuria.Items
                     default:
                         break;
                 }
-                Console.WriteLine(this.X);
-                Console.WriteLine(this.Y);
             }
+
         }
 
         private void SpawnRandomPosition()
@@ -52,6 +53,17 @@ namespace Aventuria.Items
                 Console.WriteLine(this.Y);
             }
         }
-        private void 
+        public override void OnLogic()
+        {
+            float interactionRange = 10.0f;
+            float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
+
+            if (distance <= interactionRange)
+            {
+                Destroy();
+                Effect();
+            }
+        }
+        public virtual void Effect() { }
     }
 }

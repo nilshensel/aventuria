@@ -1,4 +1,5 @@
 ﻿using Aventuria.Enemies;
+using Aventuria.GameEntities;
 using Raylib_cs;
 
 namespace Aventuria.Engine.Methods

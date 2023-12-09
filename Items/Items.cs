@@ -52,6 +52,5 @@ namespace Aventuria.Items
                 Console.WriteLine(this.Y);
             }
         }
-        private void 
     }
 }

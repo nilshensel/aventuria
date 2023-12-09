@@ -1,4 +1,5 @@
 ﻿using Aventuria;
+using Aventuria.Engine.Methods;
 using Aventuria.Items;
 using Raylib_cs;
 using System.Numerics;
@@ -12,9 +13,9 @@ internal class Chest : Entity
     private bool isOpen; // Add a variable to track chest state
     private bool itemSpawned;
 
+
     public Chest(float X, float Y, int width = 16, int height = 16)
     {
-        SetHitbox(width, height, true);
         this.X = X;
         this.Y = Y;
         chestClosed = new Tiles(@"\Objects\chest_closed.png");
@@ -38,10 +39,10 @@ internal class Chest : Entity
 
     public override void OnLogic()
     {
-        if (!isOpen && Program.player != null && Program.player.Position != null)
+        if (!isOpen && EntitySpawner.player != null && EntitySpawner.player.Position != null)
         {
             float interactionRange = 30.0f;
-            float distance = Vector2.Distance(this.Position, Program.player.Position);
+            float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
 
             if (distance <= interactionRange)
             {

@@ -25,8 +25,10 @@ namespace Aventuria.GameEntities
         int remainingDashCooldown = 0;
         int healAmount = 50;
 
-        // todo
-        public void takeDamage(double amount)
+	    public bool HealUp { get => healUp; set => healUp = value; }
+
+	    // todo
+	    public void takeDamage(double amount)
         {
             currentHP -= amount;
             if (currentHP <= 0)
@@ -34,7 +36,6 @@ namespace Aventuria.GameEntities
                 Destroy();
             }
         }
-
 
         // todo properties for the items
 

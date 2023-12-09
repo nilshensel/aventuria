@@ -17,6 +17,7 @@ namespace Aventuria.Engine.Methods
         public static void spawnPlayer(string level)
         {
             player = new Player();
+            View.followEntity = player;
         }
 
         public static void spawnGoblinBomb(string level)

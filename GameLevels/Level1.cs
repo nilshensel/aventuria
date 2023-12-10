@@ -18,6 +18,7 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnPlayer("Level1");
             EntitySpawner.spawnSkeletonWizard("Level1");
 
+            new TestWall(100, 100, 40, 40); // remove this 
         }
 
     }

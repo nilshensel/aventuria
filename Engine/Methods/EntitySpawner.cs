@@ -16,8 +16,9 @@ namespace Aventuria.Engine.Methods
 
 	    public static void WallSpawner(float x, float y, int width, int height)
 	    {
-	      new TestWall(x, y, width, height);
+	      new Wall(x, y, width, height);
 	    }
+
 	    public static void spawnPlayer(string level)
         {
             player = new Player();

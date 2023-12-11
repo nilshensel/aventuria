@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
-  internal class TestWall : Entity
+  internal class Wall : Entity
   {
     public int width;
     public int height;
 
-    public TestWall(float x, float y, int width, int height) 
+    public Wall(float x, float y, int width, int height) 
     {
 	  X = x;
 	  Y = y;

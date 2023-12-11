@@ -4,6 +4,7 @@ using Raylib_cs;
 using Aventuria.Methods;
 using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
+using Aventuria.TextureManagement;
 
 namespace Aventuria.GameEntities
 {
@@ -43,7 +44,7 @@ namespace Aventuria.GameEntities
 				  double movementSpeed = 5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
 				  int shotCooldown = 15, int dashCooldown = 120, int currentHP = 150, int maxHP = 200)
 	{
-	  Hitbox.Set(width, height, new Vector2(8, 5)); //change to width and height
+	  Hitbox.Set(width, height, new Vector2(8, 5));
 
 	  //IsPersistent = true;
 	  Friction = 1;
@@ -64,7 +65,7 @@ namespace Aventuria.GameEntities
 	  View.followEntity = this;
 	}
 
-	public override void OnDraw()
+	public override void BeginDraw()
 	{
 	  Hitbox.Draw();
 	}
@@ -89,8 +90,9 @@ namespace Aventuria.GameEntities
 		dashDurationCounter++;
 
 		// end dash on  end of duration or collision with wall
-		if (dashDurationCounter >= dashDuration 
-		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float) VerticalSpeed, typeof(TestWall)) != null)  // bogus
+		if (dashDurationCounter >= dashDuration
+		|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float) VerticalSpeed, typeof(Wall)) != null)
 		{
 		  dashing = false;
 		  Speed = 0;
@@ -103,15 +105,18 @@ namespace Aventuria.GameEntities
 		int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
 
 		Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
-		double newDirection = Method.PointDirection(Vector2.Zero, moveDirection); // new
+		double newDirection = Method.PointDirection(Vector2.Zero, moveDirection);
 
 		if (moveDirection != Vector2.Zero)
 		{
 		  Speed = movementSpeed;
 		  Direction = Method.PointDirection(Vector2.Zero, moveDirection);
 
+		  // TODO: collision on diagonal movement: move freely on the axis thats not colliding
+
 		  // if collision stop movement
-		  if (Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float) VerticalSpeed, typeof(TestWall)) != null)
+		  if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
 		  {
 			Speed = 0;
 			Direction = 0;
@@ -161,7 +166,7 @@ namespace Aventuria.GameEntities
 
 	  double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-	  Projectile p = new(X, Y, projectileDirection, projSpeed); // fix projectile position
+	  Projectile p = new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
 
 	  remainingShotCooldown = shotCooldown;
 	}

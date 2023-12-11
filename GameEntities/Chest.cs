@@ -15,7 +15,6 @@ internal class Chest : Entity
 
     public Chest(float X, float Y, int width = 16, int height = 16)
     {
-        Hitbox.Set(width, height);
         this.X = X;
         this.Y = Y;
         chestClosed = new Tiles(@"\Objects\chest_closed.png");

@@ -22,7 +22,6 @@ namespace Aventuria.GameEntities
         {
             Rectangle destRec = new Rectangle(X, Y, hole.FrameWidth * 2, hole.FrameHeight * 2);
             Raylib.DrawTexturePro(hole.tile, hole.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-
         }
         
     }

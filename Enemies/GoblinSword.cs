@@ -1,5 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
+using Aventuria.GameEntities;
 using Raylib_cs;
 
 namespace Aventuria.Enemies
@@ -33,8 +34,16 @@ namespace Aventuria.Enemies
             }
             else
             {
-                Speed = 4;
-                Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
+                if(Method.EntityCollisionPlace(this, this.Position, typeof(GameEntities.Walls)) == null)
+                {
+                    Speed = 4;
+                    Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
+                }
+                else
+                {
+                    Speed = 0;
+                    Direction = 0;
+                }
                 CDCounter++;
             }
         }

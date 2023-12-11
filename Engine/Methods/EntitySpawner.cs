@@ -13,39 +13,35 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-        public static void spawnPlayer(string level)
+        public static void spawnPlayer()
         {
             player = new Player();
+            View.followEntity = player;
         }
 
-        public static void spawnGoblinBomb(string level)
+        public static void spawnGoblinBomb()
         {
             goblinB = new GoblinBomb(0, 0);
-            randomPosition(goblinB, level);
         }
 
-        public static void spawnGoblinSword(string level)
+        public static void spawnGoblinSword()
         {
-            goblinS = new GoblinSword(0, 0);
-            randomPosition(goblinS, level);
+            goblinS = new GoblinSword(320, 320);
         }
 
-        public static void spawnNecromacer(string level)
+        public static void spawnNecromacer()
         {
             necromancer = new Necromancer(0, 0);
-            randomPosition(necromancer, level);
         }
 
-        public static void spawnScryingEye(string level)
+        public static void spawnScryingEye()
         {
             scryingEye = new ScryingEye(0, 0);
-            randomPosition(scryingEye, level);
         }
 
-        public static void spawnSkeletonWizard(string level)
+        public static void spawnSkeletonWizard()
         {
             skeletonWizard = new SkeletonWizard(0, 0);
-            randomPosition(skeletonWizard, level);
         }
 
 

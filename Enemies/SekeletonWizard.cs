@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using Raylib_cs;
 using Aventuria.Methods;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.Enemies
 {
@@ -42,7 +43,8 @@ namespace Aventuria.Enemies
             }
             else
             {
-                moveAway(3);
+                Speed = 3;
+                Direction = -(Method.PointDirection(this.Position, EntitySpawner.player.Position));
                 CDCounter++;
             }
         }

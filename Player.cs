@@ -2,6 +2,7 @@
 
 using Raylib_cs;
 using Aventuria.Methods;
+using Aventuria.GameEntities;
 
 namespace Aventuria
 {
@@ -17,7 +18,7 @@ namespace Aventuria
     int shotCooldown;
 
     bool dashing = false;
-    bool healUp = true;
+    public bool healUp = true;
     int dashDurationCounter = 0;
     int remainingShotCooldown = 0;
     int remainingDashCooldown = 0; 
@@ -58,7 +59,12 @@ namespace Aventuria
       this.dashSpeed = dashSpeed;
     }
 
-    public override void OnLogic()
+
+        public override void OnDraw()
+        {
+            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.WHITE);
+        }
+        public override void OnLogic()
     {
 
       if (remainingShotCooldown > 0) remainingShotCooldown--;
@@ -108,6 +114,7 @@ namespace Aventuria
           Direction = 0;
           Speed = 0;
         }
+        
       }
     }
 

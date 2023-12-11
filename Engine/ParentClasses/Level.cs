@@ -1,4 +1,4 @@
-﻿
+﻿using Aventuria.GameLevels;
 namespace Aventuria
 {
 	internal class Level 
@@ -19,7 +19,7 @@ namespace Aventuria
 			Program.currentLevel = level;
 
 			Program.currentLevel.OnStart();
-		}
+        }
 
 		/// <summary>
 		/// the method that gets called for a single frame when this level is loaded

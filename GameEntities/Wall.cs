@@ -24,7 +24,7 @@ namespace Aventuria.GameEntities
 
     public override void OnDraw()
     {
-      Hitbox.Draw();
+      //Hitbox.Draw();
     }
   }
 }

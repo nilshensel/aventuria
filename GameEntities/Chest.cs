@@ -13,6 +13,7 @@ internal class Chest : Entity
     private bool isOpen; // Add a variable to track chest state
     private bool itemSpawned;
 
+
     public Chest(float X, float Y, int width = 16, int height = 16)
     {
         this.X = X;

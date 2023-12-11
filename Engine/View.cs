@@ -21,7 +21,7 @@ namespace Aventuria
 			public static int WindowHeight { get => windowHeight; }
 		#endregion
 
-		private static float delay = 10;
+		private static float delay = 1;
 		public static float Delay {
 			get => delay;
 			set => delay = Math.Max(1, value);
@@ -61,7 +61,7 @@ namespace Aventuria
 			View.camera.Target = new Vector2(targetX, targetY);
 		  }
 		}
-
+		
 		public static void Update() // without screenshake for now
 		{
 		  if (followEntity != null)

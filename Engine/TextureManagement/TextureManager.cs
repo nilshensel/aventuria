@@ -12,8 +12,8 @@ namespace Aventuria.TextureManagement
 
 		//getter - can't have an indexer in a static class
 		public static ManagedTexture? Get(string key) {
-			if(!managedTextures.ContainsKey(key)) return null;
-			return managedTextures[key];
+			if(managedTextures.ContainsKey(key)) return managedTextures[key];
+			return null;
 		}
 
 		#region loading/unloading methods
@@ -24,12 +24,25 @@ namespace Aventuria.TextureManagement
 			/// <param name="key"> the key used to get the texture later </param>
 			/// <param name="fileName"> the path of the file to load </param>
 			/// <param name="frameCount"> how many frames the file will be cut into </param>
-			public static void LoadMTexture(string key, string fileName, Vector2 origin, int frameCount = 1) {
-				if(managedTextures.ContainsKey(key)) UnloadMTexture(key);
-				managedTextures[key] = new ManagedTexture(Raylib.LoadTexture(DirectoryString + fileName), origin, frameCount);
-			}
-			public static void LoadMTexture(string key, string fileName, float originX = 0, float originY = 0, int frameCount = 1) {
-				LoadMTexture(key, fileName, new Vector2(originX, originY), frameCount);
+			public static ManagedTexture LoadMTexture(string key, string fileName, Vector2 origin = default, int frameCount = 1) {
+				string filePath = DirectoryString + fileName;
+
+				//throw an exception if the file doesn't exist
+				try { if(!File.Exists(filePath)) throw new FileNotFoundException(); }
+				catch(FileNotFoundException) {
+					Console.WriteLine($"TextureManager: could not load '{fileName}'");
+					throw;
+				}
+
+				//check if key already exists
+				if(Get(key) != null) {
+					Console.WriteLine($"TextureManager: '{key}' already has a texture assigned to it!");
+					return managedTextures[key];
+				}
+
+				//load teture and return managed texture
+				managedTextures[key] = new ManagedTexture(Raylib.LoadTexture(filePath), origin, frameCount);
+				return managedTextures[key];
 			}
 
 			/// <summary>
@@ -41,9 +54,7 @@ namespace Aventuria.TextureManagement
 
 				if(Raylib.IsTextureReady(data.Texture)) Raylib.UnloadTexture(data.Texture);
 				managedTextures.Remove(key);
-			
 			}
-		
 
 			/// <summary>
 			/// unloads all managed textures
@@ -95,7 +106,6 @@ namespace Aventuria.TextureManagement
 
 				Raylib.DrawTexturePro(texture.Texture, sourceRec, destRec, origin, -rotation, blendColor);
 			}
-
 		#endregion
 	}
 }

@@ -1,9 +1,8 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using Aventuria.GameEntities;
 using Raylib_cs;
 
-namespace Aventuria.Enemies
+namespace Aventuria.GameEntities.Enemies
 {
     internal class GoblinSword : Enemy
     {
@@ -27,23 +26,14 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, this.Position, EntitySpawner.player))
+            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(20);
                 CDCounter = 0;
             }
             else
             {
-                if(Method.EntityCollisionPlace(this, this.Position, typeof(GameEntities.Walls)) == null)
-                {
-                    Speed = 4;
-                    Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
-                }
-                else
-                {
-                    Speed = 0;
-                    Direction = 0;
-                }
+                move(4, Method.PointDirection(Position, EntitySpawner.player.Position));
                 CDCounter++;
             }
         }

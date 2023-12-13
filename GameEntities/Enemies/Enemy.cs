@@ -2,7 +2,7 @@
 using Aventuria.Methods;
 using System.Numerics;
 
-namespace Aventuria.Enemies
+namespace Aventuria.GameEntities.Enemies
 {
     internal class Enemy : Entity
     {
@@ -28,6 +28,19 @@ namespace Aventuria.Enemies
         {
             get { return attackCD; }
             set { attackCD = value; }
+        }
+
+        public virtual void move(double speed, double direction)
+        {
+            if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(Wall)) == null)
+            {
+                Speed = speed;
+                Direction = direction;
+            }
+            else
+            {
+                Speed = 0;
+            }
         }
 
         public virtual void attack() { }

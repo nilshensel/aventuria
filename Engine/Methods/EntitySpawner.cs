@@ -1,4 +1,5 @@
-﻿using Aventuria.Enemies;
+﻿using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
 using Raylib_cs;
 
 namespace Aventuria.Engine.Methods
@@ -13,35 +14,45 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-        public static void spawnPlayer()
+	    public static void spawnWall(float x, float y, int width, int height)
+	    {
+	      new Wall(x, y, width, height);
+	    }
+
+	    public static void spawnPlayer(string level)
         {
             player = new Player();
             View.followEntity = player;
         }
 
-        public static void spawnGoblinBomb()
+        public static void spawnGoblinBomb(string level)
         {
             goblinB = new GoblinBomb(0, 0);
+            randomPosition(goblinB, level);
         }
 
-        public static void spawnGoblinSword()
+        public static void spawnGoblinSword(string level)
         {
-            goblinS = new GoblinSword(320, 320);
+            goblinS = new GoblinSword(0, 0);
+            randomPosition(goblinS, level);
         }
 
-        public static void spawnNecromacer()
+        public static void spawnNecromacer(string level)
         {
             necromancer = new Necromancer(0, 0);
+            randomPosition(necromancer, level);
         }
 
-        public static void spawnScryingEye()
+        public static void spawnScryingEye(string level)
         {
             scryingEye = new ScryingEye(0, 0);
+            randomPosition(scryingEye, level);
         }
 
-        public static void spawnSkeletonWizard()
+        public static void spawnSkeletonWizard(string level)
         {
             skeletonWizard = new SkeletonWizard(0, 0);
+            randomPosition(skeletonWizard, level);
         }
 
 

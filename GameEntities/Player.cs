@@ -1,0 +1,174 @@
+﻿using System.Numerics;
+
+using Raylib_cs;
+using Aventuria.Methods;
+using System.ComponentModel.Design;
+using System.Runtime.CompilerServices;
+using Aventuria.TextureManagement;
+
+namespace Aventuria.GameEntities
+{
+  internal class Player : Entity
+  {
+	double currentHP;
+	double maxHP;
+	double movementSpeed;
+	double dashSpeed;
+	double dashDuration;
+	double projSpeed;
+	int dashCooldown;
+	int shotCooldown;
+
+	bool dashing = false;
+	bool healUp = true;
+	int dashDurationCounter = 0;
+	int remainingShotCooldown = 0;
+	int remainingDashCooldown = 0;
+	int healAmount = 50;
+
+	public bool HealUp { get => healUp; set => healUp = value; }
+
+	// todo
+	public void takeDamage(double amount)
+	{
+	  currentHP -= amount;
+	  if (currentHP <= 0)
+	  {
+		Destroy();
+	  }
+	}
+
+	// todo properties for the items
+
+	public Player(float X = 200, float Y = 100, int width = 16, int height = 13, 
+				  double movementSpeed = 5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
+				  int shotCooldown = 15, int dashCooldown = 120, int currentHP = 150, int maxHP = 200)
+	{
+	  Hitbox.Set(width, height, new Vector2(8, 5));
+
+	  //IsPersistent = true;
+	  Friction = 1;
+
+	  // Todo: fix spawn position 
+	  this.X = X;
+	  this.Y = Y;
+	  this.movementSpeed = movementSpeed;
+	  this.dashSpeed = dashSpeed;
+	  this.dashDuration = dashDuration;
+	  this.projSpeed = projSpeed;
+	  this.shotCooldown = shotCooldown;
+	  this.dashCooldown = dashCooldown;
+	  this.currentHP = currentHP;
+	  this.maxHP = maxHP;
+	  this.dashSpeed = dashSpeed;
+
+	  View.followEntity = this;
+	}
+
+	public override void BeginDraw()
+	{
+	  Hitbox.Draw();
+	}
+
+	public override void OnLogic()
+	{
+	  if (remainingShotCooldown > 0) remainingShotCooldown--;
+	  if (remainingDashCooldown > 0) remainingDashCooldown--;
+
+	  if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+	  {
+		Heal();
+	  }
+
+	  if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0)
+	  {
+		ShootProjectile();
+	  }
+
+	  if (dashing)
+	  {
+		dashDurationCounter++;
+
+		// end dash on  end of duration or collision with wall
+		if (dashDurationCounter >= dashDuration
+		|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float) VerticalSpeed, typeof(Wall)) != null)
+		{
+		  dashing = false;
+		  Speed = 0;
+		  dashDurationCounter = 0;
+		}
+	  }
+	  else
+	  {
+		int moveDirectionX = (int)Raylib.IsKeyDown(KeyboardKey.KEY_D) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_A);
+		int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
+
+		Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
+		double newDirection = Method.PointDirection(Vector2.Zero, moveDirection);
+
+		if (moveDirection != Vector2.Zero)
+		{
+		  Speed = movementSpeed;
+		  Direction = Method.PointDirection(Vector2.Zero, moveDirection);
+
+		  // TODO: collision on diagonal movement: move freely on the axis thats not colliding
+
+		  // if collision stop movement
+		  if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
+		  {
+			Speed = 0;
+			Direction = 0;
+		  }
+		  else // player is moving
+		  {
+			Speed = movementSpeed;
+
+			Direction = newDirection;
+
+			if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
+			{
+			  Dash();
+			}
+		  }
+		}
+		else // player idle
+		{
+		  Direction = 0;
+		  Speed = 0;
+		}
+	  }
+	}
+
+	private void Dash()
+	{
+	  if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
+	  {
+		remainingDashCooldown = dashCooldown;
+		dashing = true;
+		Speed = dashSpeed;
+	  }
+	}
+
+	private void Heal()
+	{
+	  if (healUp && currentHP < maxHP)
+	  {
+		currentHP = currentHP + healAmount - (currentHP + healAmount) % maxHP; // heal up to full hp
+		healUp = false;
+	  }
+	}
+
+	private void ShootProjectile()
+	{
+	  Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
+
+	  double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+
+	  Projectile p = new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
+
+	  remainingShotCooldown = shotCooldown;
+	}
+  }
+}

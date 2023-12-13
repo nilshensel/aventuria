@@ -29,7 +29,6 @@ namespace Aventuria
         //destructor
         ~Entity()
         {
-            Console.WriteLine($"{this} was properly removed."); //TODO - figure out why the first instance of an entity doesn't get garbage collected; this may not be a problem because it seems to still get removed from the game but maybe this could cause some kinda leak?
             Destroy(false);
         }
 
@@ -273,6 +272,10 @@ namespace Aventuria
 
         public virtual void OnDestroy() { }
 
+
+		public static int Count(Type entityType) {
+			return Program.entityList.Count(x => x.GetType() == entityType);
+		}
         #endregion
     }
 }

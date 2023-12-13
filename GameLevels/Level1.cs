@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Aventuria.GameEntities;
 using Aventuria.Methods;
-using Aventuria.Enemies;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.Engine.Methods;
 
 namespace Aventuria.GameLevels
@@ -15,10 +15,8 @@ namespace Aventuria.GameLevels
          public override void OnStart()
         {
             Level1Layout newLevel1 = new GameEntities.Level1Layout();
-            EntitySpawner.spawnPlayer();
-            EntitySpawner.spawnSkeletonWizard();
-
+            EntitySpawner.spawnPlayer("Level1");
+            EntitySpawner.spawnGoblinSword("Level1");
         }
-
     }
 }

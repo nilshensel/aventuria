@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Aventuria.GameEntities;
 using Raylib_cs;
 
 namespace Aventuria
@@ -67,8 +68,12 @@ namespace Aventuria
             {
                 for (int x = startX; x < startX + columns; x++)
                 {
+                    
+
                     if (textureMap[y, x] <= 4 && !(textureMap[y, x] == 0)) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
                     {
+                        
+
                         if ((x == startX || x == startX + columns - 1) && (y == startY || y == startY + rows - 1))
 
                         {
@@ -80,6 +85,7 @@ namespace Aventuria
                     else if (x == startX) // Left border
                     {
                         textureMap[y, x] = 1;
+
                     }
                     else if (x == startX + columns - 1) // Right border
                     {

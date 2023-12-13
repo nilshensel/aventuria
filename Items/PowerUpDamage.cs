@@ -22,7 +22,7 @@ namespace Aventuria.Items
         }
         public override void Effect()
         {
-            EntitySpawner.player.healUp = true;
+            EntitySpawner.player.HealUp = true;
         }
     }
 }

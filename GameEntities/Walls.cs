@@ -41,7 +41,7 @@ namespace Aventuria.GameEntities
 		{
 		  if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // if wall
 		  {
-			EntitySpawner.WallSpawner(x * Wall.FrameWidth * 2, y * Wall.FrameHeight * 2, Wall.FrameWidth * 2, Wall.FrameHeight * 2); // create wall entity
+			EntitySpawner.spawnWall(x * Wall.FrameWidth * 2, y * Wall.FrameHeight * 2, Wall.FrameWidth * 2, Wall.FrameHeight * 2); // create wall entity
 		  }
 		}
 	  }

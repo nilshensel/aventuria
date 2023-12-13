@@ -8,7 +8,7 @@ using Raylib_cs;
 using Aventuria.Methods;
 using Aventuria.Engine.Methods;
 
-namespace Aventuria.Enemies
+namespace Aventuria.GameEntities.Enemies
 {
     internal class ScryingEyeProjectile : Entity
     {
@@ -19,7 +19,7 @@ namespace Aventuria.Enemies
             Hitbox.Set(4, 4);
 
             Speed = 4;
-            Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
+            Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
         }
 
         private int lifetime = 300;
@@ -32,7 +32,7 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            if(time < lifetime)
+            if (time < lifetime)
             {
                 time++;
             }

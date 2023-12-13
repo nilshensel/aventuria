@@ -1,4 +1,5 @@
 ﻿using Aventuria.Enemies;
+using Aventuria.GameEntities;
 using Raylib_cs;
 
 namespace Aventuria.Engine.Methods
@@ -13,7 +14,12 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-        public static void spawnPlayer(string level)
+	    public static void WallSpawner(float x, float y, int width, int height)
+	    {
+	      new Wall(x, y, width, height);
+	    }
+
+	    public static void spawnPlayer(string level)
         {
             player = new Player();
             View.followEntity = player;

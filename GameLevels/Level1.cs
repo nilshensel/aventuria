@@ -17,8 +17,6 @@ namespace Aventuria.GameLevels
             Level1Layout newLevel1 = new GameEntities.Level1Layout();
             EntitySpawner.spawnPlayer("Level1");
             EntitySpawner.spawnSkeletonWizard("Level1");
-
         }
-
     }
 }

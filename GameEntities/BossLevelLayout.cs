@@ -4,35 +4,37 @@ using System.Numerics;
 
 namespace Aventuria.GameEntities
 {
-    internal class BossLevelLayout : Entity
+    internal class BossLevelLayout : LevelBuilder
     {
-        private static LevelBuilder levelData;
-        public int[,] textureMap { get; private set; }
 
         public BossLevelLayout()
         {
-            levelData = new LevelBuilder(); // Creates a blank array for the tiles
-            textureMap = GenerateSpecificMap();
+            GenerateSpecificMap();
             GenerateHoles();
-            levelData.BeginDraw();
+            GenerateObsticle();
+            int[,] currentTextureMap = GetTextureMap();
+            new Walls(currentTextureMap);
 
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
         {
-            levelData.GenerateRectangle(19, 25, 6, 5);
-            levelData.GenerateRectangle(6, 6, 6, 0);
-            levelData.GenerateRectangle(6, 9, 0, 10);
-            levelData.GenerateRectangle(2, 5, 5, 12);
-            levelData.GenerateRectangle(15, 5, 15, 1);
-            levelData.GenerateRectangle(6, 7, 24, 7);
-            levelData.GenerateRectangle(6, 7, 24, 15);
-
+            GenerateRectangle(19, 25, 6, 5);
+            GenerateRectangle(6, 6, 6, 0);
+            GenerateRectangle(6, 9, 0, 10);
+            GenerateRectangle(2, 5, 5, 12);
+            GenerateRectangle(15, 5, 15, 1);
+            GenerateRectangle(6, 7, 24, 7);
+            GenerateRectangle(6, 7, 24, 15);
 
             return textureMap;
 
         }
         public int[,] GenerateHoles()
+        {
+            return textureMap;
+        }
+        public int[,] GenerateObsticle()
         {
             return textureMap;
         }

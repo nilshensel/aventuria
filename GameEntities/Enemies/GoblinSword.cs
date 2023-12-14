@@ -12,11 +12,13 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(32, 32);
+            Hitbox.Set(16, 16);
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 60;
             CDCounter = AttackCD;
+
+
         }
 
         public override void OnDraw()

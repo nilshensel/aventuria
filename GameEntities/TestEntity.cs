@@ -40,6 +40,8 @@ namespace Aventuria.GameEntities
 
 		public override void OnLogic()
 		{
+			if(Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_LEFT)) View.SetScreenshake(10,20);
+
 			int rl = Raylib.IsKeyDown(KeyboardKey.KEY_D) - Raylib.IsKeyDown(KeyboardKey.KEY_A);
 			int du = Raylib.IsKeyDown(KeyboardKey.KEY_S) - Raylib.IsKeyDown(KeyboardKey.KEY_W);
 

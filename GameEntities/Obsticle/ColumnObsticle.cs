@@ -6,7 +6,6 @@ namespace Aventuria.GameEntities
 {
     internal class ColumnObsticle : Entity 
     {
-
         public ColumnObsticle(int X, int Y, int width = 16, int height = 37)
         {
 			Hitbox.Set(width, height);

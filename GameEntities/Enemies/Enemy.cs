@@ -50,7 +50,7 @@ namespace Aventuria.GameEntities.Enemies
             EntitySpawner.player.takeDamage(amount);
         }
 
-        public void takeDamage(double amount)
+        public virtual void takeDamage(double amount)
         {
             CurrentHP -= amount;
             if (CurrentHP <= 0)

@@ -21,7 +21,6 @@ namespace Aventuria.GameEntities.Obsticle
             Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;
-            this.textureMap = textureMap;
             TextureManager.LoadMTexture("hole", @"Objects\black.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("hole");
         }

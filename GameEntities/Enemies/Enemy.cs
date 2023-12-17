@@ -58,5 +58,16 @@ namespace Aventuria.GameEntities.Enemies
                 Destroy();
             }
         }
-    }
+
+	  public override void EndLogic()
+	  {
+        Entity? proj = Method.EntityCollisionPlace(this, Position, typeof(Projectile)); // check if Enemy is colliding with projectile
+	    
+        if (proj != null)
+	    {
+          proj.Destroy();
+          this.takeDamage(50); // Todo: variable for projectile dmg
+		}
+	  }
+  }
 }

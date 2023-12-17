@@ -11,7 +11,7 @@ namespace Aventuria.GameEntities
 
 
 
-        public ColumnObsticle(int X, int Y, int width = 16, int height = 30)
+        public ColumnObsticle(int X, int Y, int width = 16, int height = 37)
         {
 			Hitbox.Set(width, height);
             this.X = X;
@@ -20,7 +20,7 @@ namespace Aventuria.GameEntities
         }
         public override void OnDraw()
         {
-            Rectangle destRec = new Rectangle(X, Y, hole.FrameWidth * 2, hole.FrameHeight * 2);
+            Rectangle destRec = new Rectangle(X, Y, hole.FrameWidth, hole.FrameHeight);
             Raylib.DrawTexturePro(hole.tile, hole.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
         }
         

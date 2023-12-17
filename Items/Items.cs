@@ -42,7 +42,7 @@ namespace Aventuria.Items
         {
             if (drop)
             {
-                int spawnRange = 30;
+                int spawnRange = 15;
 
                 int randomX = random.Next(-spawnRange, spawnRange + 1);
                 int randomY = random.Next(-spawnRange, spawnRange + 1);
@@ -55,7 +55,7 @@ namespace Aventuria.Items
         }
         public override void OnLogic()
         {
-            float interactionRange = 10.0f;
+            float interactionRange = 5.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
 
             if (distance <= interactionRange)

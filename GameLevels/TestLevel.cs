@@ -12,6 +12,10 @@ namespace Aventuria.GameLevels
 	{
 		public override void OnStart()
 		{
+			View.Zoom = 2;
+
+			View.SetScreenshake(20, 60);
+
 			new TestCollider();
 			new TestCollider();
 			new TestCollider();

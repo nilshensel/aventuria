@@ -1,4 +1,5 @@
-﻿using Aventuria.TextureManagement;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,17 @@ namespace Aventuria.GameEntities
 	public Tiles WallTopAddon { get; private set; }
 	public Tiles WallDownAddon { get; private set; }
 	public Vector2 origin;
+  internal class Walls : Entity
+  {
+	private int Rows;
+	private int Columns;
+	private int[,] textureMap;
+	private Tiles Wall;
+	public Tiles WallLeftAddon { get; private set; }
+	public Tiles WallRightAddon { get; private set; }
+	public Tiles WallTopAddon { get; private set; }
+	public Tiles WallDownAddon { get; private set; }
+	public Vector2 origin;
 
 	public Walls(int[,] TextureMap)
 	{
@@ -34,40 +46,50 @@ namespace Aventuria.GameEntities
 	  WallTopAddon = new Tiles(@"\Objects\wall_top_addon.png");
 	  WallDownAddon = new Tiles(@"\Objects\wall_bottom_addon.png");
 
-        }
+	  for (int y = 0; y < Rows; y++)
+	  {
+		for (int x = 0; x < Columns; x++)
+		{
+		  if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // if wall
+		  {
+			EntitySpawner.spawnWall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
+		  }
+		}
+	  }
+	}
 
-        public override void BeginDraw()
-        {
-            for (int y = 0; y < Rows; y++)
-            {
-                for (int x = 0; x < Columns; x++)
-                {
-                    Rectangle destRec = new Rectangle(x * Wall.FrameWidth * 2, y * Wall.FrameHeight * 2, Wall.FrameWidth * 2, Wall.FrameHeight * 2);
+	public override void BeginDraw()
+	{
+	  for (int y = 0; y < Rows; y++)
+	  {
+		for (int x = 0; x < Columns; x++)
+		{
+		  Rectangle destRec = new Rectangle(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight);
 
-                    if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // Render wall texture on the right
-                    {
-                        Raylib.DrawTexturePro(Wall.tile, Wall.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                        if (textureMap[y, x] == 2) // Render wall texture on the right
-                        {
-                            Raylib.DrawTexturePro(WallRightAddon.tile, WallRightAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                        }
-                        else if (textureMap[y, x] == 1) // Render wall texture on the left
-                        {
-                            Raylib.DrawTexturePro(WallLeftAddon.tile, WallLeftAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                        }
-                        if (textureMap[y, x] == 1 && textureMap[y, x + 1] == 3 && (textureMap[y + 1, x] == 1 || textureMap[y + 1, x] == -1) || textureMap[y, x] == 2 && (textureMap[y, x - 1] == 3 || textureMap[y, x - 1] == -1) && textureMap[y, x + 1] == 0 || textureMap[y, x] == 3 || (textureMap[y, x + 1] == 3 && textureMap[y, x] == -1 && textureMap[y, x - 1] < 5 && x > 0))
-                        {
-                            Raylib.DrawTexturePro(WallTopAddon.tile, WallTopAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-                        }
-                        else if (textureMap[y, x] == 1 && textureMap[y, x + 1] == 4 && (textureMap[y - 1, x] == 1 || textureMap[y - 1, x] == -1) && y > 0 || textureMap[y, x] == 2 && (textureMap[y, x - 1] == 4 || textureMap[y + 1, x] == 0) && textureMap[y, x + 1] == 0 || textureMap[y, x] == 4 || (textureMap[y, x + 1] == 4 && textureMap[y, x] == -1 && textureMap[y, x - 1] < 5 && x > 0))
-                        {
-                            Raylib.DrawTexturePro(WallDownAddon.tile, WallTopAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+		  if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // Render wall texture on the right
+		  {
+			Raylib.DrawTexturePro(Wall.tile, Wall.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+			if (textureMap[y, x] == 2) // Render wall texture on the right
+			{
+			  Raylib.DrawTexturePro(WallRightAddon.tile, WallRightAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+			}
+			else if (textureMap[y, x] == 1) // Render wall texture on the left
+			{
+			  Raylib.DrawTexturePro(WallLeftAddon.tile, WallLeftAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+			}
+			if (textureMap[y, x] == 1 && textureMap[y, x + 1] == 3 && (textureMap[y + 1, x] == 1 || textureMap[y + 1, x] == -1) || textureMap[y, x] == 2 && (textureMap[y, x - 1] == 3 || textureMap[y, x - 1] == -1) && textureMap[y, x + 1] == 0 || textureMap[y, x] == 3 || (textureMap[y, x + 1] == 3 && textureMap[y, x] == -1 && textureMap[y, x - 1] < 5 && x > 0))
+			{
+			  Raylib.DrawTexturePro(WallTopAddon.tile, WallTopAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+			}
+			else if (textureMap[y, x] == 1 && textureMap[y, x + 1] == 4 && (textureMap[y - 1, x] == 1 || textureMap[y - 1, x] == -1) && y > 0 || textureMap[y, x] == 2 && (textureMap[y, x - 1] == 4 || textureMap[y + 1, x] == 0) && textureMap[y, x + 1] == 0 || textureMap[y, x] == 4 || (textureMap[y, x + 1] == 4 && textureMap[y, x] == -1 && textureMap[y, x - 1] < 5 && x > 0))
+			{
+			  Raylib.DrawTexturePro(WallDownAddon.tile, WallTopAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
 
-                        }
+			}
 
-                    }
-                }
-            }
-        }
-    }
+		  }
+		}
+	  }
+	}
+  }
 }

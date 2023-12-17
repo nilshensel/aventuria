@@ -16,7 +16,7 @@ namespace Aventuria.GameEntities
 
     public Wall(float x, float y, int width, int height) 
     {
-      X = x;
+	  X = x;
 	  Y = y;
 	  this.width = width;
 	  this.height = height;

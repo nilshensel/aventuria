@@ -9,7 +9,7 @@ using Aventuria.GameEntities.Obsticle;
 
 namespace Aventuria.GameEntities
 {
-	internal class Player : Entity
+  internal class Player : Entity
   {
 	double currentHP;
 	double maxHP;

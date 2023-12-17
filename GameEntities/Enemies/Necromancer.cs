@@ -8,7 +8,7 @@ using Raylib_cs;
 using Aventuria.Methods;
 using Aventuria.Engine.Methods;
 
-namespace Aventuria.Enemies
+namespace Aventuria.GameEntities.Enemies
 {
     internal class Necromancer : Enemy
     {
@@ -33,14 +33,14 @@ namespace Aventuria.Enemies
 
         public override void OnLogic()
         {
-            if(CDCounter == AttackCD) //to add: && if close enough to player
+            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(40);
                 CDCounter = 0;
             }
             else
             {
-                Direction = Method.PointDirection(this.Position, EntitySpawner.player.Position);
+                move(2, Method.PointDirection(Position, EntitySpawner.player.Position));
                 CDCounter++;
             }
         }

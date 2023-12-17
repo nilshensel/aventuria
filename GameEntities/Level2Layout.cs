@@ -53,7 +53,7 @@ namespace Aventuria.GameEntities
 
         public void GenerateObsticle()
         {
-            new GameEntities.ColumnObsticle(10, 10);
+            new ColumnObsticle(100, 10);
         }
      
         

@@ -9,30 +9,30 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
-    internal class Walls : Entity
-    {
-        private int Rows;
-        private int Columns;
-        private LevelBuilder levelBuilder;
-        private int[,] textureMap;
-        private Tiles Wall;
-        public Tiles WallLeftAddon { get; private set; }
-        public Tiles WallRightAddon { get; private set; }
-        public Tiles WallTopAddon { get; private set; }
-        public Tiles WallDownAddon { get; private set; }
-        public Vector2 origin;
+  internal class Walls : Entity
+  {
+	private int Rows;
+	private int Columns;
+	private LevelBuilder levelBuilder;
+	private int[,] textureMap;
+	private Tiles Wall;
+	public Tiles WallLeftAddon { get; private set; }
+	public Tiles WallRightAddon { get; private set; }
+	public Tiles WallTopAddon { get; private set; }
+	public Tiles WallDownAddon { get; private set; }
+	public Vector2 origin;
 
-        public Walls(int [,] TextureMap)
-        {
-            this.textureMap = TextureMap;
-            TextureManager.LoadMTexture("Wall", @"Objects\wall_left.png", new Vector2(14, 12), 2);
-            Rows = textureMap.GetLength(0);
-            Columns = textureMap.GetLength(1);
-            Wall = new Tiles(@"\Objects\wall_left.png");
-            WallLeftAddon = new Tiles(@"\Objects\wall_edge_mid_left.png");
-            WallRightAddon = new Tiles(@"\Objects\wall_edge_mid_right.png");
-            WallTopAddon = new Tiles(@"\Objects\wall_top_addon.png");
-            WallDownAddon = new Tiles(@"\Objects\wall_bottom_addon.png");
+	public Walls(int[,] TextureMap)
+	{
+	  this.textureMap = TextureMap;
+	  TextureManager.LoadMTexture("Wall", @"Objects\wall_left.png", new Vector2(14, 12), 2);
+	  Rows = textureMap.GetLength(0);
+	  Columns = textureMap.GetLength(1);
+	  Wall = new Tiles(@"\Objects\wall_left.png");
+	  WallLeftAddon = new Tiles(@"\Objects\wall_edge_mid_left.png");
+	  WallRightAddon = new Tiles(@"\Objects\wall_edge_mid_right.png");
+	  WallTopAddon = new Tiles(@"\Objects\wall_top_addon.png");
+	  WallDownAddon = new Tiles(@"\Objects\wall_bottom_addon.png");
 
         }
 

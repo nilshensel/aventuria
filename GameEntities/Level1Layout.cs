@@ -1,4 +1,5 @@
-﻿using Raylib_cs;
+﻿using Aventuria.GameEntities.Obsticle;
+using Raylib_cs;
 using System;
 using System.Numerics;
 
@@ -41,31 +42,32 @@ namespace Aventuria.GameEntities
         }
         public int[,] GenerateHoles()
         {
-            PlaceHole(24, 3, 10);
-            for (int i = 25; i <= 27; i++)
-            {
-                PlaceHole(i, 3, 0);
-            }
-            PlaceHole(12, 1, 10);
-            PlaceHole(12, 2, 10);
-            PlaceHole(13, 3, 0);
-            PlaceHole(14, 3, 0);
-            for (int i = 10; i <= 13; i++)
-            {
-                PlaceHole(10, i, 10);
-            }
-            PlaceHole(24, 20, 11);
+            //PlaceHole(24, 3, 10);
+            //for (int i = 25; i <= 27; i++)
+            //{
+            //    PlaceHole(i, 3, 0);
+            //}
+            //PlaceHole(12, 1, 10);
+            //PlaceHole(12, 2, 10);
+            //PlaceHole(13, 3, 0);
+            //PlaceHole(14, 3, 0);
+            //for (int i = 10; i <= 13; i++)
+            //{
+            //    PlaceHole(10, i, 10);
+            //}
+            //PlaceHole(24, 20, 11);
 
             return textureMap;
         }
 
         public void GenerateObsticle()
         {
-            new ColumnObsticle(385, 660);
-            new ColumnObsticle(352, 660);
-            new ColumnObsticle(385, 690);
-            new ColumnObsticle(352, 690);
-            new Chest(768, 765);
+            new ColumnObsticle(192, 330);
+            new ColumnObsticle(178, 330);
+            new ColumnObsticle(192, 345);
+            new ColumnObsticle(176, 345);
+            new HoleObsticle(100, 200);
+            new Chest(384, 382);
         }
 
 

@@ -17,8 +17,6 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             TextureManager.LoadMTexture("gobbomb_idle", @"Objects\gobbomb_idle.png", new Vector2(20, 20), 2);
             Texture = TextureManager.Get("gobbomb_idle");
-
-
         }
 
 
@@ -28,7 +26,7 @@ namespace Aventuria.GameEntities.Enemies
             if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(40);
-                Destroy();
+                takeDamage(MaxHP);
             }
             else
             {

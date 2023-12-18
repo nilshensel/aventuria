@@ -1,16 +1,14 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class Enemy : Entity
     {
-        public Enemy() : base() { }
-
         private double maxHP;
         private double currentHP;
         private int attackCD;
+        private int enemyCount = 0;
 
         public double MaxHP
         {
@@ -30,6 +28,11 @@ namespace Aventuria.GameEntities.Enemies
             set { attackCD = value; }
         }
 
+        public Enemy() : base()
+        {
+            enemyCount++;
+        }
+
         public virtual void move(double speed, double direction)
         {
             if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(Wall)) == null)
@@ -43,8 +46,6 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-        public virtual void attack() { }
-
         public virtual void attack(double amount)
         {
             EntitySpawner.player.takeDamage(amount);
@@ -56,6 +57,11 @@ namespace Aventuria.GameEntities.Enemies
             if (CurrentHP <= 0)
             {
                 Destroy();
+                enemyCount--;
+                if (enemyCount <= 0)
+                {
+                    new GameEntities.Ladder(X, Y);
+                }
             }
         }
     }

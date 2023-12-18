@@ -1,4 +1,5 @@
 ﻿
+using Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
 using System.Numerics;
 
@@ -7,15 +8,15 @@ namespace Aventuria.GameEntities
     internal class Level2Layout : LevelBuilder
     {
 
+        Walls walls;
 
         public Level2Layout()
         {
             GenerateSpecificMap();
-            GenerateHoles();
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
-            new Walls(currentTextureMap);
-            
+            walls = new Walls(currentTextureMap);
+
         }
 
 
@@ -27,7 +28,6 @@ namespace Aventuria.GameEntities
             GenerateRectangle(5, 8, 13, 0);
             GenerateRectangle(8, 8, 12, 10);
             GenerateRectangle(11, 10, 0, 20);
-            GenerateRectangle(5, 8, 13, 22);
             GenerateRectangle(10, 9, 20, 21);
 
             ////paths
@@ -36,25 +36,51 @@ namespace Aventuria.GameEntities
             GenerateRectangle(3, 4, 14, 7);
             GenerateRectangle(5, 13, 2, 8);
             GenerateRectangle(7, 4, 6, 12);
-            GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(4, 4, 23, 18);
-            GenerateRectangle(4, 4, 17, 24);
-            GenerateRectangle(4, 4, 10, 24);
             GenerateRectangle(3, 4, 19, 12);
             return textureMap;
 
         }
-        public int[,] GenerateHoles()
+        public override int[,] GenerateSecretRoom(int y, int x)
         {
+            walls.Destroy();
+            GenerateRectangle(3, 6, 14, 17);
+            GenerateRectangle(7, 8, 12, 22);
+            new Chest(16 * 28, 16 * 15);
+            textureMap[y, x] = 5;
+            walls = new Walls(textureMap);
             return textureMap;
         }
 
         public void GenerateObsticle()
         {
-            new ColumnObsticle(100, 10);
+            for (int i = 1; i <= 3; i++)
+            {
+                new HoleObsticle(i, 4);
+                new HoleObsticle(4, i);
+
+                new HoleObsticle(2, 13 + i);
+                new HoleObsticle(i, 25 + i);
+            }
+            for(int i = 1; i <= 2; i++)
+            {
+                new HoleObsticle(5 + i, 6);
+            }
+            for(int i = 1; i <= 4; i++)
+            {
+                new HoleObsticle(5, i + 6);
+
+                new HoleObsticle(22 + i, 6);
+                new HoleObsticle(22 + i, 5);
+                new HoleObsticle(22 + i, 4);
+
+                new HoleObsticle(23 + i, 23);
+                new HoleObsticle(23 + i, 25);
+                new HoleObsticle(23 + i, 24);
+
+            }
+            new SecretDoor(17, 15, this);
         }
-     
-        
     }
 }
 

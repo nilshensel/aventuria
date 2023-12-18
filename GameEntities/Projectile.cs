@@ -1,4 +1,5 @@
-﻿using Raylib_cs;
+﻿using Aventuria.Methods;
+using Raylib_cs;
 
 namespace Aventuria.GameEntities
 {
@@ -18,6 +19,12 @@ namespace Aventuria.GameEntities
 
         public override void OnLogic()
         {
+            // destroy projectile on collision with a wall entity
+            if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
+            {
+                lifeTimer = 0;
+            }
+                
             if (lifeTimer > 0) lifeTimer--;
             else Destroy();
         }

@@ -9,12 +9,13 @@ namespace Aventuria.GameEntities
 {
     internal class Level1Layout : LevelBuilder
     {
+        Walls walls;
         public Level1Layout()
         {
             GenerateSpecificMap();
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
-            new Walls(currentTextureMap);
+            walls = new Walls(currentTextureMap);
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
@@ -37,23 +38,23 @@ namespace Aventuria.GameEntities
             return textureMap;
 
         }
-        public override int[,] GenerateSecretRoom()
+        public override int[,] GenerateSecretRoom(int y, int x)
         {
+            walls.Destroy();
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
             new Chest(384, 382);
-
+            textureMap[y, x] = 5;
+            walls = new Walls(textureMap);
             return textureMap;
-
-
         }
 
         public void GenerateObsticle()
         {
-            new ColumnObsticle(192, 330);
-            new ColumnObsticle(176, 330);
-            new ColumnObsticle(192, 345);
-            new ColumnObsticle(176, 345);
+            new ColumnObsticle(12, 21);
+            new ColumnObsticle(11, 21);
+            new ColumnObsticle(12, 22);
+            new ColumnObsticle(11, 22);
             for (int i = 24; i <= 27; i++)
             {
                 new HoleObsticle(3, i);

@@ -11,6 +11,7 @@ namespace Aventuria.GameEntities.Obsticle
     internal class SecretDoor : Enemies.Enemy
     {
         LevelBuilder levelBuilder;
+        private int[,] textureMap;
         public SecretDoor(float x, float y, LevelBuilder level) : base()
         {
             X = 16 * x;
@@ -21,7 +22,8 @@ namespace Aventuria.GameEntities.Obsticle
             levelBuilder = level;
             TextureManager.LoadMTexture("wall_hole", @"Objects\wall_hole.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("wall_hole");
-            takeDamage(10);
+            textureMap = level.GetTextureMap();
+            textureMap[(int)y,(int) x] = 5;
         }
 
             public override void takeDamage(double amount)
@@ -30,7 +32,7 @@ namespace Aventuria.GameEntities.Obsticle
                 if (CurrentHP <= 0)
                 {
                     Destroy();
-                    levelBuilder.GenerateSecretRoom();
+                    levelBuilder.GenerateSecretRoom((int) Y / 16, (int) X / 16);
                     
                 }
             }

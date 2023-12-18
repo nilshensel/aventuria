@@ -40,8 +40,8 @@ namespace Aventuria.GameEntities
 
 	// todo properties for the items
 
-	public Player(float X = 200, float Y = 100, int width = 16, int height = 13, 
-				  double movementSpeed = 5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
+	public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
+				  double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
 				  int shotCooldown = 15, int dashCooldown = 120, int currentHP = 150, int maxHP = 200)
 	{
 	  Hitbox.Set(width, height, new Vector2(8, 5));
@@ -63,9 +63,13 @@ namespace Aventuria.GameEntities
 	  this.dashSpeed = dashSpeed;
 
 	  View.followEntity = this;
+
+		TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
+		TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
+		Texture = TextureManager.Get("wizard_idle");
 	}
 
-	public override void BeginDraw()
+        public override void BeginDraw()
 	{
 	  Hitbox.Draw();
 	}
@@ -123,8 +127,9 @@ namespace Aventuria.GameEntities
 		  }
 		  else // player is moving
 		  {
-			Speed = movementSpeed;
-
+            Texture = TextureManager.Get("wizard_move");
+            TextureSpeed = 0.05f;
+            Speed = movementSpeed;
 			Direction = newDirection;
 
 			if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
@@ -135,8 +140,10 @@ namespace Aventuria.GameEntities
 		}
 		else // player idle
 		{
-		  Direction = 0;
-		  Speed = 0;
+            Texture = TextureManager.Get("wizard_idle");
+            TextureSpeed = 0.05f;
+            Direction = 0;
+			Speed = 0;
 		}
 	  }
 	}

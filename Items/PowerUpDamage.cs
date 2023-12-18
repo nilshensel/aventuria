@@ -1,8 +1,10 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -14,12 +16,10 @@ namespace Aventuria.Items
         {
             this.X = x;
             this.Y = y;
+            TextureManager.LoadMTexture("manaPotion", @"Objects\manaPotion.png", new Vector2(0, 0), 1);
+            Texture = TextureManager.Get("manaPotion");
         }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, 32, 32, Color.RED);
-        }
         public override void Effect()
         {
             EntitySpawner.player.HealUp = true;

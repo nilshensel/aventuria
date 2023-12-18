@@ -14,7 +14,6 @@ namespace Aventuria.GameEntities
   {
 	private int Rows;
 	private int Columns;
-	private LevelBuilder levelBuilder;
 	private int[,] textureMap;
 	private Tiles Wall;
 	public Tiles WallLeftAddon { get; private set; }
@@ -41,7 +40,7 @@ namespace Aventuria.GameEntities
 		{
 		  if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // if wall
 		  {
-			EntitySpawner.spawnWall(x * Wall.FrameWidth * 2, y * Wall.FrameHeight * 2, Wall.FrameWidth * 2, Wall.FrameHeight * 2); // create wall entity
+			EntitySpawner.spawnWall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
 		  }
 		}
 	  }
@@ -53,7 +52,7 @@ namespace Aventuria.GameEntities
 	  {
 		for (int x = 0; x < Columns; x++)
 		{
-		  Rectangle destRec = new Rectangle(x * Wall.FrameWidth * 2, y * Wall.FrameHeight * 2, Wall.FrameWidth * 2, Wall.FrameHeight * 2);
+		  Rectangle destRec = new Rectangle(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight);
 
 		  if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // Render wall texture on the right
 		  {

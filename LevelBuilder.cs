@@ -137,7 +137,7 @@ namespace Aventuria
             {
                 for (int x = 0; x < Columns; x++)
                 {
-                    Rectangle destRec = new Rectangle(x * FloorTextures[0].FrameWidth * 2, y * FloorTextures[0].FrameHeight * 2, FloorTextures[0].FrameWidth * 2, FloorTextures[0].FrameHeight * 2);
+                    Rectangle destRec = new Rectangle(x * FloorTextures[0].FrameWidth, y * FloorTextures[0].FrameHeight, FloorTextures[0].FrameWidth, FloorTextures[0].FrameHeight);
 
                     if (textureMap[y, x] >= 5 && textureMap[y, x] <= 9) // Render random floor according to the pattern 
                     {

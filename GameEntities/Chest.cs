@@ -20,7 +20,7 @@ internal class Chest : Entity
         this.Y = Y;
         chestClosed = new Tiles(@"\Objects\chest_closed.png");
         chestOpen = new Tiles(@"\Objects\chest_open.png");
-        destRec = new Rectangle(X, Y, chestClosed.FrameWidth * 2, chestClosed.FrameHeight * 2);
+        destRec = new Rectangle(X, Y, chestClosed.FrameWidth, chestClosed.FrameHeight);
         isOpen = false; // Initialize as closed
         itemSpawned = false;
     }

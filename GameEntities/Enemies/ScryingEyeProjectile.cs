@@ -1,17 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using Aventuria.Engine.Methods;
+using Raylib_cs;
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class ScryingEyeProjectile : Entity
     {
+        private int lifetime = 300;
+        private int time = 0;
+
         public ScryingEyeProjectile(float x, float y)
         {
             X = x;
@@ -22,9 +19,6 @@ namespace Aventuria.GameEntities.Enemies
             Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
         }
 
-        private int lifetime = 300;
-        private int time = 0;
-
         public override void OnDraw()
         {
             Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLACK);
@@ -34,6 +28,15 @@ namespace Aventuria.GameEntities.Enemies
         {
             if (time < lifetime)
             {
+                if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+                {
+                    EntitySpawner.player.takeDamage(20);
+                    Destroy();
+                }
+                if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
+                {
+                    Destroy();
+                }
                 time++;
             }
             else

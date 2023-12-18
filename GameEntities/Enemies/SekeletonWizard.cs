@@ -12,21 +12,18 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class SkeletonWizard : Enemy
     {
+        private int CDCounter;
+        SkeletonWizardProjectile projectile;
+
         public SkeletonWizard(float x, float y) : base()
         {
             X = x;
             Y = y;
-            Hitbox.Set(48, 48);
+            Hitbox.Set(24, 24);
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 300;
-        }
-
-        private int CDCounter = 0;
-
-        public override void attack()
-        {
-            SkeletonWizardProjectile projectile = new SkeletonWizardProjectile(X, Y);
+            CDCounter = AttackCD;
         }
 
         public override void OnDraw()
@@ -36,9 +33,9 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (CDCounter == AttackCD)
+            if (CDCounter == AttackCD && projectile == null)
             {
-                attack();
+                projectile = new SkeletonWizardProjectile(X, Y);
                 CDCounter = 0;
             }
             else

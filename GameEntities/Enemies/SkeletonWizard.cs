@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 using Raylib_cs;
 using Aventuria.Methods;
 using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
+using System.Numerics;
+using Aventuria.TextureManagement;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -24,11 +27,8 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 300;
             CDCounter = AttackCD;
-        }
-
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.GREEN);
+            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\evilSkeletonGuy_idle.png", new Vector2(20, 20), 4);
+            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\evilSkeletonGuy_move.png", new Vector2(20, 20), 2);
         }
 
         public override void OnLogic()
@@ -41,6 +41,14 @@ namespace Aventuria.GameEntities.Enemies
             else
             {
                 move(3, -Method.PointDirection(Position, EntitySpawner.player.Position));
+                if(Speed == 0)
+                {
+                    Texture = TextureManager.Get("evilSkeletonGuy_idle");
+                }
+                else
+                {
+                    Texture = TextureManager.Get("evilSkeletonGuy_move");
+                }
                 CDCounter++;
             }
         }

@@ -26,8 +26,10 @@ namespace Aventuria.GameEntities
 	int remainingShotCooldown = 0;
 	int remainingDashCooldown = 0;
 	int healAmount = 50;
+    public bool hasKey = false;
 
-	public bool HealUp { get => healUp; set => healUp = value; }
+
+        public bool HealUp { get => healUp; set => healUp = value; }
 
 	// todo
 	public void takeDamage(double amount)
@@ -80,7 +82,7 @@ namespace Aventuria.GameEntities
 	  if (remainingShotCooldown > 0) remainingShotCooldown--;
 	  if (remainingDashCooldown > 0) remainingDashCooldown--;
 
-	  if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+	  if (Raylib.IsKeyDown(KeyboardKey.KEY_Q))
 	  {
 		Heal();
 	  }

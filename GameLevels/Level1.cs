@@ -7,6 +7,7 @@ using Aventuria.GameEntities;
 using Aventuria.Methods;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.Engine.Methods;
+using Aventuria.Items;
 
 namespace Aventuria.GameLevels
 {
@@ -18,6 +19,8 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnPlayer("Level1", 30 ,30);
             EntitySpawner.spawnGoblinSword("Level1");
             EntitySpawner.spawnGoblinBomb("Level1");
+            new Key(16 * 11, 16 * 14);
+
         }
     }
 }

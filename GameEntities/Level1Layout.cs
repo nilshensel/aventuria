@@ -68,6 +68,7 @@ namespace Aventuria.GameEntities
                 new HoleObsticle(i, 10);
             }
             new SecretDoor(20, 24, this);
+            new Door(2, -1, this, new GameLevels.Level2());
 
         }
 

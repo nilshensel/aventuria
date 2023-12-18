@@ -80,6 +80,8 @@ namespace Aventuria.GameEntities
 
             }
             new SecretDoor(17, 15, this);
+            new Door(13, 1, this, new GameLevels.BossLevel());
+
         }
     }
 }

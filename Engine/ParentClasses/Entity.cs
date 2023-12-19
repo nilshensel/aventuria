@@ -273,9 +273,26 @@ namespace Aventuria
         public virtual void OnDestroy() { }
 
 
+        /// <summary>
+        /// get the amount of a given entity type that are currently alive
+        /// </summary>
+        /// <param name="entityType"></param>
+        /// <returns></returns>
 		public static int Count(Type entityType) {
 			return Program.entityList.Count(x => x.GetType() == entityType);
 		}
+
+        /// <summary>
+        /// get the amount of multiple entity types that are currently alive
+        /// </summary>
+        /// <param name="entityType"></param>
+        /// <returns></returns>
+        public static int Count(Type[] entityType) {
+            int num = 0;
+            foreach (Type t in entityType) num += Count(t);
+
+            return num;
+        }
         #endregion
     }
 }

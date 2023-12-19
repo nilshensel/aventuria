@@ -20,7 +20,11 @@ namespace Aventuria.GameEntities.Enemies
 
 
         }
-
+        public override void OnDraw()
+	    {
+          base.OnDraw();
+	      Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.RED);
+	    }
 
         public override void OnLogic()
         {

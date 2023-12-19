@@ -66,7 +66,7 @@ namespace Aventuria.GameEntities.Enemies
         if (proj != null)
 	    {
           proj.Destroy();
-          this.takeDamage(50); // Todo: variable for projectile dmg
+          this.takeDamage(EntitySpawner.player.DamageAmount); 
 		}
 	  }
   }

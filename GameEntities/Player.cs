@@ -15,18 +15,23 @@ namespace Aventuria.GameEntities
 	double movementSpeed;
 	double dashSpeed;
 	double dashDuration;
+	double projDamage;
 	double projSpeed;
 	int dashCooldown;
 	int shotCooldown;
+	int healAmount;
+
+	int currentAmmo; 
+	int maxAmmo; 
 
 	bool dashing = false;
 	bool healUp = true;
 	int dashDurationCounter = 0;
 	int remainingShotCooldown = 0;
 	int remainingDashCooldown = 0;
-	int healAmount = 50;
 
 	public bool HealUp { get => healUp; set => healUp = value; }
+	public double DamageAmount { get => projDamage; set => projDamage = value; }
 
 	// todo
 	public void takeDamage(double amount)
@@ -38,18 +43,15 @@ namespace Aventuria.GameEntities
 	  }
 	}
 
-	// todo properties for the items
-
 	public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
-				  double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 20,
-				  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200)
+				  double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
+				  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, double projDamage = 50, int healAmount = 50)
 	{
 	  Hitbox.Set(width, height, new Vector2(8, 5));
 
-	  //IsPersistent = true;
+	  IsPersistent = true;
 	  Friction = 1;
 
-	  // Todo: fix spawn position 
 	  this.X = X;
 	  this.Y = Y;
 	  this.movementSpeed = movementSpeed;
@@ -61,12 +63,14 @@ namespace Aventuria.GameEntities
 	  this.currentHP = currentHP;
 	  this.maxHP = maxHP;
 	  this.dashSpeed = dashSpeed;
+	  this.projDamage = projDamage;
+	  this.healAmount = healAmount;
 
 	  View.followEntity = this;
 
-		//TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
-		//TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
-		//Texture = TextureManager.Get("wizard_idle");
+	  //TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
+	  //TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
+	  //Texture = TextureManager.Get("wizard_idle");
 	}
 
     public override void BeginDraw()
@@ -95,7 +99,7 @@ namespace Aventuria.GameEntities
 
 		// end dash on  end of duration or collision with wall
 		if (dashDurationCounter >= dashDuration
-		|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
 		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float) VerticalSpeed, typeof(Wall)) != null)
 		{
 		  dashing = false;
@@ -123,12 +127,12 @@ namespace Aventuria.GameEntities
 			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
 		  {
 			if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX*(float)Speed, Y, typeof(Wall)) == null) { // only coliding on y-axis
-			  Direction = moveDirectionX == -1 ? 180 : 0; // slide along wall
+			  Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
 			  // add texture
 			}
 			else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(Wall)) == null) // only coliding on x-axis
 			{ 
-			  Direction = moveDirectionY == -1 ? 90 : -90; // slide along wall
+			  Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
 			  // add texture
 			}
 			else {
@@ -180,8 +184,6 @@ namespace Aventuria.GameEntities
 
 	private void ShootProjectile()
 	{
-	  View.SetScreenshake(2, 5);
-
 	  Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
 	  double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
@@ -189,6 +191,8 @@ namespace Aventuria.GameEntities
 	  Projectile p = new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
 
 	  remainingShotCooldown = shotCooldown;
+
+	  View.SetScreenshake(2, 5);
 	}
   }
 }

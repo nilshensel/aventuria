@@ -31,6 +31,7 @@ namespace Aventuria.GameEntities.Enemies
         public Enemy() : base()
         {
             enemyCount++;
+
         }
 
         public virtual void move(double speed, double direction)
@@ -51,7 +52,7 @@ namespace Aventuria.GameEntities.Enemies
             EntitySpawner.player.takeDamage(amount);
         }
 
-        public void takeDamage(double amount)
+        public virtual void takeDamage(double amount)
         {
             CurrentHP -= amount;
             if (CurrentHP <= 0)
@@ -60,7 +61,7 @@ namespace Aventuria.GameEntities.Enemies
                 enemyCount--;
                 if (enemyCount <= 0)
                 {
-                    new GameEntities.Ladder(X, Y);
+                    new Items.Key((int)X,(int) Y);
                 }
             }
         }

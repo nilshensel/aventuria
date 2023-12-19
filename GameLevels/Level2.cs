@@ -15,7 +15,7 @@ namespace Aventuria.GameLevels
         public override void OnStart()
         {
             new GameEntities.Level2Layout();
-            EntitySpawner.spawnPlayer("Level2", 16* 14, 16 * 16);
+            EntitySpawner.spawnPlayer(16 * 14, 16 * 16);
             new Key(16 * 11, 16 * 16);
         }
     }

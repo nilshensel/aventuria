@@ -31,6 +31,7 @@ namespace Aventuria.GameEntities.Enemies
         public Enemy() : base()
         {
             enemyCount++;
+
         }
 
         public virtual void move(double speed, double direction)
@@ -60,20 +61,9 @@ namespace Aventuria.GameEntities.Enemies
                 enemyCount--;
                 if (enemyCount <= 0)
                 {
-                    new GameEntities.Ladder(X, Y);
+                    new Items.Key((int)X,(int) Y);
                 }
             }
         }
-        public override void EndLogic()
-        {
-            Entity? proj = Method.EntityCollisionPlace(this, Position, typeof(Projectile)); // check if Enemy is colliding with projectile
-
-            if (proj != null)
-            {
-                proj.Destroy();
-                this.takeDamage(50); // Todo: variable for projectile dmg
-            }
-        }
-
     }
 }

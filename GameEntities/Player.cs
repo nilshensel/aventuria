@@ -49,7 +49,7 @@ namespace Aventuria.GameEntities
 	{
 	  Hitbox.Set(width, height, new Vector2(8, 5));
 
-	  IsPersistent = true;
+	  //IsPersistent = true;
 	  Friction = 1;
 
 	  // Todo: fix spawn position 

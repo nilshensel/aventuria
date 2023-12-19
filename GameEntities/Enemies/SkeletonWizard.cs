@@ -9,7 +9,6 @@ using Aventuria.Methods;
 using Aventuria.Engine.Methods;
 using Aventuria.TextureManagement;
 using System.Numerics;
-using Aventuria.TextureManagement;
 
 namespace Aventuria.GameEntities.Enemies
 {

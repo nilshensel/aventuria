@@ -279,7 +279,7 @@ namespace Aventuria
         /// <param name="entityType"></param>
         /// <returns></returns>
 		public static int Count(Type entityType) {
-			return Program.entityList.Count(x => x.GetType() == entityType);
+            return Program.entityList.Count(x => x.GetType() == entityType || x.GetType().IsSubclassOf(entityType));
 		}
 
         /// <summary>

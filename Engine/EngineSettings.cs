@@ -6,11 +6,7 @@ namespace Aventuria
 
     internal static class Defaults
     {
-
-        public static Level level1 = new Aventuria.GameLevels.Level1();
-        public static Level level2 = new Aventuria.GameLevels.Level2();
-        public static Level bossLevel = new Aventuria.GameLevels.BossLevel();
-        public static Level DefaultLevel = level1;   //the level that gets loaded when the game starts
+        public static Level DefaultLevel = new Aventuria.GameLevels.Level1();   //the level that gets loaded when the game starts
 
         public static int WindowWidth = 640;    //the window width (and also the view width)
         public static int WindowHeight = 360;   //the window height (and also the view height)

@@ -41,8 +41,8 @@ namespace Aventuria.GameEntities
 	// todo properties for the items
 
 	public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
-				  double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
-				  int shotCooldown = 15, int dashCooldown = 120, int currentHP = 150, int maxHP = 200)
+				  double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 20,
+				  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200)
 	{
 	  Hitbox.Set(width, height, new Vector2(8, 5));
 
@@ -64,12 +64,12 @@ namespace Aventuria.GameEntities
 
 	  View.followEntity = this;
 
-		TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
-		TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
-		Texture = TextureManager.Get("wizard_idle");
+		//TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
+		//TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
+		//Texture = TextureManager.Get("wizard_idle");
 	}
 
-        public override void BeginDraw()
+    public override void BeginDraw()
 	{
 	  Hitbox.Draw();
 	}
@@ -79,7 +79,7 @@ namespace Aventuria.GameEntities
 	  if (remainingShotCooldown > 0) remainingShotCooldown--;
 	  if (remainingDashCooldown > 0) remainingDashCooldown--;
 
-	  if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+	  if (Raylib.IsKeyDown(KeyboardKey.KEY_Q))
 	  {
 		Heal();
 	  }
@@ -101,6 +101,8 @@ namespace Aventuria.GameEntities
 		  dashing = false;
 		  Speed = 0;
 		  dashDurationCounter = 0;
+
+		  View.SetScreenshake(4, 8);
 		}
 	  }
 	  else
@@ -116,19 +118,28 @@ namespace Aventuria.GameEntities
 		  Speed = movementSpeed;
 		  Direction = Method.PointDirection(Vector2.Zero, moveDirection);
 
-		  // TODO: collision on diagonal movement: move freely on the axis thats not colliding
-
 		  // if collision stop movement
 		  if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
 			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
 		  {
-			Speed = 0;
-			Direction = 0;
+			if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX*(float)Speed, Y, typeof(Wall)) == null) { // only coliding on y-axis
+			  Direction = moveDirectionX == -1 ? 180 : 0; // slide along wall
+			  // add texture
+			}
+			else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(Wall)) == null) // only coliding on x-axis
+			{ 
+			  Direction = moveDirectionY == -1 ? 90 : -90; // slide along wall
+			  // add texture
+			}
+			else {
+			  Speed = 0;
+			  Direction = 0;
+			}
 		  }
-		  else // player is moving
+		  else // no collision
 		  {
-            Texture = TextureManager.Get("wizard_move");
-            TextureSpeed = 0.05f;
+            //Texture = TextureManager.Get("wizard_move");
+            //TextureSpeed = 0.05f;
             Speed = movementSpeed;
 			Direction = newDirection;
 
@@ -140,8 +151,8 @@ namespace Aventuria.GameEntities
 		}
 		else // player idle
 		{
-            Texture = TextureManager.Get("wizard_idle");
-            TextureSpeed = 0.05f;
+            //Texture = TextureManager.Get("wizard_idle");
+            //TextureSpeed = 0.05f;
             Direction = 0;
 			Speed = 0;
 		}
@@ -169,6 +180,8 @@ namespace Aventuria.GameEntities
 
 	private void ShootProjectile()
 	{
+	  View.SetScreenshake(2, 5);
+
 	  Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
 	  double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position

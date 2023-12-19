@@ -9,7 +9,7 @@ namespace Aventuria.GameEntities
         int lifeTimer = 600;
         public Projectile(float X, float Y, double Direction, double Speed)
         {
-            Hitbox.Set(6, 6);
+            Hitbox.Set(4, 4);
 
             // todo: fix x, y
             this.X = X;

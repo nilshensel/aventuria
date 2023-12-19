@@ -7,28 +7,24 @@ using System.Threading.Tasks;
 using Raylib_cs;
 using Aventuria.Methods;
 using System.Diagnostics.Metrics;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class SkeletonWizardProjectile : Enemy
     {
+        private int CDCounter;
+
         public SkeletonWizardProjectile(float x, float y)
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
-
+            Hitbox.Set(8, 8);
             Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
             AttackCD = 120;
-        }
-
-        private int CDCounter = 0;
-
-        public override void attack()
-        {
-
+            CDCounter = AttackCD;
         }
 
         public override void OnDraw()
@@ -38,14 +34,14 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (CDCounter == AttackCD) //to add: if close enough to player
+            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
-                attack();
+                attack(20);
                 CDCounter = 0;
             }
             else
             {
-                Direction = 0; // to add: direction player
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
                 CDCounter++;
             }
 

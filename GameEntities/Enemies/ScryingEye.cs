@@ -6,28 +6,24 @@ using System.Threading.Tasks;
 
 using Raylib_cs;
 using Aventuria.Methods;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class ScryingEye : Enemy
     {
+        private int CDCounter;
+        private bool active = false;
+
         public ScryingEye(float x, float y) : base()
         {
             X = x;
             Y = y;
-            Hitbox.Set(48, 48);
-
+            Hitbox.Set(24, 24);
             MaxHP = 250;
             CurrentHP = MaxHP;
             AttackCD = 180;
-        }
-
-        private int CDCounter = 0;
-        private bool active = false;
-
-        public override void attack()
-        {
-            ScryingEyeProjectile projectile = new ScryingEyeProjectile(X, Y);
+            CDCounter = AttackCD;
         }
 
         public override void OnDraw()
@@ -37,14 +33,14 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (!active) //to add: && if close enough to player
+            if (!active && Method.PointDistance(this.Position, EntitySpawner.player.Position) <= 96)
             {
                 active = true;
             }
 
-            if (active && CDCounter == AttackCD)
+            if (active && CDCounter >= AttackCD)
             {
-                attack();
+                new ScryingEyeProjectile(X, Y);
                 CDCounter = 0;
             }
             else

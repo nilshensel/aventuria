@@ -7,6 +7,9 @@ using Aventuria.GameEntities;
 using Aventuria.Methods;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.Engine.Methods;
+using Aventuria.Items;
+using Raylib_cs;
+using Aventuria.GameEntities.Obsticle;
 
 namespace Aventuria.GameLevels
 {

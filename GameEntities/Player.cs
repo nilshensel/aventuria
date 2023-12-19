@@ -5,6 +5,7 @@ using Aventuria.Methods;
 using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
+using Aventuria.GameEntities.Obsticle;
 
 namespace Aventuria.GameEntities
 {
@@ -25,8 +26,10 @@ namespace Aventuria.GameEntities
 	int remainingShotCooldown = 0;
 	int remainingDashCooldown = 0;
 	int healAmount = 50;
+    public bool hasKey = false;
 
-	public bool HealUp { get => healUp; set => healUp = value; }
+
+        public bool HealUp { get => healUp; set => healUp = value; }
 
 	// todo
 	public void takeDamage(double amount)
@@ -46,7 +49,7 @@ namespace Aventuria.GameEntities
 	{
 	  Hitbox.Set(width, height, new Vector2(8, 5));
 
-	  IsPersistent = true;
+	  //IsPersistent = true;
 	  Friction = 1;
 
 	  // Todo: fix spawn position 
@@ -79,7 +82,7 @@ namespace Aventuria.GameEntities
 	  if (remainingShotCooldown > 0) remainingShotCooldown--;
 	  if (remainingDashCooldown > 0) remainingDashCooldown--;
 
-	  if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+	  if (Raylib.IsKeyDown(KeyboardKey.KEY_Q))
 	  {
 		Heal();
 	  }
@@ -120,7 +123,9 @@ namespace Aventuria.GameEntities
 
 		  // if collision stop movement
 		  if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
-			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
+			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
+			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(HoleObsticle)) != null
+              || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
 		  {
 			Speed = 0;
 			Direction = 0;

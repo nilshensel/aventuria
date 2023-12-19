@@ -55,7 +55,7 @@ namespace Aventuria.Items
         }
         public override void OnLogic()
         {
-            float interactionRange = 5.0f;
+            float interactionRange = 15.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
 
             if (distance <= interactionRange)

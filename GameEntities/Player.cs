@@ -21,8 +21,8 @@ namespace Aventuria.GameEntities
 	int shotCooldown;
 	int healAmount;
 
-	int currentAmmo; 
-	int maxAmmo; 
+	int currentAmmo;
+	int maxAmmo;
 
 	bool dashing = false;
 	bool healUp = true;
@@ -43,7 +43,7 @@ namespace Aventuria.GameEntities
 	  }
 	}
 
-	public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
+	public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 10,
 				  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, double projDamage = 50, int healAmount = 50)
 	{
@@ -73,7 +73,7 @@ namespace Aventuria.GameEntities
 	  //Texture = TextureManager.Get("wizard_idle");
 	}
 
-    public override void BeginDraw()
+	public override void BeginDraw()
 	{
 	  Hitbox.Draw();
 	}
@@ -99,8 +99,8 @@ namespace Aventuria.GameEntities
 
 		// end dash on  end of duration or collision with wall
 		if (dashDurationCounter >= dashDuration
-		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
-		|| Method.EntityCollisionPlace(this, X + (float) HorizontalSpeed, Y + (float) VerticalSpeed, typeof(Wall)) != null)
+		|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+		|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
 		{
 		  dashing = false;
 		  Speed = 0;
@@ -122,29 +122,31 @@ namespace Aventuria.GameEntities
 		  Speed = movementSpeed;
 		  Direction = Method.PointDirection(Vector2.Zero, moveDirection);
 
-		  // if collision stop movement
 		  if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
 			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
 		  {
-			if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX*(float)Speed, Y, typeof(Wall)) == null) { // only coliding on y-axis
+			if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(Wall)) == null)
+			{ // only coliding on y-axis
 			  Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
-			  // add texture
+														  // add texture
 			}
 			else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(Wall)) == null) // only coliding on x-axis
-			{ 
+			{
 			  Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
-			  // add texture
+														   // add texture
 			}
-			else {
+			else
+			{ // stop movement on collision
 			  Speed = 0;
 			  Direction = 0;
+			  // add idle texture
 			}
 		  }
-		  else // no collision
+		  else
 		  {
-            //Texture = TextureManager.Get("wizard_move");
-            //TextureSpeed = 0.05f;
-            Speed = movementSpeed;
+			//Texture = TextureManager.Get("wizard_move");
+			//TextureSpeed = 0.05f;
+			Speed = movementSpeed;
 			Direction = newDirection;
 
 			if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
@@ -155,10 +157,10 @@ namespace Aventuria.GameEntities
 		}
 		else // player idle
 		{
-            //Texture = TextureManager.Get("wizard_idle");
-            //TextureSpeed = 0.05f;
-            Direction = 0;
-			Speed = 0;
+		  //Texture = TextureManager.Get("wizard_idle");
+		  //TextureSpeed = 0.05f;
+		  Direction = 0;
+		  Speed = 0;
 		}
 	  }
 	}

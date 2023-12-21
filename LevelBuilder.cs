@@ -117,9 +117,8 @@ namespace Aventuria
         #endregion
 
         #region PlaceHole
-        public int[,] PlaceHole(int y, int x, int number)
+        public virtual int[,] GenerateSecretRoom(int y, int x)
         {
-            textureMap[y, x] = number;
             return textureMap;
         }
         #endregion

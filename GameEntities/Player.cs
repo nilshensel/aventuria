@@ -5,6 +5,7 @@ using Aventuria.Methods;
 using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
+using Aventuria.GameEntities.Obsticle;
 
 namespace Aventuria.GameEntities
 {
@@ -23,6 +24,7 @@ namespace Aventuria.GameEntities
 	int maxAmmo;
 	int currentAmmo;
 
+	public bool hasKey = false;
 	bool ultimateUp = true;
 	bool dashing = false;
 	bool healUp = true;
@@ -37,7 +39,7 @@ namespace Aventuria.GameEntities
 	{
 	  Hitbox.Set(width, height, new Vector2(8, 5));
 
-	  IsPersistent = true;
+	  //IsPersistent = true;
 	  Friction = 1;
 
 	  this.X = X;
@@ -109,11 +111,13 @@ namespace Aventuria.GameEntities
 	  new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
 
 	  remainingShotCooldown = shotCooldown;
+
+	  //View.SetScreenshake(2, 4);
 	}
 
 	private void Ultimate()
 	{
-	  //ultimateUp = false;
+	  ultimateUp = false;
 
 	  Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
@@ -125,10 +129,10 @@ namespace Aventuria.GameEntities
 	  }
 	}
 
-	//public override void BeginDraw()
-	//{
-	//  Hitbox.Draw();
-	//}
+	public override void BeginDraw()
+	{
+	  Hitbox.Draw();
+	}
 
 	public override void OnLogic()
 	{
@@ -183,7 +187,9 @@ namespace Aventuria.GameEntities
 		  Direction = Method.PointDirection(Vector2.Zero, moveDirection);
 
 		  if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
-			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
+			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
+			  || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(HoleObsticle)) != null
+              || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
 		  {
 			if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(Wall)) == null)
 			{ // only coliding on y-axis

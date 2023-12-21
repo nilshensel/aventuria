@@ -1,4 +1,5 @@
-﻿using Raylib_cs;
+﻿using Aventuria.Engine.Helpers;
+using Raylib_cs;
 using System.Drawing;
 using System.Numerics;
 
@@ -39,7 +40,7 @@ namespace Aventuria.Methods
 				other
 				=> other != entity
 				&& other.Hitbox.Enabled 
-				&& otherType == null || other.GetType() == otherType
+				&& otherType == null || Helpers.IsType(ref other, otherType)
 				&& Raylib.CheckCollisionRecs(entity.Hitbox.Rect, other.Hitbox.Rect)
 			);
 
@@ -77,7 +78,7 @@ namespace Aventuria.Methods
 					other
 					=> other != entity 
 					&& other.Hitbox.Enabled 
-					&& otherType == null || other.GetType() == otherType
+					&& otherType == null || Helpers.IsType(ref other, otherType)
 					&& Raylib.CheckCollisionRecs(entity.Hitbox.Rect, other.Hitbox.Rect)
 				)
 			);

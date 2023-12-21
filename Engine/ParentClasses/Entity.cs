@@ -6,6 +6,7 @@ using Aventuria.Collision;
 using Aventuria.TextureManagement;
 
 using Aventuria.Methods;
+using Aventuria.Engine.Helpers;
 
 namespace Aventuria
 {
@@ -38,6 +39,7 @@ namespace Aventuria
         /// </summary>
         public bool IsPersistent = false;
 
+		public bool IsAlive { get => Program.entityList.Contains(this); }
 
         #region position
 
@@ -271,11 +273,39 @@ namespace Aventuria
         }
 
         public virtual void OnDestroy() { }
+		#endregion
 
 
-		public static int Count(Type entityType) {
-			return Program.entityList.Count(x => x.GetType() == entityType);
-		}
-        #endregion
-    }
+		#region static methods
+			/// <summary>
+			/// gets a list of living entities of a given type
+			/// </summary>
+			/// <param name="entityType"></param>
+			/// <returns></returns>
+			public static List<Entity> GetAll(Type entityType) {
+				return Program.entityList.FindAll((Entity x) => Helpers.IsType(ref x, entityType));
+			}
+
+			/// <summary>
+			/// gets the amount of living entities of a given type
+			/// </summary>
+			/// <param name="entityType"></param>
+			/// <returns></returns>
+			public static int Count(Type entityType) {
+				return Program.entityList.Count((Entity x) => Helpers.IsType(ref x, entityType));
+			}
+
+			/// <summary>
+			/// gets the amount of living entities of multiple types
+			/// </summary>
+			/// <param name="entityType"></param>
+			/// <returns></returns>
+			public static int Count(Type[] entityType) {
+				int num = 0;
+				foreach (Type t in entityType) num += Count(t);
+
+				return num;
+			}
+		#endregion
+	}
 }

@@ -19,40 +19,35 @@ namespace Aventuria.Engine.Methods
 	      new Wall(x, y, width, height);
 	    }
 
-	    public static void spawnPlayer(string level, float x, float y)
+	    public static void spawnPlayer(float x, float y)
         {
             player = new Player(x, y);
             View.followEntity = player;
         }
 
-        public static void spawnGoblinBomb(string level)
+        public static void spawnGoblinBomb(float x, float y)
         {
-            goblinB = new GoblinBomb(0, 0);
-            randomPosition(goblinB, level);
+            goblinB = new GoblinBomb(x, y);
         }
 
-        public static void spawnGoblinSword(string level)
+        public static void spawnGoblinSword(float x, float y)
         {
-            goblinS = new GoblinSword(0, 0);
-            randomPosition(goblinS, level);
+            goblinS = new GoblinSword(x, y);
         }
 
-        public static void spawnNecromacer(string level)
+        public static void spawnNecromacer(float x, float y)
         {
-            necromancer = new Necromancer(0, 0);
-            randomPosition(necromancer, level);
+            necromancer = new Necromancer(x, y);
         }
 
-        public static void spawnScryingEye(string level)
+        public static void spawnScryingEye(float x, float y)
         {
-            scryingEye = new ScryingEye(0, 0);
-            randomPosition(scryingEye, level);
+            scryingEye = new ScryingEye(x, y);
         }
 
-        public static void spawnSkeletonWizard(string level)
+        public static void spawnSkeletonWizard(float x, float y)
         {
-            skeletonWizard = new SkeletonWizard(0, 0);
-            randomPosition(skeletonWizard, level);
+            skeletonWizard = new SkeletonWizard(x, y);
         }
 
 

@@ -1,13 +1,13 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using System.Numerics;
+
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class Enemy : Entity
     {
-        public Enemy() : base() { }
-
         private double maxHP;
         private double currentHP;
         private int attackCD;
@@ -30,9 +30,15 @@ namespace Aventuria.GameEntities.Enemies
             set { attackCD = value; }
         }
 
+        public Enemy() : base() { }
+
         public virtual void move(double speed, double direction)
         {
-            if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(Wall)) == null)
+            Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
+            if (Method.EntityCollisionPlace(this, lookahead, typeof(Wall)) == null &&
+                Method.EntityCollisionPlace(this, lookahead, typeof(HoleObsticle)) == null &&
+                Method.EntityCollisionPlace(this, lookahead, typeof(ColumnObsticle)) == null &&
+                Method.EntityCollisionPlace(this, lookahead, typeof(SecretDoor)) == null)
             {
                 Speed = speed;
                 Direction = direction;
@@ -43,19 +49,21 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-        public virtual void attack() { }
-
         public virtual void attack(double amount)
         {
             EntitySpawner.player.takeDamage(amount);
         }
 
-        public void takeDamage(double amount)
+        public virtual void takeDamage(double amount)
         {
             CurrentHP -= amount;
             if (CurrentHP <= 0)
             {
                 Destroy();
+                if (Entity.Count(typeof(Enemy)) - Entity.Count(typeof(SecretDoor)) == 0)
+                {
+                    new Items.Key((int)X, (int)Y);
+                }
             }
         }
 

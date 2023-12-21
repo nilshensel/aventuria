@@ -61,13 +61,13 @@ namespace Aventuria.GameEntities.Enemies
 
 	  public override void EndLogic()
 	  {
-        Entity? proj = Method.EntityCollisionPlace(this, Position, typeof(Projectile)); // check if Enemy is colliding with projectile
-	    
-        if (proj != null)
-	    {
-          proj.Destroy();
-          this.takeDamage(EntitySpawner.player.DamageAmount); 
-		}
-	  }
+	    List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
+	   
+        foreach (Projectile p in projectiles)
+        {
+		  p.Destroy();
+		  this.takeDamage(EntitySpawner.player.ProjDamage);
+	    }
+	}
   }
 }

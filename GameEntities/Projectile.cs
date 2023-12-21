@@ -6,7 +6,7 @@ namespace Aventuria.GameEntities
 {
     internal class Projectile : Entity
     {
-        int lifeTimer = 600;
+        protected int lifeTimer = 600;
         public Projectile(float X, float Y, double Direction, double Speed)
         {
             Hitbox.Set(4, 4);

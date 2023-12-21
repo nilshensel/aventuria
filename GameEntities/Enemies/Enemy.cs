@@ -66,5 +66,16 @@ namespace Aventuria.GameEntities.Enemies
                 }
             }
         }
-    }
+
+	  public override void EndLogic()
+	  {
+	    List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
+	   
+        foreach (Projectile p in projectiles)
+        {
+		  p.Destroy();
+		  this.takeDamage(EntitySpawner.player.ProjDamage);
+	    }
+	}
+  }
 }

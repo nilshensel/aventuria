@@ -1,11 +1,12 @@
-﻿using Aventuria.GameEntities.Obsticle;
+﻿using Aventuria.GameEntities;
+using Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
 using System;
 using System.Numerics;
 
 
 
-namespace Aventuria.GameEntities
+namespace Aventuria.GameLevels
 {
     internal class Level1Layout : LevelBuilder
     {
@@ -68,7 +69,7 @@ namespace Aventuria.GameEntities
                 new HoleObsticle(i, 10);
             }
             new SecretDoor(20, 24, this);
-            new Door(2, -1, this, new GameLevels.Level2());
+            new Door(2, -1, this, new Level2());
 
         }
 

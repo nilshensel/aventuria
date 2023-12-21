@@ -39,7 +39,7 @@ internal class Chest : Entity
 
     public override void OnLogic()
     {
-        if (!isOpen && EntitySpawner.player != null && EntitySpawner.player.Position != null)
+        if (!isOpen && EntitySpawner.player != null)
         {
             float interactionRange = 30.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);

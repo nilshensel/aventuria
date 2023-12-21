@@ -58,7 +58,6 @@ namespace Aventuria.GameEntities.Enemies
             if (CurrentHP <= 0)
             {
                 Destroy();
-                enemyCount--;
                 if (enemyCount <= 0)
                 {
                     new Items.Key((int)X,(int) Y);

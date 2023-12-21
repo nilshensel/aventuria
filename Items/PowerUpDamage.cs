@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -22,7 +23,7 @@ namespace Aventuria.Items
 
         public override void Effect()
         {
-            EntitySpawner.player.HealUp = true;
+        //Projectile.
         }
     }
 }

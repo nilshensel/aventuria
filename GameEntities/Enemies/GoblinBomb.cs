@@ -14,8 +14,8 @@ namespace Aventuria.GameEntities.Enemies
 	  Hitbox.Set(16, 16);
 	  MaxHP = 150;
 	  CurrentHP = MaxHP;
-	  TextureManager.LoadMTexture("gobbomb_idle", @"Objects\gobbomb_idle.png", new Vector2(20, 20), 2);
-	  TextureManager.LoadMTexture("gobbomb_run", @"Objects\gobbomb_run.png", new Vector2(20, 20), 6);
+	  TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(20, 20), 2);
+	  TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(20, 20), 6);
 	}
 
 	public override void BeginDraw()

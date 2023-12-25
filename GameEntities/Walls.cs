@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -41,7 +42,7 @@ namespace Aventuria.GameEntities
 					{
 						if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // if wall
 						{
-							EntitySpawner.spawnWall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
+							new Wall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
 						}
 					}
 				}

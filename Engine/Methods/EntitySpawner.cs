@@ -1,5 +1,6 @@
 ﻿using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
+using Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
 
 namespace Aventuria.Engine.Methods
@@ -13,11 +14,6 @@ namespace Aventuria.Engine.Methods
         public static Necromancer necromancer;
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
-
-	    public static void spawnWall(float x, float y, int width, int height)
-	    {
-	      new Wall(x, y, width, height);
-	    }
 
 	    public static void spawnPlayer(float x, float y)
         {

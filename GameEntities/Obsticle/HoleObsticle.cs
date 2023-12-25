@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Obsticle
 {
-    internal class HoleObsticle : Entity
+    internal class HoleObsticle : CollisionObsticle
     {
         private int Rows;
         private int Columns;

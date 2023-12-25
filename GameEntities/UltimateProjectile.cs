@@ -9,9 +9,9 @@ namespace Aventuria.GameEntities
 {
   internal class UltimateProjectile : Projectile
   {
-	int nr;
+	double nr;
 
-	public UltimateProjectile(int nr, float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
+	public UltimateProjectile(double nr, float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
 	{
 	  this.nr = nr;
 	  this.lifeTimer = 60;

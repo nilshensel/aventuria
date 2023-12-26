@@ -17,7 +17,7 @@ namespace Aventuria.Items
         {
             this.X = x;
             this.Y = y;
-            TextureManager.LoadMTexture("manaPotion", @"Objects\manaPotion.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("manaPotion", @"Objects\items\pickups\manaPotion.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("manaPotion");
         }
 

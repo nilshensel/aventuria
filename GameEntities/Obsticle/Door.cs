@@ -1,6 +1,7 @@
 ﻿using Aventuria.Collision;
 using Aventuria.Engine.Methods;
 using Aventuria.Items;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -12,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Obsticle
 {
-    internal class Door : Entity
+    internal class Door : CollisionObsticle
     {
         LevelBuilder levelBuilder;
         private int[,] textureMap;

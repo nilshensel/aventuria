@@ -2,9 +2,9 @@
 using Raylib_cs;
 using System.Numerics;
 
-namespace Aventuria.GameEntities
+namespace Aventuria.GameEntities.Obsticle
 {
-    internal class ColumnObsticle : Entity 
+    internal class ColumnObsticle : CollisionObsticle 
     {
         public ColumnObsticle(int X, int Y, int width = 16, int height = 37)
         {

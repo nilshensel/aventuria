@@ -12,7 +12,6 @@ namespace Aventuria
 
 			private static int windowWidth = Defaults.WindowWidth;
 			private static int windowHeight = Defaults.WindowHeight;
-			
 			public static int TargetFPS = 60;
 
 			public static string WindowTitle = "Raylib game";

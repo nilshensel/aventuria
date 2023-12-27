@@ -79,6 +79,7 @@ namespace Aventuria.GameEntities
             {
                 Destroy();
                 // todo: end game on player death
+                Level.Load(new DeathScreen());
             }
         }
 

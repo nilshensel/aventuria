@@ -13,7 +13,7 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new BossLevelLayout();
+            new Layout.BossLevelLayout();
             EntitySpawner.spawnPlayer(16 * 15, 16 * 3);
         }
     }

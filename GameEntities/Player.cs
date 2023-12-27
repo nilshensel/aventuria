@@ -6,6 +6,7 @@ using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels;
 
 namespace Aventuria.GameEntities
 {

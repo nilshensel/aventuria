@@ -8,12 +8,11 @@ using Raylib_cs;
 
 namespace Aventuria.GameLevels
 {
-    internal class Menu : Level
+    public class Menu : Level
     {
         public override void OnStart()
         {
-            new MenuLayout();
-
+            new Layout.MenuLayout();
         }
     }
 }

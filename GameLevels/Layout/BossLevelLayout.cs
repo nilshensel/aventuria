@@ -1,4 +1,6 @@
 ﻿using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
+using Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
 using System.Numerics;
 
@@ -14,7 +16,6 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             new Walls(currentTextureMap);
-
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
@@ -38,7 +39,13 @@ namespace Aventuria.GameLevels.Layout
         {
             return textureMap;
         }
-
+        public override void OnLogic()
+        {
+            if (Entity.Count(typeof(Enemy)) - Entity.Count(typeof(SecretDoor)) == 0)
+            {
+                Level.Load(new WinningScreen());
+            }
+        }
 
 
     }

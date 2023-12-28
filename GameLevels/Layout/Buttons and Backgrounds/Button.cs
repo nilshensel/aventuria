@@ -8,7 +8,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Aventuria.GameLevels.Layout.Buttons
+namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class Button : Entity
     {
@@ -29,8 +29,6 @@ namespace Aventuria.GameLevels.Layout.Buttons
                 hitbox.Width *= 3;
                 hitbox.Height *= 3;
             }
-            Raylib.DrawRectangleLines((int)hitbox.X - 1, (int)hitbox.Y - 1, (int)hitbox.Width + 2, (int)hitbox.Height + 2, Color.RED);
-
             if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), hitbox))
             {
                 hoveredButtonIndex = 1; // Set the index of the hovered button

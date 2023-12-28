@@ -6,15 +6,15 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Aventuria.GameLevels.Layout.Buttons
+namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class Background : Entity
     {
         public Background()
         {
 
-            this.X = - 65;
-            this.Y =  - 45;
+            this.X = - 220;
+            this.Y =  - 130;
             TextureManager.LoadMTexture("FrameMenu", @"Objects\Frame_Menu.png", new Vector2(20, 10), 1);
             Texture = TextureManager.Get("FrameMenu");
         }

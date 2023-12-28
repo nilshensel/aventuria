@@ -6,7 +6,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Aventuria.GameLevels.Layout.Buttons
+namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class StartButton : Button
     {
@@ -18,7 +18,6 @@ namespace Aventuria.GameLevels.Layout.Buttons
             SetHitbox(Hitbox.Rect);
             TextureManager.LoadMTexture("StartButton", @"Objects\Start.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("StartPressedButton", @"Objects\Start_h.png", new Vector2(0, 0), 1);
-            Console.WriteLine(this.X);
         }
 
         public override void BeginDraw()

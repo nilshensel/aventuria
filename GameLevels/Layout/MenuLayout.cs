@@ -1,4 +1,4 @@
-﻿using Aventuria.GameLevels.Layout.Buttons;
+﻿using Aventuria.GameLevels.Layout.Buttons_and_Backgrounds;
 using Raylib_cs;
 using System;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ namespace Aventuria.GameLevels.Layout
     {
         public MenuLayout()
         {
-            //new Background();
+            new Background();
             new StartButton(0, -50);
             new LoadButton(0, 0);
             new ExitButton(0, 50);

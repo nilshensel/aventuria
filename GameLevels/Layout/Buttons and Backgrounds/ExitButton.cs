@@ -7,7 +7,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Aventuria.GameLevels.Layout.Buttons
+namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class ExitButton : Button
     {

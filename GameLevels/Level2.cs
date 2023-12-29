@@ -18,5 +18,8 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnPlayer(16 * 14, 16 * 16);
             EntitySpawner.spawnGoblinBomb(60, 180);
         }
+
+        public override string ToString() => "Level2";
+
     }
 }

@@ -15,6 +15,10 @@ namespace Aventuria.GameLevels
         {
             new GameEntities.BossLevelLayout();
             EntitySpawner.spawnPlayer(16 * 15, 16 * 3);
+
         }
+
+        public override string ToString() => "BossLevel";
+
     }
 }

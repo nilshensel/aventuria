@@ -12,10 +12,6 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class HoleObsticle : CollisionObsticle
     {
-        private int Rows;
-        private int Columns;
-        private int[,] textureMap;
-
         public HoleObsticle(int X, int Y)
         {
             Hitbox.Set(16, 16);

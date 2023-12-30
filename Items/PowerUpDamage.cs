@@ -1,5 +1,4 @@
 ﻿using Aventuria.Engine.Methods;
-using Aventuria.GameEntities;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -13,16 +12,17 @@ namespace Aventuria.Items
 {
     internal class PowerUpDamage : Items
     {
-        public PowerUpDamage(float x, float y) : base(x, y)
+        public PowerUpDamage(int x, int y) : base(x, y)
         {
             this.X = x;
             this.Y = y;
-            TextureManager.LoadMTexture("damageUp", @"Objects\items\damageup.png", new Vector2(0, 0), 1);
-            Texture = TextureManager.Get("damageUp");
+            TextureManager.LoadMTexture("manaPotion", @"Objects\items\pickups\manaPotion.png", new Vector2(0, 0), 1);
+            Texture = TextureManager.Get("manaPotion");
         }
+
         public override void Effect()
         {
-            EntitySpawner.player.ProjDamage += 5;
+            EntitySpawner.player.HealUp = true;
         }
     }
 }

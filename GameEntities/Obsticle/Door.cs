@@ -17,6 +17,7 @@ namespace Aventuria.GameEntities.Obsticle
     {
         LevelBuilder levelBuilder;
         private int[,] textureMap;
+        private Walls walls;
         Level nextLevel;
         public Door(int X, int Y, LevelBuilder currentLevel, Level nextLevel)
         {

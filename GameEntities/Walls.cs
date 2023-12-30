@@ -59,7 +59,7 @@ namespace Aventuria.GameEntities
 						if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // Render wall texture on the right
 						{
 							Raylib.DrawTexturePro(Wall.tile, Wall.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-							if (textureMap[y, x] == 2 || textureMap[y, x] == 5) // Render wall texture on the right
+							if (textureMap[y, x] == 2) // Render wall texture on the right
 							{
 								Raylib.DrawTexturePro(WallRightAddon.tile, WallRightAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
 							}

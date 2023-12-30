@@ -6,15 +6,14 @@ using System.ComponentModel.Design;
 using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
 using Aventuria.GameEntities.Obsticle;
-using Aventuria.GameLevels;
 
 namespace Aventuria.GameEntities
 {
     internal class Player : Entity
     {
         double currentHP;
-        public double maxHP;
-        public double movementSpeed;
+        double maxHP;
+        double movementSpeed;
         double dashSpeed;
         double dashDuration;
         double projDamage;
@@ -79,7 +78,6 @@ namespace Aventuria.GameEntities
             {
                 Destroy();
                 // todo: end game on player death
-                Level.Load(new DeathScreen());
             }
         }
 

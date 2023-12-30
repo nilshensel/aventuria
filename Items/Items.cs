@@ -9,7 +9,6 @@ namespace Aventuria.Items
     {
         private Random random;
         private bool drop;
-        protected int lifeTimer = 10;
 
         public Items(float x, float y, bool drop = false)
         {
@@ -22,22 +21,16 @@ namespace Aventuria.Items
             {
                 SpawnRandomPosition();
 
-                int itemType = random.Next(0,4);
+                int itemType = random.Next(0,2);
 
                 switch (itemType)
                 {
                     case 0:
-                        new HealthPack(X, Y);
+                        new HealthPack((int)X, (int)Y);
                         break;
                     case 1:
-                         new PowerUpDamage(X, Y);
+                         new PowerUpDamage((int)X, (int)Y);
                          break;
-                    case 2:
-                        new PowerUpHealth(X, Y);
-                        break;
-                    case 3:
-                        new PowerUpSpeed(X, Y);
-                        break;
                     default:
                         break;
                 }
@@ -56,6 +49,8 @@ namespace Aventuria.Items
 
                 this.X += randomX;
                 this.Y += randomY;
+                Console.WriteLine(this.X);
+                Console.WriteLine(this.Y);
             }
         }
         public override void OnLogic()
@@ -65,17 +60,8 @@ namespace Aventuria.Items
 
             if (distance <= interactionRange)
             {
-                if (lifeTimer > 0)
-                {
-                    lifeTimer--;
-                }
-                else
-                {
-                    Destroy();
-                    Effect();
-
-                }
-
+                Destroy();
+                Effect();
             }
         }
         public virtual void Effect() { }

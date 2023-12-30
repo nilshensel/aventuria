@@ -60,7 +60,7 @@ namespace Aventuria.GameEntities.Enemies
             if (CurrentHP <= 0)
             {
                 Destroy();
-                if (Entity.Count(typeof(Enemy)) == 0)
+                if (Entity.Count(typeof(Enemy)) - Entity.Count(typeof(SecretDoor)) == 0)
                 {
                     new Items.Key((int)X, (int)Y);
                 }

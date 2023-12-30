@@ -1,13 +1,15 @@
 ﻿using Aventuria;
 using Aventuria.Engine.Methods;
 using Aventuria.Items;
-using Aventuria.TextureManagement;
 using Raylib_cs;
 using System.Numerics;
 
 internal class Chest : Entity
 {
-
+    private Tiles chestClosed;
+    private Tiles chestOpen;
+    private Vector2 origin;
+    private Rectangle destRec;
     private bool isOpen; // Add a variable to track chest state
     private bool itemSpawned;
 
@@ -16,24 +18,28 @@ internal class Chest : Entity
     {
         this.X = X;
         this.Y = Y;
-        TextureManager.LoadMTexture("chestOpen", @"Objects\chest_open.png", new Vector2(0, 0), 1);
-        TextureManager.LoadMTexture("chestClosed", @"Objects\chest_closed.png", new Vector2(0, 0), 1);
+        chestClosed = new Tiles(@"\Objects\chest_closed.png");
+        chestOpen = new Tiles(@"\Objects\chest_open.png");
+        destRec = new Rectangle(X, Y, chestClosed.FrameWidth, chestClosed.FrameHeight);
         isOpen = false; // Initialize as closed
         itemSpawned = false;
     }
 
-    public override void OnLogic()
+    public override void OnDraw()
     {
         if (isOpen)
         {
-            Texture = TextureManager.Get("chestOpen");
+            Raylib.DrawTexturePro(chestOpen.tile, chestOpen.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
         }
         else
         {
-            Texture = TextureManager.Get("chestClosed");
-
+            Raylib.DrawTexturePro(chestClosed.tile, chestClosed.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
         }
-        if (!isOpen && EntitySpawner.player != null)
+    }
+
+    public override void OnLogic()
+    {
+        if (!isOpen && EntitySpawner.player != null && EntitySpawner.player.Position != null)
         {
             float interactionRange = 30.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);

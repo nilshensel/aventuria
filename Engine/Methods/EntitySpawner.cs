@@ -18,7 +18,7 @@ namespace Aventuria.Engine.Methods
 	    public static void spawnPlayer(float x, float y)
         {
             player = new Player(x, y);
-            View.followEntity = player;
+            //View.followEntity = player;
         }
 
         public static void spawnGoblinBomb(float x, float y)

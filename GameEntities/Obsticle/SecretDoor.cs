@@ -1,4 +1,8 @@
-﻿using Aventuria.TextureManagement;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Enemies;
+using Aventuria.Methods;
+using Aventuria.TextureManagement;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Obsticle
 {
-    internal class SecretDoor : Enemies.Enemy
+    internal class SecretDoor : DestroyableObsticle
     {
         LevelBuilder levelBuilder;
         private int[,] textureMap;
@@ -26,16 +30,11 @@ namespace Aventuria.GameEntities.Obsticle
             textureMap[(int)y,(int) x] = 5;
         }
 
-            public override void takeDamage(double amount)
-            {
-                CurrentHP -= amount;
-                if (CurrentHP <= 0)
-                {
-                    Destroy();
-                    levelBuilder.GenerateSecretRoom((int) Y / 16, (int) X / 16);
-                    
-                }
-            }
+        public override void Effect()
+        {
+            levelBuilder.GenerateSecretRoom((int)Y / 16, (int)X / 16);
         }
     }
+}
+    
 

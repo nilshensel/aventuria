@@ -36,7 +36,6 @@ namespace Aventuria
             Obsticles[0] = new Tiles(@"\Objects\edge_down.png");
             Obsticles[1] = new Tiles ( @"\Objects\wall_hole_1.png");
             origin = new Vector2();
-            View.SetTargetPosition(View.WindowWidth / 2 - FloorTextures[0].FrameWidth, View.WindowHeight / 2 - FloorTextures[0].FrameHeight, true); //Setting coordinate system to the topleft
             textureMap = GenerateBlankMap();
 
 

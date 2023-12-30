@@ -12,7 +12,7 @@ namespace Aventuria.Items
 {
     internal class HealthPack : Items
     {
-        public HealthPack(int x, int y) : base(x, y)
+        public HealthPack(float x, float y) : base(x, y)
         {
             this.X = x;
             this.Y = y;

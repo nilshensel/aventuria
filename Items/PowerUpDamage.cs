@@ -13,17 +13,16 @@ namespace Aventuria.Items
 {
     internal class PowerUpDamage : Items
     {
-        public PowerUpDamage(int x, int y) : base(x, y)
+        public PowerUpDamage(float x, float y) : base(x, y)
         {
             this.X = x;
             this.Y = y;
-            TextureManager.LoadMTexture("manaPotion", @"Objects\items\pickups\manaPotion.png", new Vector2(0, 0), 1);
-            Texture = TextureManager.Get("manaPotion");
+            TextureManager.LoadMTexture("damageUp", @"Objects\items\damageup.png", new Vector2(0, 0), 1);
+            Texture = TextureManager.Get("damageUp");
         }
-
         public override void Effect()
         {
-        //Projectile.
+            EntitySpawner.player.ProjDamage += 5;
         }
     }
 }

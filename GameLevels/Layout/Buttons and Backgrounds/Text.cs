@@ -16,15 +16,15 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
             this.X = X;
             this.Y = Y;
             Hitbox.Set(96, 30);
-            TextureManager.LoadMTexture("DeathText", @"Objects\DeathText.png", new Vector2(0, 0), 1);
-            TextureManager.LoadMTexture("WinText", @"Objects\WinText.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("death_text", @"Objects\death_text.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("win_text", @"Objects\win_text.png", new Vector2(0, 0), 1);
             switch(i)
             {
                 case 0:
-                    Texture = TextureManager.Get("DeathText");
+                    Texture = TextureManager.Get("death_text");
                     break;
                 case 1:
-                    Texture = TextureManager.Get("WinText");
+                    Texture = TextureManager.Get("win_text");
                     break;
                 default:
                     // Handle cases other than 0 and 1, if needed

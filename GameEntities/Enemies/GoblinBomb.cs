@@ -28,7 +28,7 @@ namespace Aventuria.GameEntities.Enemies
 
 	  if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
 	  {
-		attack(4000);
+		attack(40);
 		takeDamage(MaxHP);
 	  }
 	  else

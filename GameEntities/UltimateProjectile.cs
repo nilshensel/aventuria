@@ -1,4 +1,5 @@
 ﻿using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,21 +8,23 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
-  internal class UltimateProjectile : Projectile
-  {
-	double nr;
+    internal class UltimateProjectile : Projectile
+    {
+        double nr;
 
-	public UltimateProjectile(double nr, float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
-	{
-	  this.nr = nr;
-	  this.lifeTimer = 60;
-	}
+        public UltimateProjectile(double nr, float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
+        {
+            this.nr = nr;
+            this.lifeTimer = 200;
 
-	public override void OnLogic()
-	{
-	  this.Direction += nr;
+            Texture = TextureManager.Get("projectile_red");
+        }
 
-	  base.OnLogic();
-	}
-  }
+        public override void OnLogic()
+        {
+            this.Direction += nr;
+
+            base.OnLogic();
+        }
+    }
 }

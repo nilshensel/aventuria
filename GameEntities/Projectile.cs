@@ -1,22 +1,25 @@
 ﻿using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities
 {
     internal class Projectile : Entity
     {
-        protected int lifeTimer = 600;
+        protected int lifeTimer = 300;
         public Projectile(float X, float Y, double Direction, double Speed)
         {
-            Hitbox.Set(4, 4);
-
-            // todo: fix x, y
             this.X = X;
             this.Y = Y;
             this.Direction = Direction;
             this.Speed = Speed;
+
+            Hitbox.Set(8, 8, new(4, 4));
+
+            Texture = TextureManager.Get("projectile_blue");
         }
 
         public override void OnLogic()
@@ -32,9 +35,9 @@ namespace Aventuria.GameEntities
             else Destroy();
         }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.WHITE);
-        }
+        //public override void EndDraw()
+        //{
+        //    Hitbox.Draw();
+        //}
     }
 }

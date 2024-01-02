@@ -47,6 +47,8 @@ namespace Aventuria.GameLevels.Layout
             GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(7, 8, 12, 22);
             new Chest(16 * 28, 16 * 15);
+            new Barrel(23, 17);
+            new Barrel(24, 17);
             textureMap[y, x] = 5;
             walls = new Walls(textureMap);
             return textureMap;
@@ -54,6 +56,7 @@ namespace Aventuria.GameLevels.Layout
 
         public void GenerateObsticle()
         {
+            #region HoleObsticle
             for (int i = 1; i <= 3; i++)
             {
                 new HoleObsticle(i, 4);
@@ -79,9 +82,42 @@ namespace Aventuria.GameLevels.Layout
                 new HoleObsticle(23 + i, 24);
 
             }
+            #endregion
             new SecretDoor(17, 15, this);
             new Door(13, 1, this, new BossLevel());
-
+            #region Barrel
+            new Barrel(7, 1);
+            new Barrel(27, 5);
+            new Barrel(27, 9);
+            new Barrel(28, 9);
+            new Barrel(28, 8);
+            new Barrel(11, 18);
+            new Barrel(16, 13);
+            new Barrel(6, 14);
+            new Barrel(3, 24);
+            new Barrel(13, 25);
+            new Barrel(13, 26);
+            new Barrel(16, 28);
+            new Barrel(17, 28);
+            new Barrel(17, 27);
+            new Barrel(22, 27);
+            new Barrel(22, 28);
+            new Barrel(23, 28);
+            #endregion
+            #region Collumns
+            new ColumnObsticle(10, 2);
+            new ColumnObsticle(17, 2);
+            new ColumnObsticle(22, 0);
+            new ColumnObsticle(27, 0);
+            new ColumnObsticle(21, 8);
+            new ColumnObsticle(2, 7);
+            new ColumnObsticle(11, 12);
+            new ColumnObsticle(9, 21);
+            new ColumnObsticle(10, 21);
+            new ColumnObsticle(7, 25);
+            new ColumnObsticle(23, 20);
+            new ColumnObsticle(27, 20);
+            #endregion
         }
     }
 }

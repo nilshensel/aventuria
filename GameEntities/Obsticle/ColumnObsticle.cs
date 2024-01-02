@@ -10,7 +10,7 @@ namespace Aventuria.GameEntities.Obsticle
         {
 			Hitbox.Set(width, height);
             this.X = 16 * X;
-            this.Y = 15 * Y;
+            this.Y = 16 * Y -5;
             TextureManager.LoadMTexture("column", @"Objects\column.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("column");
         }

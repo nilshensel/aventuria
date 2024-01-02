@@ -1,5 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities.Enemies;
+using Aventuria.Items;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -14,6 +15,8 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Barrel : DestroyableObsticle
     {
+        private Random random;
+
         public Barrel(float x, float y) : base()
         {
             X = 16 * x;
@@ -25,8 +28,7 @@ namespace Aventuria.GameEntities.Obsticle
             TextureManager.LoadMTexture("Barrel1", @"Objects\props\Barrel_1.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("Barrel2", @"Objects\props\Barrel_2.png", new Vector2(0, -8), 1);
             Texture = TextureManager.Get("Barrel");
-
-
+            random = new Random();
         }
         public override void takeDamage(double amount)
         {
@@ -42,7 +44,16 @@ namespace Aventuria.GameEntities.Obsticle
             else if (CurrentHP <= 0)
             {
                 Destroy();
-                Effect();
+                int itemType = random.Next(0, 10);
+
+                switch (itemType)
+                {
+                    case 1:
+                        new HealthPack(X, Y);
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }

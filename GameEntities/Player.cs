@@ -38,7 +38,7 @@ namespace Aventuria.GameEntities
                       int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
                       int maxAmmo = 100, double projDamage = 50, int healAmount = 50)
         {
-            Hitbox.Set(width, height, new Vector2(8, 5));
+            Hitbox.Set(width, height, new Vector2(4, 4));
 
             IsPersistent = true;
             Friction = 1;
@@ -62,8 +62,8 @@ namespace Aventuria.GameEntities
 
             View.followEntity = this;
 
-            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
-            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
+            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
+            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
         }
 
@@ -139,6 +139,8 @@ namespace Aventuria.GameEntities
 
         public override void OnLogic()
         {
+			if(Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
+
             if (remainingShotCooldown > 0) remainingShotCooldown--;
             if (remainingDashCooldown > 0) remainingDashCooldown--;
 

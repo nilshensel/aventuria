@@ -45,8 +45,8 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         protected void SetHitbox(Rectangle Hitbox)
         {
             this.hitbox = Hitbox;
-            hitbox.X += View.WindowWidth / 2;
-            hitbox.Y += View.WindowHeight / 2;
+            hitbox.X += View.Camera.Offset.X;
+            hitbox.Y += View.Camera.Offset.Y;
         }
         public virtual void ButtonPressedLogic() { }
     }

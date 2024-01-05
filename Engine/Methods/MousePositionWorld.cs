@@ -10,14 +10,17 @@ using Raylib_cs;
 namespace Aventuria.Methods
 {
 	public static partial class Method {
-		public static double GetMouseWorldX() {
+		public static Vector2 GetMouseWorldPosition() {
 			Vector2 pos = Raylib.GetScreenToWorld2D( new Vector2(Raylib.GetMouseX(), Raylib.GetMouseY()), View.Camera);
-			return pos.X;
+			return pos;
+		}
+
+		public static double GetMouseWorldX() {
+			return GetMouseWorldPosition().X;
 		}
 
 		public static double GetMouseWorldY() {
-			Vector2 pos = Raylib.GetScreenToWorld2D( new Vector2(Raylib.GetMouseX(), Raylib.GetMouseY()), View.Camera);
-			return pos.Y;
+			return GetMouseWorldPosition().Y;
 		}
 	}
 }

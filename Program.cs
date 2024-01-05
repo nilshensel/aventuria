@@ -21,8 +21,8 @@ namespace Aventuria
 			Level.Load(currentLevel);
 
 			while(!Raylib.WindowShouldClose()) {
-				if(Raylib.IsKeyPressed(KeyboardKey.KEY_F11)) View.toggleFullscreen();
-				if(Raylib.IsKeyDown(KeyboardKey.KEY_ENTER) && Raylib.IsKeyPressed(KeyboardKey.KEY_LEFT_ALT)) View.toggleFullscreen();
+				if(Raylib.IsKeyPressed(KeyboardKey.KEY_F11)) View.ToggleFullscreen();
+				if(Raylib.IsKeyDown(KeyboardKey.KEY_LEFT_ALT) && Raylib.IsKeyPressed(KeyboardKey.KEY_ENTER)) View.ToggleFullscreen();
 
 				List<Entity> copyList = new List<Entity>(entityList);
 

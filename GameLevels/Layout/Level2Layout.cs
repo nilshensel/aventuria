@@ -57,29 +57,37 @@ namespace Aventuria.GameLevels.Layout
         public void GenerateObsticle()
         {
             #region HoleObsticle
+            new HoleObsticle(5, 7, 0);
+
             for (int i = 1; i <= 3; i++)
             {
-                new HoleObsticle(i, 4);
-                new HoleObsticle(4, i);
+                new HoleObsticle(i, 4, 0);
 
-                new HoleObsticle(2, 13 + i);
-                new HoleObsticle(i, 25 + i);
+                new HoleObsticle(i, 25 + i, 0);
+                new HoleObsticle(5, i + 7, 1);
+
             }
+            new HoleObsticle(2, 14, 0);
+            new HoleObsticle(4, 1, 0);
+
             for (int i = 1; i <= 2; i++)
             {
-                new HoleObsticle(5 + i, 6);
+                new HoleObsticle(4,1 + i, 1);
+
+                new HoleObsticle(5 + i, 6, 0);
+                new HoleObsticle(2, 14 + i, 1);
+
             }
+            new HoleObsticle(5, 7, 0);
             for (int i = 1; i <= 4; i++)
             {
-                new HoleObsticle(5, i + 6);
+                new HoleObsticle(22 + i, 6, 1);
+                new HoleObsticle(22 + i, 5, 1);
+                new HoleObsticle(22 + i, 4, 0);
 
-                new HoleObsticle(22 + i, 6);
-                new HoleObsticle(22 + i, 5);
-                new HoleObsticle(22 + i, 4);
-
-                new HoleObsticle(23 + i, 23);
-                new HoleObsticle(23 + i, 25);
-                new HoleObsticle(23 + i, 24);
+                new HoleObsticle(23 + i, 23, 0);
+                new HoleObsticle(23 + i, 25, 1);
+                new HoleObsticle(23 + i, 24, 1);
 
             }
             #endregion

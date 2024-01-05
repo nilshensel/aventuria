@@ -40,7 +40,7 @@ namespace Aventuria.GameEntities
         {
             Hitbox.Set(width, height, new Vector2(8, 5));
 
-            //IsPersistent = true;
+            IsPersistent = true;
             Friction = 1;
 
             this.X = X;
@@ -134,7 +134,7 @@ namespace Aventuria.GameEntities
 
         public override void BeginDraw()
         {
-            Hitbox.Draw();
+            //Hitbox.Draw();
         }
 
         public override void OnLogic()
@@ -238,5 +238,11 @@ namespace Aventuria.GameEntities
                 }
             }
         }
+        public void PlacePlayer(float X, float Y)
+        {
+            this.X = X;
+            this.Y = Y;
+        }
     }
+
 }

@@ -17,6 +17,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             walls = new Walls(currentTextureMap);
+
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
@@ -52,6 +53,7 @@ namespace Aventuria.GameLevels.Layout
 
         public void GenerateObsticle()
         {
+            #region Columns
             new ColumnObsticle(12, 21);
             new ColumnObsticle(11, 21);
             new ColumnObsticle(12, 22);
@@ -68,26 +70,36 @@ namespace Aventuria.GameLevels.Layout
             new ColumnObsticle(6, 25);
             new ColumnObsticle(17, 24);
             new ColumnObsticle(17, 25);
-            for (int i = 24; i <= 27; i++)
+            #endregion
+            #region Holes
+            new HoleObsticle(3, 24, 0);
+            for (int i = 25; i <= 27; i++)
             {
-                new HoleObsticle(3, i);
+                new HoleObsticle(3, i, 1);
             }
-            new HoleObsticle(1, 12);
-            new HoleObsticle(2, 12);
-            new HoleObsticle(3, 13);
-            new HoleObsticle(3, 14);
+            new HoleObsticle(1, 12,0);
+            new HoleObsticle(2, 12,0);
+            new HoleObsticle(3, 13,0);
+            new HoleObsticle(3, 14, 1);
             for (int i = 10; i <= 13; i++)
             {
-                new HoleObsticle(i, 10);
+                new HoleObsticle(i, 10,0);
             }
+            #endregion
             new SecretDoor(20, 24, this);
             new Door(2, -1, this, new Level2());
+            #region Barrels
             new Barrel(13, 3);
             new Barrel(18, 2);
             new Barrel(18, 15);
             new Barrel(22, 16);
             new Barrel(6, 20);
             new Barrel(9, 25);
+            #endregion
+            #region Spikes
+            new Spike(13, 4);
+
+            #endregion
         }
     }
 }

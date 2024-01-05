@@ -70,7 +70,6 @@ namespace Aventuria.Items
                 {
                     Destroy();
                     Effect();
-
                 }
 
             }

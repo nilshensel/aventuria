@@ -1,4 +1,5 @@
-﻿using Aventuria.GameEntities;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
@@ -81,6 +82,7 @@ namespace Aventuria.GameLevels.Layout
         {
             if (Entity.Count(typeof(Enemy)) - Entity.Count(typeof(SecretDoor)) == 0)
             {
+                EntitySpawner.player.Destroy();
                 Level.Load(new WinningScreen());
             }
         }

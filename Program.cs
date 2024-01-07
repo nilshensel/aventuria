@@ -17,8 +17,8 @@ namespace Aventuria
 														 // if there's a setting missing for something that you want changed tell me before changing anything in this file!
 		static void Main(string[] args) {
 			View.WindowInit();
-
-			Level.Load(currentLevel);
+			Raylib.InitAudioDevice();
+            Level.Load(currentLevel);
 
 			while(!Raylib.WindowShouldClose()) {
 				if(Raylib.IsKeyPressed(KeyboardKey.KEY_F11)) View.ToggleFullscreen();
@@ -55,7 +55,8 @@ namespace Aventuria
 
 				Raylib.EndDrawing();
 			}
-			Raylib.CloseWindow();
+            Raylib.CloseAudioDevice();
+            Raylib.CloseWindow();
 		}
 	}
 }

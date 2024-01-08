@@ -11,17 +11,20 @@ using Aventuria.GameLevels.Layout;
 
 namespace Aventuria.GameLevels
 {
-    internal class Level1 : Level
-    {
-         public override void OnStart()
-        {
-            new Level1Layout();
-            EntitySpawner.spawnPlayer(30 ,30);
-            //EntitySpawner.spawnGoblinBomb(60, 180);
-            EntitySpawner.spawnGoblinSword(60, 200);
-            EntitySpawner.spawnSkeletonWizard(90, 350);
-        }
+	internal class Level1 : Level
+	{
+		public override void OnStart()
+		{
+			new Level1Layout();
 
-        public override string ToString() => "Level1";
-    }
+			//// moved player spawn to start button pressed
+			//EntitySpawner.spawnPlayer(30, 30);
+
+			//EntitySpawner.spawnGoblinBomb(60, 180);
+			EntitySpawner.spawnGoblinSword(60, 200);
+			EntitySpawner.spawnSkeletonWizard(90, 350);
+		}
+
+		public override string ToString() => "Level1";
+	}
 }

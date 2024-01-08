@@ -2,6 +2,8 @@
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
+using Aventuria.GameLevels.Layout;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -20,6 +22,8 @@ namespace Aventuria.Engine.SaveSystem
         {
             BinaryFormatter formatter = new BinaryFormatter();
 
+			// Save files using time:
+			
             //string fileName = DateTime.Now.ToString("dd-M-yyyy-HH-mm-ss");
             //string path = saveFilesDir+fileName+".bin";
 
@@ -34,7 +38,7 @@ namespace Aventuria.Engine.SaveSystem
             stream.Close();
         }
 
-        public static bool LoadFile(string path= "..\\..\\..\\SaveFiles\\testing.bin")
+		public static bool LoadFile(string path= "..\\..\\..\\SaveFiles\\testing.bin")
         {
             if (File.Exists(path))
             {
@@ -46,30 +50,46 @@ namespace Aventuria.Engine.SaveSystem
 
                 stream.Close();
 
-                LevelBuilder lb = new LevelBuilder();
-                if (gameData.currentLevel == "Level1") {
-                    Defaults.DefaultLevel = new Level1();
-                }                
-                else if (gameData.currentLevel == "Level2") {
-                    Defaults.DefaultLevel = new Level2();
-                }
-                else if (gameData.currentLevel == "BossLevel") {
-                    Defaults.DefaultLevel = new BossLevel();
-                }
-
-                Level.Load(Defaults.DefaultLevel);
-
-                EntitySpawner.player.X = gameData.playerX;
-                EntitySpawner.player.Y = gameData.playerY;
-                EntitySpawner.player.CurrentHP = gameData.playerCurrentHP;
-                EntitySpawner.player.CurrentAmmo = gameData.currentAmmo;
-                EntitySpawner.player.HasKey = gameData.hasKey;
-                EntitySpawner.player.UltimateUp = gameData.ultimateUp;
-                EntitySpawner.player.HealUp = gameData.healUp;
+                LoadGameData(gameData);
 
                 return true;
             }
             return false;
         }
-    }
+
+		public static void LoadGameData(GameData gd)
+        {
+			if (EntitySpawner.player != null) 
+			{
+				EntitySpawner.player.Destroy(); // remove old player entity
+			}
+
+			// Set to saved level
+			if (gd.currentLevel == "Level1")
+			{
+				Defaults.DefaultLevel = new Level1();
+			}
+			else if (gd.currentLevel == "Level2")
+			{
+				Defaults.DefaultLevel = new Level2();
+			}
+			else if (gd.currentLevel == "BossLevel")
+			{
+				Defaults.DefaultLevel = new BossLevel();
+			}
+
+			EntitySpawner.player = new Player();
+
+			Level.Load(Defaults.DefaultLevel);
+			EntitySpawner.player.PlacePlayer(gd.playerX, gd.playerY);
+
+			// set player properties to saved states
+			EntitySpawner.player.CurrentHP = gd.playerCurrentHP;
+			EntitySpawner.player.CurrentAmmo = gd.currentAmmo;
+			EntitySpawner.player.HasKey = gd.hasKey;
+			EntitySpawner.player.UltimateUp = gd.ultimateUp;
+			EntitySpawner.player.HealUp = gd.healUp;
+		}
+
+	}
 }

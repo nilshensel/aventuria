@@ -22,20 +22,17 @@ namespace Aventuria.Items
             {
                 SpawnRandomPosition();
 
-                int itemType = random.Next(0,4);
+                int itemType = random.Next(0,3);
 
                 switch (itemType)
                 {
-                    case 0:
-                        new HealthPack(X, Y);
-                        break;
                     case 1:
                          new PowerUpDamage(X, Y);
                          break;
                     case 2:
                         new PowerUpHealth(X, Y);
                         break;
-                    case 3:
+                    case 0:
                         new PowerUpSpeed(X, Y);
                         break;
                     default:
@@ -73,7 +70,6 @@ namespace Aventuria.Items
                 {
                     Destroy();
                     Effect();
-
                 }
 
             }

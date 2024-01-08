@@ -38,9 +38,9 @@ namespace Aventuria.GameEntities
                       int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
                       int maxAmmo = 100, double projDamage = 50, int healAmount = 50)
         {
-            Hitbox.Set(width, height, new Vector2(8, 5));
+            Hitbox.Set(width, height, new Vector2(4, 4));
 
-            //IsPersistent = true;
+            IsPersistent = true;
             Friction = 1;
 
             this.X = X;
@@ -62,8 +62,8 @@ namespace Aventuria.GameEntities
 
             View.followEntity = this;
 
-            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(14, 12), 2);
-            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(14, 12), 2);
+            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
+            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
         }
 
@@ -129,11 +129,13 @@ namespace Aventuria.GameEntities
 
         public override void BeginDraw()
         {
-            Hitbox.Draw();
+            //Hitbox.Draw();
         }
 
         public override void OnLogic()
         {
+			if(Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
+
             if (remainingShotCooldown > 0) remainingShotCooldown--;
             if (remainingDashCooldown > 0) remainingDashCooldown--;
 
@@ -233,6 +235,11 @@ namespace Aventuria.GameEntities
                 }
             }
         }
+        public void PlacePlayer(float X, float Y)
+        {
+            this.X = X;
+            this.Y = Y;
+        }
 
         public double ProjDamage { get => projDamage; set => projDamage = value; }
         public int CurrentAmmo { get => currentAmmo; set => currentAmmo = value; }
@@ -248,7 +255,6 @@ namespace Aventuria.GameEntities
         public int ShotCooldown { get => shotCooldown; set => shotCooldown = value; }
         public int HealAmount { get => healAmount; set => healAmount = value; }
         public int MaxAmmo { get => maxAmmo; set => maxAmmo = value; }
-        public int CurrentAmmo1 { get => currentAmmo; set => currentAmmo = value; }
         public bool HasKey { get => hasKey; set => hasKey = value; }
         public bool UltimateUp { get => ultimateUp; set => ultimateUp = value; }
         public bool Dashing { get => dashing; set => dashing = value; }
@@ -257,4 +263,5 @@ namespace Aventuria.GameEntities
         public int RemainingShotCooldown { get => remainingShotCooldown; set => remainingShotCooldown = value; }
         public int RemainingDashCooldown1 { get => remainingDashCooldown; set => remainingDashCooldown = value; }
     }
+
 }

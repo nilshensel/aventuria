@@ -12,41 +12,23 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class Button : Entity
     {
-        public int hoveredButtonIndex;
-        public Rectangle hitbox;
-        public Button()
-        {
+        protected int hoveredButtonIndex;
 
-        }
         public override void OnLogic()
         {
-            // Check for mouse hover over buttons
             hoveredButtonIndex = 0;
-            if (Raylib.IsKeyPressed(KeyboardKey.KEY_F11))
-            {
-                hitbox.X *= 3;
-                hitbox.Y *= 3;
-                hitbox.Width *= 3;
-                hitbox.Height *= 3;
-            }
-            if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), hitbox))
+            if (Raylib.CheckCollisionPointRec(Method.GetMouseWorldPosition(), Hitbox.Rect))
             {
                 hoveredButtonIndex = 1; // Set the index of the hovered button
             }
             if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_LEFT_BUTTON))
             {
 
-                if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), hitbox))
+                if (Raylib.CheckCollisionPointRec(Method.GetMouseWorldPosition(), Hitbox.Rect))
                 {
                     ButtonPressedLogic();
                 }
             }
-        }
-        protected void SetHitbox(Rectangle Hitbox)
-        {
-            this.hitbox = Hitbox;
-            hitbox.X += View.WindowWidth / 2;
-            hitbox.Y += View.WindowHeight / 2;
         }
         public virtual void ButtonPressedLogic() { }
     }

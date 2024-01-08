@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.Engine.SaveSystem
 {
-    [Serializable] internal class GameData
+    [Serializable] public class GameData
     {
         // Level Data 
         public string currentLevel;
@@ -29,7 +29,6 @@ namespace Aventuria.Engine.SaveSystem
         public GameData()
         {
             currentLevel = Defaults.DefaultLevel.ToString();
-
             playerX = EntitySpawner.player.X;
             playerY = EntitySpawner.player.Y;
             playerCurrentHP = EntitySpawner.player.CurrentHP;

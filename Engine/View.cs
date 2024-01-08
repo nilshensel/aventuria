@@ -9,53 +9,73 @@ namespace Aventuria
 		#region window
 			
 			//raylib has no functions to get window width or height so we're tracking them here
+			private static int baseWindowWidth = Defaults.WindowWidth;
+			private static int baseWindowHeight = Defaults.WindowHeight;
 
-			private static int windowWidth = Defaults.WindowWidth;
-			private static int windowHeight = Defaults.WindowHeight;
-			public static int TargetFPS = 60;
-
-			public static string WindowTitle = "Raylib game";
-
-
-			public static int WindowWidth { get => windowWidth; }
-			public static int WindowHeight { get => windowHeight; }
-
-
+			private static int lastWindowedWidth = Defaults.WindowWidth;
+			private static int lastWindowedHeight = Defaults.WindowHeight;
 
 			public static void WindowInit() {
-				Raylib.InitWindow(WindowWidth, WindowHeight, WindowTitle);
-				Raylib.SetTargetFPS(TargetFPS);
+				Raylib.SetConfigFlags(ConfigFlags.FLAG_WINDOW_RESIZABLE);
+				Raylib.InitWindow(Defaults.WindowWidth, Defaults.WindowHeight, Defaults.WindowTitle);
+
+				Raylib.SetWindowMinSize(Defaults.WindowWidth, Defaults.WindowHeight);	//raylib crashes when the window size is lower than this
+
+				Raylib.SetTargetFPS(Defaults.TargetFPS);
 			}
 
-			public static void toggleFullscreen() {
+			
+			/// <summary>
+			/// toggles between fullscreen and windowed mode
+			/// </summary>
+			public static void ToggleFullscreen() {
 				//go windowed
 				if(Raylib.IsWindowFullscreen()) {	//when going windowed raylib has to set the window size *after* toggling fullscreen and when going fullscreen it's the other way around for some reason
 					Raylib.ToggleFullscreen();
-			
-					windowWidth = Defaults.WindowWidth;
-					windowHeight = Defaults.WindowHeight;
-
-					Raylib.SetWindowSize(windowWidth, windowHeight);
+				
+					Raylib.SetWindowSize(
+						lastWindowedWidth, 
+						lastWindowedHeight
+					);
 				}
 
 				//go fullscreen
 				else {
-					int display = Raylib.GetCurrentMonitor();
-					windowWidth = Raylib.GetMonitorWidth(display);
-					windowHeight = Raylib.GetMonitorHeight(display);
+					lastWindowedWidth = Raylib.GetScreenWidth();
+					lastWindowedHeight = Raylib.GetScreenHeight();
 
-					Raylib.SetWindowSize(windowWidth, windowHeight);
+					int display = Raylib.GetCurrentMonitor();
+					Raylib.SetWindowSize(
+						Raylib.GetMonitorWidth(display), 
+						Raylib.GetMonitorHeight(display)
+					);
 
 					Raylib.ToggleFullscreen();
 				}
+			}
 
 
-				//update camera
-				camera.Offset.X = windowWidth / 2;
-				camera.Offset.Y = windowHeight / 2;
-				Zoom = targetZoom;
+			/// <summary>
+			/// <para> sets the window width and height. </para>
+			/// <para> THIS WILL UPDATE THE DEFAULT WINDOW WIDTH AND HEIGHT! </para>
+			/// </summary>
+			/// <param name="width"></param>
+			/// <param name="height"></param>
+			public static void SetWindowSize(int width, int height, bool setBase = true) {
+				if(Raylib.IsWindowFullscreen()) { 
+					Console.WriteLine("You cannot change the window dimesions while in fullscreen mode!"); 
+					return;
+				}
+
+				if(setBase) {
+					baseWindowWidth = width;
+					baseWindowHeight = height;
+				}
+				
+				Raylib.SetWindowSize(width, height);
 			}
 		#endregion
+
 
 		#region position and movement
 			private static float delay = 1;
@@ -71,31 +91,17 @@ namespace Aventuria
 			public static Entity? followEntity;	//reference to the entity that the view should be following
 
 
-			public static void SetTargetPosition(float x, float y, bool jump)
-			{
+			public static void SetTargetPosition(float x, float y, bool jump) {
 				targetX = x;
 
 				targetY = y;
 
-				if (jump)
-				{
-				View.camera.Target = new Vector2(targetX, targetY);
+				if (jump) {
+					View.Camera.Target = new Vector2(targetX, targetY);
 				}
 			}
 		#endregion
 
-		#region zoom
-			private static float windowScaleZoom { get => windowWidth / Defaults.WindowWidth; }
-			private static float targetZoom = 1;
-			
-			public static float Zoom {
-				get => targetZoom;
-				set {
-					targetZoom = value;
-					camera.Zoom = targetZoom * windowScaleZoom;
-				}
-			}
-		#endregion
 
 		#region screenshake
 			private static float screenShakeStrength;
@@ -114,15 +120,14 @@ namespace Aventuria
 		#endregion
 		
 
-		private static Camera2D camera = new Camera2D(
-			new Vector2((float)(windowWidth * 0.5), (float)(windowHeight * 0.5)),
+		public static Camera2D Camera = new Camera2D(
+			new Vector2((float)(Raylib.GetScreenWidth() * 0.5), (float)(Raylib.GetScreenHeight() * 0.5)),
 			new Vector2(0, 0),
 			0.0f,
 			1.0f
 		);
 
-		public static Camera2D Camera { get => camera; }
-
+		public static float Zoom = 1;
 
 
 		public static void Update() {
@@ -133,14 +138,20 @@ namespace Aventuria
 			}
 
 			//position
-			camera.Target.X += (targetX - camera.Target.X) / delay;
-			camera.Target.Y += (targetY - camera.Target.Y) / delay;
+			Camera.Target.X += (targetX - Camera.Target.X) / delay;
+			Camera.Target.Y += (targetY - Camera.Target.Y) / delay;
+
+			//zoom and offset depending on window size
+			Camera.Zoom = Zoom * ((float)Raylib.GetScreenWidth() / baseWindowWidth);
+
+			Camera.Offset.X = Raylib.GetScreenWidth() / 2;
+			Camera.Offset.Y = Raylib.GetScreenHeight() / 2;
 
 			//scrreenshake
 			if(screenShakeRemain > 0) {
 				Random r = new Random();
-				camera.Target.X += r.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
-				camera.Target.Y += r.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
+				Camera.Target.X += r.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
+				Camera.Target.Y += r.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
 
 				screenShakeRemain = Math.Max(0, screenShakeRemain-(1/screenShakeDuration)*screenShakeStrength);
 			}

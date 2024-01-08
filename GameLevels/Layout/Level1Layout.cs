@@ -87,7 +87,7 @@ namespace Aventuria.GameLevels.Layout
             }
             #endregion
             new SecretDoor(20, 24, this);
-            new Door(2, -1, this, new Level2());
+            new Door(2, 0, this, new Level2());
             #region Barrels
             new Barrel(13, 3);
             new Barrel(18, 2);
@@ -97,8 +97,21 @@ namespace Aventuria.GameLevels.Layout
             new Barrel(9, 25);
             #endregion
             #region Spikes
-            new Spike(13, 4);
+            for (int i = 0; i < 2; i++)
+            {
+                new Spike(7, 2 + i);
+                new Spike(8, 2 + i);
+                new Spike(9, 2 + i);
 
+                new Spike(3, 6 + i);
+                new Spike(4, 6 + i);
+                new Spike(7 + i, 13 + i);
+                new Spike(21 + i, 11 + i);
+            }
+            for (int i = 0; i < 9; i++)
+            {
+                new Spike(4 + i, 19 + i);
+            }
             #endregion
         }
     }

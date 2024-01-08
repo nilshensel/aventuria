@@ -14,7 +14,7 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Spike : Entity
     {
-        private int lifeTimer = 30;
+        private int lifeTimer = 5;
         public Spike(float x, float y) : base()
         {
             X = x * 16;
@@ -27,7 +27,7 @@ namespace Aventuria.GameEntities.Obsticle
         }
         public override void OnLogic()
         {
-            if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player) && (int)TextureFrame == 3)
+            if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player) && !((int)TextureFrame == 0))
             {
                 if (lifeTimer > 0)
                 {
@@ -35,8 +35,8 @@ namespace Aventuria.GameEntities.Obsticle
                 }
                 else
                 {
-                    attack(20);
-                    lifeTimer = 30;
+                    attack(5);
+                    lifeTimer = 10;
                 }
             }
         }

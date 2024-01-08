@@ -82,9 +82,7 @@ namespace Aventuria.GameLevels.Layout
             }
             new SecretDoor(20, 24, this);
             new Door(2, -1, this, new Level2());
-            new Barrel(4, 2);
+            new Barrel(13, 3);
         }
-
-
     }
 }

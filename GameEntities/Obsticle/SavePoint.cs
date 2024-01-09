@@ -16,7 +16,7 @@ namespace Aventuria.GameEntities.Obsticle
     using System.Threading.Tasks;
     using global::Aventuria.Engine.Methods;
     using global::Aventuria.TextureManagement;
-    using Aventuria.GameLevels;
+    //using Aventuria.GameLevels;
 
     namespace Aventuria.GameEntities.Obsticle
     {

@@ -17,8 +17,6 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 60;
             CDCounter = AttackCD;
-
-
         }
 
         public override void OnDraw()

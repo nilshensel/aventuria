@@ -34,11 +34,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction)
         {
-            Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
-            if (Method.EntityCollisionPlace(this, lookahead, typeof(Wall)) == null &&
-                Method.EntityCollisionPlace(this, lookahead, typeof(HoleObsticle)) == null &&
-                Method.EntityCollisionPlace(this, lookahead, typeof(ColumnObsticle)) == null &&
-                Method.EntityCollisionPlace(this, lookahead, typeof(SecretDoor)) == null)
+            if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(CollisionObsticle)) == null)
             {
                 Speed = speed;
                 Direction = direction;
@@ -67,15 +63,15 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-	  public override void EndLogic()
-	  {
-	    List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
-	   
-        foreach (Projectile p in projectiles)
+        public override void EndLogic()
         {
-		  p.Destroy();
-		  this.takeDamage(EntitySpawner.player.ProjDamage);
-	    }
-	}
-  }
+            List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
+
+            foreach (Projectile p in projectiles)
+            {
+                p.Destroy();
+                this.takeDamage(EntitySpawner.player.ProjDamage);
+            }
+        }
+    }
 }

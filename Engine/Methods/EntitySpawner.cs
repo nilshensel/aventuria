@@ -1,6 +1,9 @@
 ﻿using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels;
+using Aventuria.GameLevels.Layout;
+using Aventuria.Methods;
 using Raylib_cs;
 
 namespace Aventuria.Engine.Methods
@@ -15,85 +18,79 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-	    public static void spawnPlayer(float x, float y)
+        public static void spawnPlayer()
         {
-            player = new Player(x, y);
+            player = new Player(0, 0);
+            randomPosition(player);
             //View.followEntity = player;
         }
 
-        public static void spawnGoblinBomb(float x, float y)
+        public static void spawnGoblinBomb()
         {
-            goblinB = new GoblinBomb(x, y);
+            goblinB = new GoblinBomb(0, 0);
+            randomPosition(goblinB);
         }
 
-        public static void spawnGoblinSword(float x, float y)
+        public static void spawnGoblinSword()
         {
-            goblinS = new GoblinSword(x, y);
+            goblinS = new GoblinSword(0, 0);
+            randomPosition(goblinS);
         }
 
-        public static void spawnNecromacer(float x, float y)
+        public static void spawnNecromacer()
         {
-            necromancer = new Necromancer(x, y);
+            necromancer = new Necromancer(0, 0);
+            randomPosition(necromancer);
         }
 
-        public static void spawnScryingEye(float x, float y)
+        public static void spawnScryingEye()
         {
-            scryingEye = new ScryingEye(x, y);
+            scryingEye = new ScryingEye(0, 0);
+            randomPosition(scryingEye);
+            new ScryingEyePillar(scryingEye.X, scryingEye.Y);
         }
 
-        public static void spawnSkeletonWizard(float x, float y)
+        public static void spawnSkeletonWizard()
         {
-            skeletonWizard = new SkeletonWizard(x, y);
+            skeletonWizard = new SkeletonWizard(0, 0);
+            randomPosition(skeletonWizard);
         }
 
 
-        public static void randomPosition(Entity entity, string level)
+        public static void randomPosition(Entity entity)
         {
-            if (level.Equals("Level1"))
+            LevelBuilder layout = new Level1Layout();
+            int row;
+            int column;
+
+
+            if (Helpers.Helpers.IsType(ref Defaults.DefaultLevel, typeof(Level1)))
             {
-                // randomly selects room from level1 layout and then random coordinates within it
-                int room = Raylib.GetRandomValue(1, 5);
-                switch (room)
-                {
-                    //case :
-                    //    entity.X = Raylib.GetRandomValue(16, (112 - (int)entity.Hitbox.Width));
-                    //    entity.Y = Raylib.GetRandomValue(16, (80 - (int)entity.Hitbox.Height));
-                    //    break;
-
-                    case 1:
-                        entity.X = Raylib.GetRandomValue(304, (400 - (int)entity.Hitbox.Width));
-                        entity.Y = Raylib.GetRandomValue(16, (176 - (int)entity.Hitbox.Height));
-                        break;
-
-                    case 2:
-                        do // set new coordinates while spawning on holes
-                        {
-                            entity.X = Raylib.GetRandomValue(80, (224 - (int)entity.Hitbox.Width));
-                            entity.Y = Raylib.GetRandomValue(8, (240 - (int)entity.Hitbox.Height));
-                        }
-                        while (entity.X >= (160 - (int)entity.Hitbox.Width) && entity.X <= 224 && entity.Y >= (160 - (int)entity.Hitbox.Height) && entity.Y <= 176);
-                        break;
-
-                    case 3:
-                        do // set new coordinates while spawning on holes
-                        {
-                            entity.X = Raylib.GetRandomValue(32, (96 - (int)entity.Hitbox.Width));
-                            entity.Y = Raylib.GetRandomValue(320, (240 - (int)entity.Hitbox.Height));
-                        }
-                        while ((entity.X <= 96 && entity.Y >= (192 - (int)entity.Hitbox.Height) && entity.Y <= 208) || (entity.X >= (48 - (int)entity.Hitbox.Width) && entity.X <= 64 && entity.Y >= (208 - (int)entity.Hitbox.Height) && entity.Y <= 224));
-                        break;
-
-                    case 4:
-                        entity.X = Raylib.GetRandomValue(64, (320 - (int)entity.Hitbox.Width));
-                        entity.Y = Raylib.GetRandomValue(204, (448 - (int)entity.Hitbox.Height));
-                        break;
-
-                    case 5:
-                        entity.X = Raylib.GetRandomValue(272, (368 - (int)entity.Hitbox.Width));
-                        entity.Y = Raylib.GetRandomValue(224, (288 - (int)entity.Hitbox.Height));
-                        break;
-                }
+                layout = new Level1Layout();
             }
+
+            if (Helpers.Helpers.IsType(ref Defaults.DefaultLevel, typeof(Level2)))
+            {
+                layout = new Level2Layout();
+            }
+
+            if (Helpers.Helpers.IsType(ref Defaults.DefaultLevel, typeof(BossLevel)))
+            {
+                layout = new BossLevelLayout();
+            }
+
+            do
+            {
+                row = Raylib.GetRandomValue(0, layout.Rows);
+                column = Raylib.GetRandomValue(0, layout.Columns);
+                entity.X = 16 * row;
+                entity.Y = 16 * column;
+            }
+            while (layout.textureMap[column, row] < 5 || layout.textureMap[column, row] > 9
+                || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(CollisionObsticle)) != null);
+
+
+
         }
     }
 }

@@ -20,7 +20,6 @@ namespace Aventuria.GameEntities.Enemies
             AttackCD = 180;
             CDCounter = AttackCD;
 
-            new ScryingEyePillar(X, Y);
             TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("eye_wake", @"Objects\enemies\eye\eye_wake.png", new Vector2(0, 0), 4);
             TextureManager.LoadMTexture("eye_open", @"Objects\enemies\eye\eye_open.png", new Vector2(0, 0), 1);

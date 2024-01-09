@@ -16,7 +16,7 @@ namespace Aventuria.GameLevels
         {
             new Layout.Level2Layout();
             EntitySpawner.player.PlacePlayer(16 * 14, 16 * 16);
-            EntitySpawner.spawnGoblinBomb(60, 180);
+            EntitySpawner.spawnGoblinBomb();
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Aventuria.GameLevels
         {
             new Layout.BossLevelLayout();
             EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
-            EntitySpawner.spawnGoblinSword(20, 130);
+            EntitySpawner.spawnGoblinSword();
         }
     }
 }

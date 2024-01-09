@@ -29,7 +29,7 @@ namespace Aventuria.Methods
 			return Program.entityList.Find(
 				entity
 				=> entity.Hitbox.Enabled 
-				&& entityType == null || entity.GetType() == entityType
+				&& entityType == null || (entity.GetType() == entityType || entity.GetType().IsSubclassOf(entityType))
 				&& Raylib.CheckCollisionRecs(rectangle, entity.Hitbox.Rect)
 			);
 		}
@@ -45,7 +45,7 @@ namespace Aventuria.Methods
 				Program.entityList.Where(
 					entity
 					=> entity.Hitbox.Enabled 
-					&& entityType == null || entity.GetType() == entityType
+					&& entityType == null || (entity.GetType() == entityType || entity.GetType().IsSubclassOf(entityType))
 					&& Raylib.CheckCollisionRecs(rectangle, entity.Hitbox.Rect))
 			);
 
@@ -78,7 +78,7 @@ namespace Aventuria.Methods
 			return Program.entityList.Find(
 				entity
 				=> entity.Hitbox.Enabled 
-				&& entityType == null || entity.GetType() == entityType
+				&& entityType == null || (entity.GetType() == entityType || entity.GetType().IsSubclassOf(entityType))
 				&& Raylib.CheckCollisionCircleRec(center, radius, entity.Hitbox.Rect)
 			);
 		}
@@ -94,7 +94,7 @@ namespace Aventuria.Methods
 				Program.entityList.Where(
 					entity
 					=> entity.Hitbox.Enabled 
-					&& entityType == null || entity.GetType() == entityType
+					&& entityType == null || (entity.GetType() == entityType || entity.GetType().IsSubclassOf(entityType))
 					&& Raylib.CheckCollisionCircleRec(center, radius, entity.Hitbox.Rect)
 				)
 			);

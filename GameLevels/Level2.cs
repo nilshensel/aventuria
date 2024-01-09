@@ -14,8 +14,8 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new GameEntities.Level2Layout();
-            EntitySpawner.spawnPlayer(16 * 14, 16 * 16);
+            new Layout.Level2Layout();
+            EntitySpawner.player.PlacePlayer(16 * 14, 16 * 16);
             EntitySpawner.spawnGoblinBomb(60, 180);
         }
     }

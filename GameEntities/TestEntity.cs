@@ -17,8 +17,8 @@ namespace Aventuria.GameEntities
 	{
 		public TestEntity() {
 			//textures
-			TextureManager.LoadMTexture("gobbomb_idle", @"Objects\gobbomb_idle.png", new Vector2(14, 12), 2);
-			TextureManager.LoadMTexture("gobbomb_run", @"Objects\gobbomb_run.png", new Vector2(14, 12), 6);
+			TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(14, 12), 2);
+			TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(14, 12), 6);
 			
 			TextureManager.LoadMTexture("wand", @"Objects\wand.png", new Vector2(6,4));
 

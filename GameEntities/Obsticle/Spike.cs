@@ -1,0 +1,48 @@
+﻿using Aventuria.Collision;
+using Aventuria.Engine.Methods;
+using Aventuria.Methods;
+using Aventuria.TextureManagement;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics.Metrics;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aventuria.GameEntities.Obsticle
+{
+    internal class Spike : Entity
+    {
+        private int lifeTimer = 5;
+        public Spike(float x, float y) : base()
+        {
+            X = x * 16;
+            Y = y * 16;
+            Hitbox.Set(16, 16);
+
+            TextureManager.LoadMTexture("Spike", @"Objects\props\floor_spikes_4.png", new Vector2(0, 0), 6);
+            Texture = TextureManager.Get("Spike");
+            TextureSpeed = 0.03f;
+        }
+        public override void OnLogic()
+        {
+            if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player) && !((int)TextureFrame == 0))
+            {
+                if (lifeTimer > 0)
+                {
+                    lifeTimer--;
+                }
+                else
+                {
+                    attack(5);
+                    lifeTimer = 10;
+                }
+            }
+        }
+        public void attack(double amount)
+        {
+            EntitySpawner.player.takeDamage(amount);
+        }
+    }
+}

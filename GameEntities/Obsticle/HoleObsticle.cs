@@ -10,19 +10,26 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Obsticle
 {
-    internal class HoleObsticle : Entity
+    internal class HoleObsticle : CollisionObsticle
     {
-        private int Rows;
-        private int Columns;
-        private int[,] textureMap;
-
-        public HoleObsticle(int X, int Y)
+        public HoleObsticle(int X, int Y, int frame)
         {
             Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;
-            TextureManager.LoadMTexture("hole", @"Objects\black.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("hole", @"Objects\LevelTiles\edge_down.png", new Vector2(0, 0), 2);
+            TextureSpeed = 0;
             Texture = TextureManager.Get("hole");
+            switch (frame)
+            {
+                case 0:
+                    TextureFrame = 0;
+                    break;
+                case 1:
+                    TextureFrame = 1;
+                    break;
+
+            }
         }
     }
 }

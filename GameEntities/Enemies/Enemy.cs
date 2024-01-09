@@ -60,11 +60,22 @@ namespace Aventuria.GameEntities.Enemies
             if (CurrentHP <= 0)
             {
                 Destroy();
-                if (Entity.Count(typeof(Enemy)) - Entity.Count(typeof(SecretDoor)) == 0)
+                if (Entity.Count(typeof(Enemy)) == 0)
                 {
                     new Items.Key((int)X, (int)Y);
                 }
             }
         }
-    }
+
+	  public override void EndLogic()
+	  {
+	    List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
+	   
+        foreach (Projectile p in projectiles)
+        {
+		  p.Destroy();
+		  this.takeDamage(EntitySpawner.player.ProjDamage);
+	    }
+	}
+  }
 }

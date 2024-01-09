@@ -6,8 +6,11 @@ namespace Aventuria
 
     internal static class Defaults
     {
-        public static Level DefaultLevel = new Aventuria.GameLevels.Level1();   //the level that gets loaded when the game starts
-
+        public static Level DefaultLevel = new GameLevels.Menu();   //the level that gets loaded when the game starts
+		
+		public static int TargetFPS = 60;		//the fps the game should run at
+		
+		public static string WindowTitle = "Raylib game";	//the text displayed as the window title
         public static int WindowWidth = 640;    //the window width (and also the view width)
         public static int WindowHeight = 360;   //the window height (and also the view height)
 

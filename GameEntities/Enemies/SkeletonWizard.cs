@@ -9,7 +9,6 @@ using Aventuria.Methods;
 using Aventuria.Engine.Methods;
 using Aventuria.TextureManagement;
 using System.Numerics;
-using Aventuria.TextureManagement;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -27,8 +26,8 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 300;
             CDCounter = AttackCD;
-            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\evilSkeletonGuy_idle.png", new Vector2(20, 20), 4);
-            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\evilSkeletonGuy_move.png", new Vector2(20, 20), 2);
+            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(20, 20), 4);
+            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(20, 20), 2);
         }
 
         public override void OnLogic()

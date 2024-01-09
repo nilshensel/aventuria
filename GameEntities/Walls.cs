@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -26,14 +27,13 @@ namespace Aventuria.GameEntities
 			public Walls(int[,] TextureMap)
 			{
 				this.textureMap = TextureMap;
-				TextureManager.LoadMTexture("Wall", @"Objects\wall_left.png", new Vector2(14, 12), 2);
 				Rows = textureMap.GetLength(0);
 				Columns = textureMap.GetLength(1);
-				Wall = new Tiles(@"\Objects\wall_left.png");
-				WallLeftAddon = new Tiles(@"\Objects\wall_edge_mid_left.png");
-				WallRightAddon = new Tiles(@"\Objects\wall_edge_mid_right.png");
-				WallTopAddon = new Tiles(@"\Objects\wall_top_addon.png");
-				WallDownAddon = new Tiles(@"\Objects\wall_bottom_addon.png");
+				Wall = new Tiles(@"\Objects\LevelTiles\wall.png");
+				WallLeftAddon = new Tiles(@"\Objects\LevelTiles\wall_edge_mid_left.png");
+				WallRightAddon = new Tiles(@"\Objects\LevelTiles\wall_edge_mid_right.png");
+				WallTopAddon = new Tiles(@"\Objects\LevelTiles\wall_top_addon.png");
+				WallDownAddon = new Tiles(@"\Objects\LevelTiles\wall_bottom_addon.png");
 
 				for (int y = 0; y < Rows; y++)
 				{
@@ -41,7 +41,7 @@ namespace Aventuria.GameEntities
 					{
 						if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // if wall
 						{
-							EntitySpawner.spawnWall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
+							new Wall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
 						}
 					}
 				}
@@ -58,7 +58,7 @@ namespace Aventuria.GameEntities
 						if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // Render wall texture on the right
 						{
 							Raylib.DrawTexturePro(Wall.tile, Wall.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-							if (textureMap[y, x] == 2) // Render wall texture on the right
+							if (textureMap[y, x] == 2 || textureMap[y, x] == 5) // Render wall texture on the right
 							{
 								Raylib.DrawTexturePro(WallRightAddon.tile, WallRightAddon.SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
 							}

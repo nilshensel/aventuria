@@ -29,14 +29,10 @@ namespace Aventuria
 
             for (int i = 0; i < numberOfFloors; i++)
             {
-                FloorTextures[i] = new Tiles(@"\Objects\floor_" + (i + 1) + ".png");
+                FloorTextures[i] = new Tiles(@"\Objects\LevelTiles\floor_" + (i + 1) + ".png");
 
             }
-            Obsticles = new Tiles[2];
-            Obsticles[0] = new Tiles(@"\Objects\edge_down.png");
-            Obsticles[1] = new Tiles ( @"\Objects\wall_hole_1.png");
             origin = new Vector2();
-            View.SetTargetPosition(View.WindowWidth / 2 - FloorTextures[0].FrameWidth, View.WindowHeight / 2 - FloorTextures[0].FrameHeight, true); //Setting coordinate system to the topleft
             textureMap = GenerateBlankMap();
 
 
@@ -116,7 +112,7 @@ namespace Aventuria
         }
         #endregion
 
-        #region PlaceHole
+        #region GenerateSecretRoom
         public virtual int[,] GenerateSecretRoom(int y, int x)
         {
             return textureMap;
@@ -144,19 +140,10 @@ namespace Aventuria
                         Tiles selectedTexture = FloorTextures[index];
                         Raylib.DrawTexturePro(selectedTexture.tile, FloorTextures[0].SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
                     }
-                    else if (textureMap[y, x] >= 10)
-                    {
-                        int index = textureMap[y, x];
-                        Tiles selectedTexture = Obsticles[index - 10];
-                        Raylib.DrawTexturePro(selectedTexture.tile, FloorTextures[0].SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
-
-                    }
                 }
             }
         }
         #endregion 
-
-
     }
 
 }

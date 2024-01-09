@@ -13,8 +13,9 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new GameEntities.BossLevelLayout();
-            EntitySpawner.spawnPlayer(16 * 15, 16 * 3);
+            new Layout.BossLevelLayout();
+            EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
+            EntitySpawner.spawnGoblinSword(20, 130);
         }
     }
 }

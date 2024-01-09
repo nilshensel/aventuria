@@ -12,11 +12,11 @@ internal class Chest : Entity
     private bool itemSpawned;
 
 
-    public Chest(float X, float Y, int width = 16, int height = 16)
+    public Chest(float X, float Y)
     {
-        this.X = X;
-        this.Y = Y;
-        TextureManager.LoadMTexture("chestOpen", @"Objects\chest_open_anim.png", new Vector2(0, 0), 4);
+        this.X = 16 * X;
+        this.Y = 16 * Y;
+        TextureManager.LoadMTexture("chestOpen", @"Objects\chest_open_anim.png", new Vector2(5, 5), 4);
         TextureSpeed = 0f;
         Texture = TextureManager.Get("chestOpen");
         isOpen = false; // Initialize as closed
@@ -29,7 +29,6 @@ internal class Chest : Entity
         {
             TextureSpeed = 0f;
             Texture = TextureManager.Get("chestOpen");
-            Console.WriteLine("a");
             if (!itemSpawned)
             {
                 new Items(this.X, this.Y, true);
@@ -41,7 +40,7 @@ internal class Chest : Entity
             float interactionRange = 30.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
 
-            if (distance <= interactionRange)
+            if (distance <= interactionRange && Raylib.IsKeyDown(KeyboardKey.KEY_E))
             {
                 TextureSpeed = 0.08f;
                 isOpen = true; // Change the state to open when player is in range

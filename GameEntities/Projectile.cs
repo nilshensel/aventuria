@@ -12,7 +12,6 @@ namespace Aventuria.GameEntities
         {
             Hitbox.Set(4, 4);
 
-            // todo: fix x, y
             this.X = X;
             this.Y = Y;
             this.Direction = Direction;

@@ -15,10 +15,11 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
+        public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+
 	    public static void spawnPlayer(float x, float y)
         {
             player = new Player(x, y);
-            //View.followEntity = player;
         }
 
         public static void spawnGoblinBomb(float x, float y)

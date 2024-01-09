@@ -26,7 +26,9 @@ namespace Aventuria.Engine.SaveSystem
         public bool secretDoorDiscovered;
         public bool chestLooted;
 
-        public GameData()
+        public int[] destroyableObsticleHPs;
+
+		public GameData()
         {
             currentLevel = Defaults.DefaultLevel.ToString();
             playerX = EntitySpawner.player.X;
@@ -36,6 +38,15 @@ namespace Aventuria.Engine.SaveSystem
             hasKey = EntitySpawner.player.HasKey;
             ultimateUp = EntitySpawner.player.UltimateUp;
             healUp = EntitySpawner.player.HealUp;
+
+			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];
+
+            for (int i = 0; i < EntitySpawner.currentLevelDestroyableObsticles.Length; i++)
+            {
+                destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
+
+			}
+
         }
     }
 }

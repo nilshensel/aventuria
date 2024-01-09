@@ -38,9 +38,9 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 				EntitySpawner.player.Destroy();
 			}
 
+            Defaults.DefaultLevel = new Level1();
+			Level.Load(Defaults.DefaultLevel);
 			EntitySpawner.spawnPlayer(30, 30);
-
-			Level.Load(new Level1());
         }
     }
 }

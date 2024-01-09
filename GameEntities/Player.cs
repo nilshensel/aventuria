@@ -73,7 +73,6 @@ namespace Aventuria.GameEntities
             if (currentHP <= 0)
             {
                 Destroy();
-                // todo: end game on player death
                 Level.Load(new DeathScreen());
             }
         }

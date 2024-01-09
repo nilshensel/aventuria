@@ -1,4 +1,5 @@
-﻿using Aventuria.GameEntities;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
 using System.Numerics;
@@ -90,30 +91,38 @@ namespace Aventuria.GameLevels.Layout
                 new HoleObsticle(23 + i, 24, 1);
 
             }
-            #endregion
-            new SecretDoor(17, 15, this);
+			#endregion
+
+			#region Door
             new Door(13, 1, this, new BossLevel());
-            #region Barrel
-            new Barrel(7, 1);
-            new Barrel(27, 5);
-            new Barrel(27, 9);
-            new Barrel(28, 9);
-            new Barrel(28, 8);
-            new Barrel(11, 18);
-            new Barrel(16, 13);
-            new Barrel(6, 14);
-            new Barrel(3, 24);
-            new Barrel(13, 25);
-            new Barrel(13, 26);
-            new Barrel(16, 28);
-            new Barrel(17, 28);
-            new Barrel(17, 27);
-            new Barrel(22, 27);
-            new Barrel(22, 28);
-            new Barrel(23, 28);
-            #endregion
-            #region Collumns
-            new ColumnObsticle(10, 2);
+			#endregion
+
+			#region Destroyable Obsticle
+			EntitySpawner.currentLevelDestroyableObsticles = null;
+			EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles 
+			    new SecretDoor(17, 15, this),
+			    new Barrel(7, 1),
+                new Barrel(27, 5),
+                new Barrel(27, 9),
+                new Barrel(28, 9),
+                new Barrel(28, 8),
+                new Barrel(11, 18),
+                new Barrel(16, 13),
+                new Barrel(6, 14),
+                new Barrel(3, 24),
+                new Barrel(13, 25),
+                new Barrel(13, 26),
+                new Barrel(16, 28),
+                new Barrel(17, 28),
+                new Barrel(17, 27),
+                new Barrel(22, 27),
+                new Barrel(22, 28),
+                new Barrel(23, 28)
+            };
+			#endregion
+
+			#region Collumns
+			new ColumnObsticle(10, 2);
             new ColumnObsticle(17, 2);
             new ColumnObsticle(22, 0);
             new ColumnObsticle(27, 0);
@@ -129,4 +138,3 @@ namespace Aventuria.GameLevels.Layout
         }
     }
 }
-

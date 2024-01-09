@@ -1,5 +1,6 @@
 ﻿using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Obsticle.Aventuria.GameEntities.Obsticle;
 using Raylib_cs;
 using System;
 using System.Numerics;
@@ -45,7 +46,9 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
-            new Chest(384, 382);
+            new Chest(25, 24);
+            new SavePoint(24, 21);
+            
             textureMap[y, x] = 5;
             walls = new Walls(textureMap);
             return textureMap;

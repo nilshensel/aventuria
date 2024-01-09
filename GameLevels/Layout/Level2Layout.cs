@@ -1,8 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
-using Raylib_cs;
-using System.Numerics;
 
 namespace Aventuria.GameLevels.Layout
 {
@@ -47,7 +45,8 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(7, 8, 12, 22);
-            new Chest(16 * 28, 16 * 15);
+            new Chest(28, 15);
+            new SavePoint(24, 11);
             new Barrel(23, 17);
             new Barrel(24, 17);
             textureMap[y, x] = 5;
@@ -91,11 +90,13 @@ namespace Aventuria.GameLevels.Layout
                 new HoleObsticle(23 + i, 24, 1);
 
             }
+            #endregion
+
+            #region Collumns
+            new ColumnObsticle(10, 2);
 			#endregion
 
-			#region Door
             new Door(13, 1, this, new BossLevel());
-			#endregion
 
 			#region Destroyable Obsticle
 			EntitySpawner.currentLevelDestroyableObsticles = null;
@@ -138,3 +139,4 @@ namespace Aventuria.GameLevels.Layout
         }
     }
 }
+

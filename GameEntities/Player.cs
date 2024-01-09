@@ -248,7 +248,6 @@ namespace Aventuria.GameEntities
         public double MovementSpeed { get => movementSpeed; set => movementSpeed = value; }
         public double DashSpeed { get => dashSpeed; set => dashSpeed = value; }
         public double DashDuration { get => dashDuration; set => dashDuration = value; }
-        public double ProjDamage1 { get => projDamage; set => projDamage = value; }
         public double ProjSpeed { get => projSpeed; set => projSpeed = value; }
         public int DashCooldown { get => dashCooldown; set => dashCooldown = value; }
         public int ShotCooldown { get => shotCooldown; set => shotCooldown = value; }
@@ -260,7 +259,6 @@ namespace Aventuria.GameEntities
         public bool HealUp { get => healUp; set => healUp = value; }
         public int DashDurationCounter { get => dashDurationCounter; set => dashDurationCounter = value; }
         public int RemainingShotCooldown { get => remainingShotCooldown; set => remainingShotCooldown = value; }
-        public int RemainingDashCooldown1 { get => remainingDashCooldown; set => remainingDashCooldown = value; }
     }
 
 }

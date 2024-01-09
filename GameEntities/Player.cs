@@ -126,11 +126,6 @@ namespace Aventuria.GameEntities
             }
         }
 
-        public override void BeginDraw()
-        {
-            //Hitbox.Draw();
-        }
-
         public override void OnLogic()
         {
 			if(Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);

@@ -135,8 +135,28 @@ namespace Aventuria.GameLevels.Layout
             new ColumnObsticle(7, 25);
             new ColumnObsticle(23, 20);
             new ColumnObsticle(27, 20);
-            #endregion
-        }
-    }
+			#endregion
+
+			#region Spikes
+			for (int i = 0; i < 4; i++)
+			{
+				new Spike(7 + i, 15);
+				new Spike(3, 17 + i);
+				new Spike(4, 17 + i);
+
+			}
+			for (int i = 0; i < 3; i++)
+			{
+				new Spike(4, 4 + i);
+				new Spike(5, 4 + i);
+			}
+			for (int i = 0; i < 2; i++)
+			{
+				new Spike(19 + i, 25);
+				new Spike(19 + i, 24);
+			}
+			#endregion
+		}
+	}
 }
 

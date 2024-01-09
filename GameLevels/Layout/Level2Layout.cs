@@ -92,10 +92,6 @@ namespace Aventuria.GameLevels.Layout
             }
             #endregion
 
-            #region Collumns
-            new ColumnObsticle(10, 2);
-			#endregion
-
             new Door(13, 1, this, new BossLevel());
 
 			#region Destroyable Obsticle

@@ -20,8 +20,8 @@ namespace Aventuria.GameEntities.Enemies
             AttackCD = 300;
             CDCounter = AttackCD;
 
-            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(20, 20), 4);
-            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(20, 20), 2);
+            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(0, 0), 4);
+            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(2, 0), 2);
         }
 
         public override void OnLogic()
@@ -33,7 +33,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(3, -Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(3, -Method.PointDirection(Position, EntitySpawner.player.Position), 96);
                 if (Speed == 0)
                 {
                     Texture = TextureManager.Get("evilSkeletonGuy_idle");

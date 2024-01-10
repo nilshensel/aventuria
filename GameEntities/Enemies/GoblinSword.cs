@@ -1,6 +1,8 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -12,16 +14,14 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
+            Hitbox.Set(24, 24);
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 60;
             CDCounter = AttackCD;
-        }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.ORANGE);
+            TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(0, 0), 2);
+            TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(0, 0), 6);
         }
 
         public override void OnLogic()
@@ -33,7 +33,15 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(4, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(4, Method.PointDirection(Position, EntitySpawner.player.Position), 64);
+                if (Speed == 0)
+                {
+                    Texture = TextureManager.Get("gobsword_idle");
+                }
+                else
+                {
+                    Texture = TextureManager.Get("gobsword_run");
+                }
                 CDCounter++;
             }
         }

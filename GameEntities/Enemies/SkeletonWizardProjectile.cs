@@ -14,7 +14,7 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(8, 8);
+            Hitbox.Set(16, 16);
             Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
@@ -34,7 +34,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), 800);
                 CDCounter++;
             }
 

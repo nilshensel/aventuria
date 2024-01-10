@@ -32,12 +32,15 @@ namespace Aventuria.GameEntities.Enemies
 
         public Enemy() : base() { }
 
-        public virtual void move(double speed, double direction)
+        public virtual void move(double speed, double direction, int distance)
         {
             if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(CollisionObsticle)) == null)
             {
-                Speed = speed;
-                Direction = direction;
+                if (Method.PointDistance(this.Position, EntitySpawner.player.Position) <= distance)
+                {
+                    Speed = speed;
+                    Direction = direction;
+                }
             }
             else
             {

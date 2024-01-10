@@ -45,7 +45,7 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Texture = TextureManager.Get("eye_sleep");
 
-                if (Method.PointDistance(this.Position, EntitySpawner.player.Position) <= 64)
+                if (Method.PointDistance(this.Position, EntitySpawner.player.Position) <= 80)
                 {
                     Texture = TextureManager.Get("eye_wake");
                     Hitbox.Set(16, 16);

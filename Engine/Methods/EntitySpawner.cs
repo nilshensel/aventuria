@@ -18,79 +18,59 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-        public static void spawnPlayer()
+        public static void spawnPlayer(LevelBuilder level)
         {
             player = new Player(0, 0);
-            randomPosition(player);
-            //View.followEntity = player;
+            randomPosition(player, level);
         }
 
-        public static void spawnGoblinBomb()
+        public static void spawnGoblinBomb(LevelBuilder level)
         {
             goblinB = new GoblinBomb(0, 0);
-            randomPosition(goblinB);
+            randomPosition(goblinB, level);
         }
 
-        public static void spawnGoblinSword()
+        public static void spawnGoblinSword(LevelBuilder level)
         {
             goblinS = new GoblinSword(0, 0);
-            randomPosition(goblinS);
+            randomPosition(goblinS, level);
         }
 
-        public static void spawnNecromacer()
+        public static void spawnNecromacer(LevelBuilder level)
         {
             necromancer = new Necromancer(0, 0);
-            randomPosition(necromancer);
+            randomPosition(necromancer, level);
         }
 
-        public static void spawnScryingEye()
+        public static void spawnScryingEye(LevelBuilder level)
         {
             scryingEye = new ScryingEye(0, 0);
-            randomPosition(scryingEye);
+            randomPosition(scryingEye, level);
             new ScryingEyePillar(scryingEye.X, scryingEye.Y);
         }
 
-        public static void spawnSkeletonWizard()
+        public static void spawnSkeletonWizard(LevelBuilder level)
         {
             skeletonWizard = new SkeletonWizard(0, 0);
-            randomPosition(skeletonWizard);
+            randomPosition(skeletonWizard, level);
         }
 
 
-        public static void randomPosition(Entity entity)
+        public static void randomPosition(Entity entity, LevelBuilder level)
         {
-            LevelBuilder layout = new Level1Layout();
+            LevelBuilder layout = level;
             int row;
             int column;
 
-
-            if (Helpers.Helpers.IsType(ref Defaults.DefaultLevel, typeof(Level1)))
-            {
-                layout = new Level1Layout();
-            }
-
-            if (Helpers.Helpers.IsType(ref Defaults.DefaultLevel, typeof(Level2)))
-            {
-                layout = new Level2Layout();
-            }
-
-            if (Helpers.Helpers.IsType(ref Defaults.DefaultLevel, typeof(BossLevel)))
-            {
-                layout = new BossLevelLayout();
-            }
-
             do
             {
-                row = Raylib.GetRandomValue(0, layout.Rows);
-                column = Raylib.GetRandomValue(0, layout.Columns);
+                row = Raylib.GetRandomValue(1, layout.Rows - 1);
+                column = Raylib.GetRandomValue(1, layout.Columns - 1);
                 entity.X = 16 * row;
                 entity.Y = 16 * column;
             }
             while (layout.textureMap[column, row] < 5 || layout.textureMap[column, row] > 9
                 || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(CollisionObsticle)) != null);
-
-
-
         }
     }
 }

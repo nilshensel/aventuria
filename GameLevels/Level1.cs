@@ -15,12 +15,11 @@ namespace Aventuria.GameLevels
     {
          public override void OnStart()
         {
-            new Level1Layout();
-            EntitySpawner.spawnPlayer();
-            //EntitySpawner.spawnGoblinBomb();
-            //EntitySpawner.spawnGoblinSword();
-            EntitySpawner.spawnSkeletonWizard();
-            EntitySpawner.spawnScryingEye();
+            Level1Layout level1 = new Level1Layout();
+            EntitySpawner.spawnPlayer(level1);
+            EntitySpawner.spawnSkeletonWizard(level1);
+            EntitySpawner.spawnScryingEye(level1);
+            EntitySpawner.spawnGoblinSword(level1);
         }
     }
 }

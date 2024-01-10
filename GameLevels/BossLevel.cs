@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
+using Aventuria.GameLevels.Layout;
 using Aventuria.Methods;
 
 namespace Aventuria.GameLevels
@@ -13,9 +14,9 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new Layout.BossLevelLayout();
+            BossLevelLayout bosslevel = new BossLevelLayout();
             EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
-            EntitySpawner.spawnGoblinSword();
+            EntitySpawner.spawnGoblinSword(bosslevel);
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
+using Aventuria.GameLevels.Layout;
 using Aventuria.Items;
 using Aventuria.Methods;
 
@@ -14,9 +15,9 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new Layout.Level2Layout();
+            Level2Layout level2 = new Level2Layout();
             EntitySpawner.player.PlacePlayer(16 * 14, 16 * 16);
-            EntitySpawner.spawnGoblinBomb();
+            EntitySpawner.spawnGoblinBomb(level2);
         }
     }
 }

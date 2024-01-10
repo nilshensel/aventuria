@@ -12,7 +12,7 @@ namespace Aventuria.GameEntities
 {
     internal class Player : Entity
     {
-        double currentHP;
+        public double currentHP;
         public double maxHP;
         public double movementSpeed;
         double dashSpeed;

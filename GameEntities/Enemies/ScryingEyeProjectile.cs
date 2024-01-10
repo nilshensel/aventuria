@@ -1,6 +1,8 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -13,15 +15,12 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(4, 4);
-
+            Hitbox.Set(16, 16);
             Speed = 4;
             Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
-        }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLACK);
+            TextureManager.LoadMTexture("eye_projectile", @"Objects\projectiles\projectile_red.png", new Vector2(0, 0), 1);
+            Texture = TextureManager.Get("eye_projectile");
         }
 
         public override void OnLogic()

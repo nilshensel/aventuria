@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using System.Diagnostics.Metrics;
-using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
+using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -19,17 +14,15 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(8, 8);
+            Hitbox.Set(16, 16);
             Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
             AttackCD = 120;
             CDCounter = AttackCD;
-        }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.GREEN);
+            TextureManager.LoadMTexture("wizard_projectile", @"Objects\projectiles\projectile_green.png", new Vector2(0, 0), 1);
+            Texture = TextureManager.Get("wizard_projectile");
         }
 
         public override void OnLogic()
@@ -41,7 +34,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), 800);
                 CDCounter++;
             }
 

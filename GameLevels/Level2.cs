@@ -18,6 +18,8 @@ namespace Aventuria.GameLevels
             Level2Layout level2 = new Level2Layout();
             EntitySpawner.player.PlacePlayer(16 * 14, 16 * 16);
             EntitySpawner.spawnGoblinBomb(level2);
-        }
+            EntitySpawner.player.hasKey = false;
+		}
+        public override string ToString() => "Level2";
     }
 }

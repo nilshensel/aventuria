@@ -28,6 +28,9 @@ namespace Aventuria.GameEntities.Enemies
             CDCounter = AttackCD;
             TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(20, 20), 4);
             TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(20, 20), 2);
+
+			//propare projectile
+			TextureManager.LoadMTexture("projectile_green", @"Objects\projectiles\projectile_green.png", new Vector2(8, 8), 1);
         }
 
         public override void OnLogic()

@@ -8,6 +8,8 @@ using Raylib_cs;
 using Aventuria.Methods;
 using System.Diagnostics.Metrics;
 using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -25,11 +27,8 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 120;
             CDCounter = AttackCD;
-        }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.GREEN);
+			Texture = TextureManager.Get("projectile_green");
         }
 
         public override void OnLogic()

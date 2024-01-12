@@ -79,7 +79,7 @@ namespace Aventuria.TextureManagement
 			/// <param name="Y"> the Y position at which the texture will be drawn </param>
 			public static void DrawMTexture(ManagedTexture texture, int frame, int X, int Y) {
 				Rectangle sourceRec = new Rectangle(texture.Width * frame, 0, texture.Width, texture.Height);
-				Vector2 position = new Vector2(X, Y);
+				Vector2 position = new Vector2(X - texture.Origin.X, Y - texture.Origin.Y);
 
 				Raylib.DrawTextureRec(texture.Texture, sourceRec, position, Color.WHITE);
 			}
@@ -105,6 +105,28 @@ namespace Aventuria.TextureManagement
 				);
 
 				Raylib.DrawTexturePro(texture.Texture, sourceRec, destRec, origin, -rotation, blendColor);
+			}
+
+
+			public static void DrawMTexturePart(ManagedTexture texture, int frame, int X, int Y, int originX, int originY, int width, int height) {
+				
+				width = Math.Clamp(width, 0, texture.Width - originX);
+				height = Math.Clamp(height, 0, texture.Height - originY);
+
+				Rectangle sourceRec = new Rectangle(
+					(texture.Width * frame) + originX,
+					originY,
+					width,
+					height
+				);
+				Rectangle destRec = new Rectangle(
+					X,
+					Y,
+					width,
+					height
+				);
+			
+				Raylib.DrawTexturePro(texture.Texture, sourceRec, destRec, new Vector2(0,0), 0, Color.WHITE);	
 			}
 		#endregion
 	}

@@ -8,41 +8,32 @@ namespace Aventuria.GameLevels.Layout.Interface
         string Type;
         int MarginTop;
         int MarginLeft;
-        BarTile[] healthbar = new BarTile[51];
-        BarTile healthbarleft;
-        BarTile healthbarright;
+        int OffsetTop;
+        int OffsetLeft;
+
+        ManagedTexture background;
+        ManagedTexture green;
+        ManagedTexture yellow;
+        ManagedTexture red;
+        ManagedTexture purple;
 
         public Bar(string type, int margintop, int marginleft) : base()
         {
             Type = type;
             MarginTop = margintop;
             MarginLeft = marginleft;
-
-            TextureManager.LoadMTexture("bar_left", @"Objects\BarTiles\bar_left.png");
-            TextureManager.LoadMTexture("bar_right", @"Objects\BarTiles\bar_right.png");
-            TextureManager.LoadMTexture("bar_gray", @"Objects\BarTiles\bar_gray.png");
-            TextureManager.LoadMTexture("healthbar_green", @"Objects\BarTiles\bar_green.png");
-            TextureManager.LoadMTexture("healthbar_yellow", @"Objects\BarTiles\bar_yellow.png");
-            TextureManager.LoadMTexture("healthbar_red", @"Objects\BarTiles\bar_red.png");
-            TextureManager.LoadMTexture("ammobar_purple", @"Objects\BarTiles\bar_purple.png");
-
-            healthbarleft = new BarTile(marginleft, margintop);
-            healthbarleft.Texture = TextureManager.Get("bar_left");
-
-            marginleft += 4;
-
-            for (int i = 0; i <= 50; i++)
-            {
-                healthbar[i] = new BarTile(marginleft + i * 4, margintop);
-                healthbar[i].Texture = TextureManager.Get("bar_gray");
-            }
-
-            healthbarright = new BarTile(marginleft + 202, margintop);
-            healthbarright.Texture = TextureManager.Get("bar_right");
+            OffsetTop = MarginTop + 3;
+            background = TextureManager.LoadMTexture("bar_background", @"Objects\BarTiles\bar_background.png");
+            green = TextureManager.LoadMTexture("healthbar_green", @"Objects\BarTiles\bar_green.png");
+            yellow = TextureManager.LoadMTexture("healthbar_yellow", @"Objects\BarTiles\bar_yellow.png");
+            red = TextureManager.LoadMTexture("healthbar_red", @"Objects\BarTiles\bar_red.png");
+            purple = TextureManager.LoadMTexture("ammobar_purple", @"Objects\BarTiles\bar_purple.png");
         }
 
         public override void OnGUI()
         {
+            TextureManager.DrawMTexture(background, 0, MarginLeft, MarginTop);
+
             if (Type == "Health")
             {
                 fillHealthBar();
@@ -60,24 +51,22 @@ namespace Aventuria.GameLevels.Layout.Interface
 
             for (int i = 0; i <= 50; i++)
             {
+                OffsetLeft = MarginLeft + i * 4 + 4;
+
                 if (i * 4 < currenthp)
                 {
                     if (currenthp > 0.5 * maxhp) // hp bar 50% - 100%
                     {
-                        healthbar[i].Texture = TextureManager.Get("healthbar_green");
+                        TextureManager.DrawMTexture(green, 0, OffsetLeft, OffsetTop);
                     }
                     else if (currenthp < 0.25 * maxhp) // hp bar 0% - 25%
                     {
-                        healthbar[i].Texture = TextureManager.Get("healthbar_red");
+                        TextureManager.DrawMTexture(red, 0, OffsetLeft, OffsetTop);
                     }
                     else // hp bar 25% - 50%
                     {
-                        healthbar[i].Texture = TextureManager.Get("healthbar_yellow");
+                        TextureManager.DrawMTexture(yellow, 0, OffsetLeft, OffsetTop);
                     }
-                }
-                else
-                {
-                    healthbar[i].Texture = TextureManager.Get("bar_gray");
                 }
             }
         }
@@ -88,13 +77,11 @@ namespace Aventuria.GameLevels.Layout.Interface
 
             for (int i = 0; i <= 50; i++)
             {
+                OffsetLeft = MarginLeft + i * 4 + 4;
+
                 if (i * 4 < ammo)
                 {
-                    healthbar[i].Texture = TextureManager.Get("ammobar_purple");
-                }
-                else
-                {
-                    healthbar[i].Texture = TextureManager.Get("bar_gray");
+                    TextureManager.DrawMTexture(purple, 0, OffsetLeft, OffsetTop);
                 }
             }
         }

@@ -4,8 +4,8 @@
     {
         public LevelInterface()
         {
-            new Bar("Health", -48, 0);
-            new Bar("Ammo", -24, -0);
+            new Bar("Health", 24, 24);
+            new Bar("Ammo", 48, 24);
         }
     }
 }

@@ -47,11 +47,13 @@ namespace Aventuria
 					Raylib.EndMode2D();
 
 					//gui event
-					foreach(List<Entity> layer in layerList.Values) {
-						foreach(Entity e in layer) { e.BeginGUI(); }
-						foreach(Entity e in layer) { e.OnGUI(); }
-						foreach(Entity e in layer) { e.EndGUI(); }
-					}
+					Raylib.BeginMode2D(View.GuiCamera);
+						foreach(List<Entity> layer in layerList.Values) {
+							foreach(Entity e in layer) { e.BeginGUI(); }
+							foreach(Entity e in layer) { e.OnGUI(); }
+							foreach(Entity e in layer) { e.EndGUI(); }
+						}
+					Raylib.EndMode2D();
 
 				Raylib.EndDrawing();
 			}

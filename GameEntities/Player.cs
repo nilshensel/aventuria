@@ -33,11 +33,16 @@ namespace Aventuria.GameEntities
         int remainingShotCooldown = 0;
         int remainingDashCooldown = 0;
 
+		private ManagedTexture UIHealthTexture;
+		private ManagedTexture UIAmmoTexture;
+
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
                       double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 5,
                       int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
                       int maxAmmo = 100, double projDamage = 50, int healAmount = 50)
         {
+			Depth--;
+
             Hitbox.Set(width, height, new Vector2(4, 4));
 
             IsPersistent = true;
@@ -65,6 +70,14 @@ namespace Aventuria.GameEntities
             TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
             TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
+
+			//prepare sprite for projectiles
+			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
+
+
+			//get ui sprites
+			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
+			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
         }
 
         public bool HealUp { get => healUp; set => healUp = value; }
@@ -97,7 +110,8 @@ namespace Aventuria.GameEntities
         {
             if (healUp && currentHP < maxHP)
             {
-                currentHP = currentHP + healAmount - (currentHP + healAmount) % maxHP; // heal up to full hp
+				currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
+                //currentHP = currentHP + healAmount - (currentHP + healAmount) % maxHP; // heal up to full hp
                 healUp = false;
             }
         }
@@ -245,6 +259,5 @@ namespace Aventuria.GameEntities
             this.X = X;
             this.Y = Y;
         }
-    }
-
+	}
 }

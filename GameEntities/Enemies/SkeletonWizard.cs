@@ -33,7 +33,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(3, -Method.PointDirection(Position, EntitySpawner.player.Position), 96);
+                move(3, -Method.PointDirection(Position, EntitySpawner.player.Position));
                 if (Speed == 0)
                 {
                     Texture = TextureManager.Get("evilSkeletonGuy_idle");

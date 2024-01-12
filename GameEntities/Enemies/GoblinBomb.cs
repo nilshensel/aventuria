@@ -29,7 +29,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(4, Method.PointDirection(Position, EntitySpawner.player.Position), 64);
+                move(4, Method.PointDirection(Position, EntitySpawner.player.Position));
                 if (Speed == 0)
                 {
                     Texture = TextureManager.Get("gobbomb_idle");

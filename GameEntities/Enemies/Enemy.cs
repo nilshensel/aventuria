@@ -1,7 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
-using System.Numerics;
 
 
 namespace Aventuria.GameEntities.Enemies
@@ -32,15 +31,12 @@ namespace Aventuria.GameEntities.Enemies
 
         public Enemy() : base() { }
 
-        public virtual void move(double speed, double direction, int distance)
+        public virtual void move(double speed, double direction)
         {
             if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(CollisionObsticle)) == null)
             {
-                if (Method.PointDistance(this.Position, EntitySpawner.player.Position) <= distance)
-                {
-                    Speed = speed;
-                    Direction = direction;
-                }
+                Speed = speed;
+                Direction = direction;
             }
             else
             {

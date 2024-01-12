@@ -17,8 +17,8 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 50;
             CurrentHP = MaxHP;
 
-            TextureManager.LoadMTexture("wizard_projectile", @"Objects\projectiles\projectile_green.png", new Vector2(0, 0), 1);
-            Texture = TextureManager.Get("wizard_projectile");
+            TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\enemies\skeletonguy\evilSkeletonGuy_skull.png");
+            Texture = TextureManager.Get("evilSkeletonGuy_skull");
         }
 
         public override void OnLogic()
@@ -30,7 +30,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), 800);
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
             }
 
         }

@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using Aventuria.Engine.Methods;
+using Raylib_cs;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -16,8 +10,7 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(64, 64);
-
+            Hitbox.Set(24, 24);
             Speed = 2;
             MaxHP = 500;
             CurrentHP = MaxHP;
@@ -40,7 +33,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(2, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(2, Method.PointDirection(Position, EntitySpawner.player.Position), 80);
                 CDCounter++;
             }
         }

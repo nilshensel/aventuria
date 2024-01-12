@@ -33,7 +33,6 @@ namespace Aventuria
 				foreach(Entity e in copyList) { e.EndLogic(); }
 
 				View.Update();
-				GUI.Update();
 				
 				Raylib.BeginDrawing();
 				Raylib.ClearBackground(BackgroundColor);

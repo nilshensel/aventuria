@@ -41,7 +41,7 @@ namespace Aventuria.GameEntities.Obsticle
             foreach (Projectile p in projectiles)
             {
                 p.Destroy();
-                this.takeDamage(EntitySpawner.player.ProjDamage);
+                this.takeDamage(EntitySpawner.player.projDamage);
             }
         }
     }

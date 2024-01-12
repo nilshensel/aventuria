@@ -1,4 +1,5 @@
-﻿using Aventuria.Methods;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -20,8 +21,8 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
             Hitbox.Set(96, 30);
             TextureManager.LoadMTexture("StartButton", @"Objects\Start.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("StartPressedButton", @"Objects\Start_h.png", new Vector2(0, 0), 1);
-        }
-        public override void BeginDraw()
+		}
+		public override void BeginDraw()
         {
             if (hoveredButtonIndex == 1)
             {
@@ -32,7 +33,8 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-            Level.Load(new Level1());
-        }
+			Defaults.DefaultLevel = new Level1();
+            Level.Load(Defaults.DefaultLevel);
+		}
     }
 }

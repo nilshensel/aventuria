@@ -23,7 +23,7 @@ namespace Aventuria.GameEntities
         int shotCooldown;
         int healAmount;
         int maxAmmo;
-        int currentAmmo;
+        public int currentAmmo;
 
         public bool hasKey = false;
         bool ultimateUp = true;

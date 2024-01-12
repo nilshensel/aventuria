@@ -16,7 +16,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             new Walls(currentTextureMap);
-            new Interface.Healthbar();
+            new Interface.LevelInterface();
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions

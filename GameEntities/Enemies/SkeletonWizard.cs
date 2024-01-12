@@ -17,7 +17,7 @@ namespace Aventuria.GameEntities.Enemies
             Hitbox.Set(24, 24);
             MaxHP = 150;
             CurrentHP = MaxHP;
-            AttackCD = 300;
+            AttackCD = 120;
             CDCounter = AttackCD;
 
             TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(0, 0), 4);
@@ -26,14 +26,14 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (CDCounter == AttackCD && projectile == null)
+            if (CDCounter >= AttackCD && !Program.layerList[Depth].Contains(projectile))
             {
                 projectile = new SkeletonWizardProjectile(X, Y);
                 CDCounter = 0;
             }
             else
             {
-                move(3, -Method.PointDirection(Position, EntitySpawner.player.Position), 96);
+                move(3, -Method.PointDirection(Position, EntitySpawner.player.Position));
                 if (Speed == 0)
                 {
                     Texture = TextureManager.Get("evilSkeletonGuy_idle");

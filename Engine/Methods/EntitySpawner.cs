@@ -1,4 +1,5 @@
-﻿using Aventuria.GameEntities;
+﻿using System.Numerics;
+using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
@@ -46,9 +47,10 @@ namespace Aventuria.Engine.Methods
 
         public static void spawnScryingEye(LevelBuilder level)
         {
+            ScryingEyePillar pillar = new ScryingEyePillar(0, 0);
             scryingEye = new ScryingEye(0, 0);
             randomPosition(scryingEye, level);
-            new ScryingEyePillar(scryingEye.X, scryingEye.Y);
+            pillar.Position = scryingEye.Position + new Vector2(0, 10);
         }
 
         public static void spawnSkeletonWizard(LevelBuilder level)

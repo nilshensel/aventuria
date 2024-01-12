@@ -35,7 +35,7 @@ namespace Aventuria.GameEntities.Obsticle
                 }
                 else
                 {
-                    attack(5);
+                    attack(4);
                     lifeTimer = 10;
                 }
             }

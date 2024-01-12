@@ -8,8 +8,8 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class GoblinSword : Enemy
     {
-
-        private int CDCounter;
+        private int MoveCD = 0;
+        private int DashDuration = 30;
         public GoblinSword(float x, float y) : base()
         {
             X = x;
@@ -17,8 +17,7 @@ namespace Aventuria.GameEntities.Enemies
             Hitbox.Set(24, 24);
             MaxHP = 150;
             CurrentHP = MaxHP;
-            AttackCD = 60;
-            CDCounter = AttackCD;
+            AttackCD = 180;
 
             TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(0, 0), 6);
@@ -26,23 +25,50 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+            if (Speed == 0)
             {
-                attack(20);
-                CDCounter = 0;
+                Texture = TextureManager.Get("gobsword_idle");
             }
             else
             {
-                move(4, Method.PointDirection(Position, EntitySpawner.player.Position), 64);
-                if (Speed == 0)
+                Texture = TextureManager.Get("gobsword_run");
+            }
+
+            if(MoveCD <= 0)
+            {
+                if(AttackCD <= 0)
                 {
-                    Texture = TextureManager.Get("gobsword_idle");
+                    if (DashDuration > 0)
+                    {
+                        move(6, Method.PointDirection(Position, EntitySpawner.player.Position));
+                        DashDuration--;
+                    }
+                    else
+                    {
+                        DashDuration = 6;
+                        AttackCD = 120;
+                        MoveCD = 60;
+                    }
+
+                    if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+                    {
+                        attack(20);
+                        DashDuration = 6;
+                        DashDuration = 6;
+                        AttackCD = 120;
+                        MoveCD = 60;
+                    }
                 }
                 else
                 {
-                    Texture = TextureManager.Get("gobsword_run");
+                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                    AttackCD--;
                 }
-                CDCounter++;
+            }
+            else
+            {
+                Speed = 0;
+                MoveCD--;
             }
         }
     }

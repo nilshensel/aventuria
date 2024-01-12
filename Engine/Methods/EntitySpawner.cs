@@ -18,7 +18,9 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-        public static void spawnPlayer(LevelBuilder level)
+		public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+
+		public static void spawnPlayer(LevelBuilder level)
         {
             player = new Player(0, 0);
             randomPosition(player, level);

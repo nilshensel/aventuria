@@ -22,7 +22,7 @@ namespace Aventuria.Items
         }
         public override void Effect()
         {
-            EntitySpawner.player.ProjDamage += 5;
+            EntitySpawner.player.projDamage += 5;
         }
     }
 }

@@ -11,13 +11,13 @@ namespace Aventuria.GameEntities.Enemies
         private int lifetime = 300;
         private int time = 0;
 
-        public ScryingEyeProjectile(float x, float y)
+        public ScryingEyeProjectile(float x, float y, double direction)
         {
             X = x;
             Y = y;
             Hitbox.Set(16, 16);
             Speed = 4;
-            Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
+            Direction = direction;
 
             TextureManager.LoadMTexture("eye_projectile", @"Objects\projectiles\projectile_red.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("eye_projectile");

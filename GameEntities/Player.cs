@@ -43,6 +43,7 @@ namespace Aventuria.GameEntities
                       int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
 					  int currentAmmo = 30, int maxAmmo = 60, double projDamage = 50, int healAmount = 50)
         {
+
 			Depth--;
 
             Hitbox.Set(width, height, new Vector2(4, 4));

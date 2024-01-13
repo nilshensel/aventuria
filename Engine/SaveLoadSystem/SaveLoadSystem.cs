@@ -18,6 +18,11 @@ namespace Aventuria.Engine.SaveSystem
     {
         static string saveFilesDir = "..\\..\\..\\SaveFiles\\";
 
+		public static void DeleteSaveFile()
+		{
+			File.Delete(saveFilesDir + "testing" + ".bin");
+		}
+
         public static void SaveFile()
         {
             BinaryFormatter formatter = new BinaryFormatter();
@@ -84,6 +89,7 @@ namespace Aventuria.Engine.SaveSystem
 			EntitySpawner.player.currentAmmo = gd.currentAmmo;
             EntitySpawner.player.hasKey = gd.hasKey;
 			EntitySpawner.player.ultimateUp = gd.ultimateUp;
+			EntitySpawner.player.remainingUltCooldown = gd.remaningUltCooldown;
 			EntitySpawner.player.healUp = gd.healUp;
 
 			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++)

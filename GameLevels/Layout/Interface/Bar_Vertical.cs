@@ -11,7 +11,6 @@ namespace Aventuria.GameLevels.Layout.Interface
 {
     internal class Bar_Vertical : Entity
     {
-        string Type;
         int MarginTop;
         int MarginLeft;
         int Offset;
@@ -21,7 +20,6 @@ namespace Aventuria.GameLevels.Layout.Interface
 
         public Bar_Vertical(string type, int margintop, int marginleft) : base()
         {
-            Type = type;
             MarginTop = margintop;
             MarginLeft = marginleft;
         }
@@ -36,7 +34,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             fillDashBar(currentcooldown, maxcooldown);
         }
 
-        public void fillDashBar(double current, double max)
+        public void fillDashBar(int current, int max)
         {
             for (int i = 0; i <= max; i++)
             {

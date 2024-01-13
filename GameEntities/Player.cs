@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
+using Aventuria.Engine.SaveSystem;
 
 namespace Aventuria.GameEntities
 {
@@ -23,6 +24,7 @@ namespace Aventuria.GameEntities
 		public int shotCooldown;
 		public int maxAmmo;
 		public int currentAmmo;
+        public int ultCD;
 
         public bool hasKey = false;
 		public bool ultimateUp = true;
@@ -31,6 +33,7 @@ namespace Aventuria.GameEntities
 		public int dashDurationCounter = 0;
 		public int remainingShotCooldown = 0;
 		public int remainingDashCooldown = 0;
+		public int remainingUltCooldown = 0;
 		public int healAmount;
 
 		public bool recharging = false;
@@ -41,7 +44,7 @@ namespace Aventuria.GameEntities
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
                       double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
                       int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
-					  int currentAmmo = 30, int maxAmmo = 60, double projDamage = 50)
+					  int currentAmmo = 30, int maxAmmo = 60, double projDamage = 50, int ultCD = 300)
         {
 
 			Depth--;
@@ -49,7 +52,6 @@ namespace Aventuria.GameEntities
             Hitbox.Set(width, height, new Vector2(4, 4));
 
             IsPersistent = true;
-            //Friction = 1;
 
             this.X = X;
             this.Y = Y;
@@ -63,6 +65,7 @@ namespace Aventuria.GameEntities
             this.maxHP = maxHP;
             this.dashSpeed = dashSpeed;
             this.projDamage = projDamage;
+            this.ultCD =  ultCD;
 
             this.currentAmmo = currentAmmo;
             this.maxAmmo = maxAmmo;
@@ -89,6 +92,7 @@ namespace Aventuria.GameEntities
             if (currentHP <= 0)
             {
                 Destroy();
+                SaveLoadSystem.DeleteSaveFile();
                 Level.Load(new DeathScreen());
             }
         }
@@ -131,6 +135,7 @@ namespace Aventuria.GameEntities
         private void Ultimate()
         {
             ultimateUp = false;
+            remainingUltCooldown = ultCD;
 
             Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
@@ -151,6 +156,8 @@ namespace Aventuria.GameEntities
 
             if (remainingShotCooldown > 0) remainingShotCooldown--;
             if (remainingDashCooldown > 0) remainingDashCooldown--;
+            if (remainingUltCooldown > 0) remainingUltCooldown--;
+            else ultimateUp = true;
 
             if (Raylib.IsKeyDown(KeyboardKey.KEY_Q))
             {
@@ -189,7 +196,11 @@ namespace Aventuria.GameEntities
                 if (dashDurationCounter >= dashDuration
                 || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
                 || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
+
+                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
+
+
+                //|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
                 {
 
                     // continue dash if it ends with the player in a hole obsticle

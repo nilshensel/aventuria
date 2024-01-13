@@ -18,7 +18,7 @@ namespace Aventuria.GameEntities.Enemies
             Y = y;
             MaxHP = 250;
             CurrentHP = MaxHP;
-            AttackCD = 30;
+            AttackCD = 60;
             CDCounter = AttackCD;
 
             TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(0, 0), 2);
@@ -34,8 +34,11 @@ namespace Aventuria.GameEntities.Enemies
 
                 if (CDCounter >= AttackCD)
                 {
-                    ShootDirection = (ShootDirection - 45) % 360;
-                    new ScryingEyeProjectile(X, Y, ShootDirection);
+                    for(int i = 0; i <= 360; i+=45)
+                    {
+                        new ScryingEyeProjectile(X, Y, i);
+                    }
+                    
                     CDCounter = 0;
                 }
                 else

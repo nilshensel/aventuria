@@ -93,7 +93,7 @@ namespace Aventuria.GameLevels.Layout
             }
             #endregion
 
-            new Door(13, 1, this, new BossLevel());
+            new Door(25, 20, this, new BossLevel());
 
 			#region Destroyable Obsticle
 			EntitySpawner.currentLevelDestroyableObsticles = null;

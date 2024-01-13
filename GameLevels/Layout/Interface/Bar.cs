@@ -1,5 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.TextureManagement;
+using System.Numerics;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
@@ -8,80 +9,82 @@ namespace Aventuria.GameLevels.Layout.Interface
         string Type;
         int MarginTop;
         int MarginLeft;
-        int OffsetTop;
-        int OffsetLeft;
+        int Offset;
 
-        ManagedTexture background;
-        ManagedTexture green;
-        ManagedTexture yellow;
-        ManagedTexture red;
-        ManagedTexture purple;
+        ManagedTexture edge;
+        ManagedTexture color; // 0: gray, 1: red, 2: yellow, 3: green, 4: purple
 
         public Bar(string type, int margintop, int marginleft) : base()
         {
             Type = type;
             MarginTop = margintop;
             MarginLeft = marginleft;
-            OffsetTop = MarginTop + 3;
-            background = TextureManager.LoadMTexture("bar_background", @"Objects\BarTiles\bar_background.png");
-            green = TextureManager.LoadMTexture("healthbar_green", @"Objects\BarTiles\bar_green.png");
-            yellow = TextureManager.LoadMTexture("healthbar_yellow", @"Objects\BarTiles\bar_yellow.png");
-            red = TextureManager.LoadMTexture("healthbar_red", @"Objects\BarTiles\bar_red.png");
-            purple = TextureManager.LoadMTexture("ammobar_purple", @"Objects\BarTiles\bar_purple.png");
+            edge = TextureManager.LoadMTexture("bar_edge", @"Objects\UI\bar_edge.png", new Vector2(0, 0), 2);
+            color = TextureManager.LoadMTexture("bar_color", @"Objects\UI\bar_color.png", new Vector2(0, 0), 4);
         }
 
         public override void OnGUI()
         {
-            TextureManager.DrawMTexture(background, 0, MarginLeft, MarginTop);
+            double maxhp = EntitySpawner.player.maxHP;
+            double currenthp = EntitySpawner.player.currentHP;
+            double maxammo = EntitySpawner.player.maxAmmo;
+            double currentammo = EntitySpawner.player.currentAmmo;
 
             if (Type == "Health")
             {
-                fillHealthBar();
+                TextureManager.DrawMTexture(edge, 0, MarginLeft, MarginTop);
+                TextureManager.DrawMTexture(edge, 1, MarginLeft + (int)maxhp + 4, MarginTop);
+                fillHealthBar(currenthp, maxhp);
             }
             else if (Type == "Ammo")
             {
-                fillAmmoBar();
+                TextureManager.DrawMTexture(edge, 0, MarginLeft, MarginTop);
+                TextureManager.DrawMTexture(edge, 1, MarginLeft + (int)maxammo + 4, MarginTop);
+                fillAmmoBar(currentammo, maxammo);
             }
         }
 
-        public void fillHealthBar()
+        public void fillHealthBar(double current, double max)
         {
-            double maxhp = EntitySpawner.player.maxHP;
-            double currenthp = EntitySpawner.player.currentHP;
-
-            for (int i = 0; i <= 50; i++)
+            for (int i = 0; i <= max; i++)
             {
-                OffsetLeft = MarginLeft + i * 4 + 4;
+                Offset = MarginLeft + i + 4;
 
-                if (i * 4 < currenthp)
+                if (i < current)
                 {
-                    if (currenthp > 0.5 * maxhp) // hp bar 50% - 100%
+                    if (current > 0.5 * max) // hp bar 50% - 100%
                     {
-                        TextureManager.DrawMTexture(green, 0, OffsetLeft, OffsetTop);
+                        TextureManager.DrawMTexture(color, 3, Offset, MarginTop);
                     }
-                    else if (currenthp < 0.25 * maxhp) // hp bar 0% - 25%
+                    else if (current < 0.25 * max) // hp bar 0% - 25%
                     {
-                        TextureManager.DrawMTexture(red, 0, OffsetLeft, OffsetTop);
+                        TextureManager.DrawMTexture(color, 1, Offset, MarginTop);
                     }
                     else // hp bar 25% - 50%
                     {
-                        TextureManager.DrawMTexture(yellow, 0, OffsetLeft, OffsetTop);
+                        TextureManager.DrawMTexture(color, 2, Offset, MarginTop);
                     }
+                }
+                else // hp bar empty
+                {
+                    TextureManager.DrawMTexture(color, 0, Offset, MarginTop);
                 }
             }
         }
 
-        public void fillAmmoBar()
+        public void fillAmmoBar(double current, double max)
         {
-            double ammo = EntitySpawner.player.currentAmmo;
-
-            for (int i = 0; i <= 50; i++)
+            for (int i = 0; i <= max; i++)
             {
-                OffsetLeft = MarginLeft + i * 4 + 4;
+                Offset = MarginLeft + i + 4;
 
-                if (i * 4 < ammo)
+                if (i < current)
                 {
-                    TextureManager.DrawMTexture(purple, 0, OffsetLeft, OffsetTop);
+                    TextureManager.DrawMTexture(color, 4, Offset, MarginTop);
+                }
+                else
+                {
+                    TextureManager.DrawMTexture(color, 0, Offset, MarginTop);
                 }
             }
         }

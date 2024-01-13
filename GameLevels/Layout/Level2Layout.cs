@@ -1,7 +1,6 @@
-﻿using Aventuria.GameEntities;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
-using Raylib_cs;
-using System.Numerics;
 
 namespace Aventuria.GameLevels.Layout
 {
@@ -16,6 +15,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             walls = new Walls(currentTextureMap);
+            new Interface.LevelInterface();
 
         }
 
@@ -46,7 +46,8 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(7, 8, 12, 22);
-            new Chest(16 * 28, 16 * 15);
+            new Chest(28, 15);
+            new SavePoint(24, 11);
             new Barrel(23, 17);
             new Barrel(24, 17);
             textureMap[y, x] = 5;
@@ -91,29 +92,35 @@ namespace Aventuria.GameLevels.Layout
 
             }
             #endregion
-            new SecretDoor(17, 15, this);
-            new Door(13, 1, this, new BossLevel());
-            #region Barrel
-            new Barrel(7, 1);
-            new Barrel(27, 5);
-            new Barrel(27, 9);
-            new Barrel(28, 9);
-            new Barrel(28, 8);
-            new Barrel(11, 18);
-            new Barrel(16, 13);
-            new Barrel(6, 14);
-            new Barrel(3, 24);
-            new Barrel(13, 25);
-            new Barrel(13, 26);
-            new Barrel(16, 28);
-            new Barrel(17, 28);
-            new Barrel(17, 27);
-            new Barrel(22, 27);
-            new Barrel(22, 28);
-            new Barrel(23, 28);
-            #endregion
-            #region Collumns
-            new ColumnObsticle(10, 2);
+
+            new Door(25, 20, this, new BossLevel());
+
+			#region Destroyable Obsticle
+			EntitySpawner.currentLevelDestroyableObsticles = null;
+			EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles 
+			    new SecretDoor(17, 15, this),
+			    new Barrel(7, 1),
+                new Barrel(27, 5),
+                new Barrel(27, 9),
+                new Barrel(28, 9),
+                new Barrel(28, 8),
+                new Barrel(11, 18),
+                new Barrel(16, 13),
+                new Barrel(6, 14),
+                new Barrel(3, 24),
+                new Barrel(13, 25),
+                new Barrel(13, 26),
+                new Barrel(16, 28),
+                new Barrel(17, 28),
+                new Barrel(17, 27),
+                new Barrel(22, 27),
+                new Barrel(22, 28),
+                new Barrel(23, 28)
+            };
+			#endregion
+
+			#region Collumns
+			new ColumnObsticle(10, 2);
             new ColumnObsticle(17, 2);
             new ColumnObsticle(22, 0);
             new ColumnObsticle(27, 0);
@@ -125,8 +132,28 @@ namespace Aventuria.GameLevels.Layout
             new ColumnObsticle(7, 25);
             new ColumnObsticle(23, 20);
             new ColumnObsticle(27, 20);
-            #endregion
-        }
-    }
+			#endregion
+
+			#region Spikes
+			for (int i = 0; i < 4; i++)
+			{
+				new Spike(7 + i, 15);
+				new Spike(3, 17 + i);
+				new Spike(4, 17 + i);
+
+			}
+			for (int i = 0; i < 3; i++)
+			{
+				new Spike(4, 4 + i);
+				new Spike(5, 4 + i);
+			}
+			for (int i = 0; i < 2; i++)
+			{
+				new Spike(19 + i, 25);
+				new Spike(19 + i, 24);
+			}
+			#endregion
+		}
+	}
 }
 

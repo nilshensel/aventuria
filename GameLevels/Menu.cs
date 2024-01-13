@@ -5,8 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Raylib_cs;
-using Aventuria.Engine.SoundManagement;
-using Aventuria.GameLevels.Layout.Buttons_and_Backgrounds;
 
 namespace Aventuria.GameLevels
 {

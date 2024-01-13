@@ -33,6 +33,7 @@ namespace Aventuria.GameLevels
             if (soundManager != null)
                 soundManager.StopSound();
         }
+		public override string ToString() => "Level1";
     }
 }
 

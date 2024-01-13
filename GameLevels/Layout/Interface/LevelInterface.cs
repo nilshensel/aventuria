@@ -4,9 +4,10 @@
     {
         public LevelInterface()
         {
-            new Bar("Health", 24, 24);
-            new Bar("Ammo", 48, 24);
-            new Orb(72, 24);
+            new Bar_Vertical("Dash", 24, 24);
+            new Bar_Horizontal("Health", 28, 48);
+            new Bar_Horizontal("Ammo", 56, 48);
+            new Orb(84, 48);
         }
     }
 }

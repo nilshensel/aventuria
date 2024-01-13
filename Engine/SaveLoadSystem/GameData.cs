@@ -22,6 +22,7 @@ namespace Aventuria.Engine.SaveSystem
         public int currentAmmo;
         public bool hasKey;
         public bool ultimateUp;
+        public int remaningUltCooldown;
         public bool healUp;
 
         // Todo: Enemy and Item Data ... 
@@ -39,6 +40,7 @@ namespace Aventuria.Engine.SaveSystem
             currentAmmo = EntitySpawner.player.currentAmmo;
             hasKey = EntitySpawner.player.hasKey;
             ultimateUp = EntitySpawner.player.ultimateUp;
+			remaningUltCooldown = EntitySpawner.player.remainingUltCooldown;
             healUp = EntitySpawner.player.healUp;
 
 			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];

@@ -21,10 +21,9 @@ namespace Aventuria.Engine.Methods
 
 		public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
 
-		public static void spawnPlayer(LevelBuilder level)
+		public static void spawnPlayer()
         {
-            player = new Player(0, 0);
-            randomPosition(player, level);
+            player = new Player(32, 32);
         }
 
         public static void spawnGoblinBomb(LevelBuilder level)

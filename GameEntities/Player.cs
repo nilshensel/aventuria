@@ -157,7 +157,7 @@ namespace Aventuria.GameEntities
                 Heal();
             }
 
-            if (currentAmmo > 0 && Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0)
+            if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
             {
                 ShootProjectile();
             }
@@ -285,52 +285,5 @@ namespace Aventuria.GameEntities
             this.X = X;
             this.Y = Y;
         }
-
-
-		public override void OnGUI()
-		{
-
-			double amount;
-			int yOffset;
-
-			//health
-			amount = ((double)currentHP / maxHP);
-			yOffset = (int)(UIHealthTexture.Height * (1 - amount));
-
-			int healthPosX = 3;
-			int healthPosY = 32;
-
-			TextureManager.DrawMTexture(UIHealthTexture, 1, healthPosX, healthPosY);
-			TextureManager.DrawMTexturePart(
-				UIHealthTexture,
-				0,
-				healthPosX,
-				healthPosY + yOffset,
-				0,
-				yOffset,
-				UIHealthTexture.Height,
-				UIHealthTexture.Width
-			);
-
-			//ammo
-			amount = ((double)currentAmmo / maxAmmo);
-			yOffset = (int)(UIAmmoTexture.Height * (1 - amount));
-
-			int manaPosX = 50;
-			int manaPosY = 3;
-
-			TextureManager.DrawMTexture(UIAmmoTexture, 1, manaPosX, manaPosY);
-			TextureManager.DrawMTexturePart(
-				UIAmmoTexture,
-				0,
-				manaPosX,
-				manaPosY + yOffset,
-				0,
-				yOffset,
-				UIAmmoTexture.Height,
-				UIAmmoTexture.Width
-			);
-		}
-
 	}
 }

@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Enemies
             Speed = 4;
             Direction = direction;
 
-            TextureManager.LoadMTexture("eye_projectile", @"Objects\projectiles\projectile_red.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("eye_projectile", @"Objects\enemies\eye\eye_projectile.png");
             Texture = TextureManager.Get("eye_projectile");
         }
 

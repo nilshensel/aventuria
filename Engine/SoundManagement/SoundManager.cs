@@ -9,7 +9,7 @@ using static Aventuria.Defaults;
 
 namespace Aventuria.Engine.SoundManagement
 {
-    internal class SoundManager
+    public class SoundManager
     {
         public Sound loadSound;
         private string filePath;
@@ -32,6 +32,10 @@ namespace Aventuria.Engine.SoundManagement
         public void PlaySound()
         {
             Raylib.PlaySound(loadSound);
+        }
+        public void StopSound()
+        {
+            Raylib.StopSound(loadSound);
         }
 
         public void UnloadSounds()

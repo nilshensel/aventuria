@@ -23,24 +23,27 @@ namespace Aventuria.Engine.SoundManagement
                 throw;
             }
             LoadSounds();
-            Raylib.SetMasterVolume(1);
         }
         private void LoadSounds()
         {
             loadSound = Raylib.LoadSound(filePath);
         }
-        public void PlaySound()
+        public void PlaySound(float i)
         {
+            SetVolume(i);
             Raylib.PlaySound(loadSound);
         }
         public void StopSound()
         {
             Raylib.StopSound(loadSound);
         }
-
         public void UnloadSounds()
         {
             Raylib.UnloadSound(loadSound);
+        }
+        public void SetVolume(float i)
+        {
+            Raylib.SetSoundVolume(loadSound, i);
         }
     }
 }

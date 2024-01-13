@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -54,6 +55,12 @@ namespace Aventuria.GameEntities.Enemies
                     active = true;
                 }
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Scrying_Eye_Damage.wav");
+            soundManager.PlaySound(0.03f);
         }
 
     }

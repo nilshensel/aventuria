@@ -27,7 +27,7 @@ namespace Aventuria.GameEntities.Obsticle
             TextureManager.LoadMTexture("destroyable_wall", @"Objects\LevelTiles\destroyable_wall.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("destroyable_wall1", @"Objects\LevelTiles\destroyable_wall1.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("destroyable_wall2", @"Objects\LevelTiles\destroyable_wall2.png", new Vector2(0, 0), 1);
-            Texture = TextureManager.Get("destroyable_wall");
+            Texture = TextureManager.Get("destroyable_wall1");
             textureMap = level.GetTextureMap();
             textureMap[(int)y,(int) x] = 5;
         }

@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
+using Aventuria.Engine.SoundManagement;
 
 namespace Aventuria.GameEntities
 {
@@ -40,8 +41,8 @@ namespace Aventuria.GameEntities
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
                       double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 5,
-                      int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
-					  int currentAmmo = 30, int maxAmmo = 60, double projDamage = 50, int healAmount = 50)
+                      int shotCooldown = 15, int dashCooldown = 120, int currentHP = 200, int maxHP = 200,
+					  int currentAmmo = 60, int maxAmmo = 60, double projDamage = 50, int healAmount = 50)
         {
 
 			Depth--;
@@ -86,10 +87,11 @@ namespace Aventuria.GameEntities
         public void takeDamage(double amount)
         {
             currentHP -= amount;
+            SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
+            soundManager.PlaySound(0.05f);
             if (currentHP <= 0)
             {
                 Destroy();
-                Level.Load(new DeathScreen());
             }
         }
 
@@ -97,6 +99,8 @@ namespace Aventuria.GameEntities
         {
             if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
             {
+                SoundManager soundManager = new SoundManager("/Sounds/dash.wav");
+                soundManager.PlaySound(0.1f);
                 remainingDashCooldown = dashCooldown;
                 dashing = true;
                 Speed = dashSpeed;
@@ -107,7 +111,9 @@ namespace Aventuria.GameEntities
         {
             if (healUp && currentHP < maxHP)
             {
-				currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
+                SoundManager soundManager = new SoundManager("/Sounds/heal.wav");
+                soundManager.PlaySound(0.1f);
+                currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
                 //currentHP = currentHP + healAmount - (currentHP + healAmount) % maxHP; // heal up to full hp
                 healUp = false;
             }
@@ -117,7 +123,7 @@ namespace Aventuria.GameEntities
 
 		private void ShootProjectile()
         {
-            currentAmmo--;
+            currentAmmo -= 3;
 
             Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
@@ -174,12 +180,14 @@ namespace Aventuria.GameEntities
             {
                 if (currentAmmo == maxAmmo)
                 {
+
                     recharging = false;
                 }
                 else
                 {
 					currentAmmo += 1;
-				}
+
+                }
 			}
             else if (dashing)
             {
@@ -262,9 +270,11 @@ namespace Aventuria.GameEntities
                     Direction = 0;
                     Speed = 0;
 
-					if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+					if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
 					{
-						recharging = true;
+                        SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
+                        soundManager.PlaySound(0.1f);
+                        recharging = true;
 					}
 
 					Texture = TextureManager.Get("wizard_idle");
@@ -277,5 +287,9 @@ namespace Aventuria.GameEntities
             this.X = X;
             this.Y = Y;
         }
-	}
+        public override void OnDestroy()
+        {
+            Level.Load(new DeathScreen());
+        }
+    }
 }

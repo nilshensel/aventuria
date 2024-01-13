@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using System.Numerics;
@@ -45,6 +46,11 @@ namespace Aventuria.GameEntities.Enemies
                 CDCounter++;
             }
         }
-
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Wizard_Damage.wav");
+            soundManager.PlaySound(0.05f);
+        }
     }
 }

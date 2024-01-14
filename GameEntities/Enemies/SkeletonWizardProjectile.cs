@@ -23,6 +23,11 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
+            if (!Program.layerList[Depth].Contains(EntitySpawner.skeletonWizard))
+            {
+                takeDamage(MaxHP);
+            }
+
             if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(20);
@@ -30,9 +35,16 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                if(Method.EntityCollisionPlace(this, Position, EntitySpawner.skeletonWizard))
+                {
+                    Speed = 1;
+                    Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
+                }
+                else
+                {
+                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                }
             }
-
         }
     }
 }

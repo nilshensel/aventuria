@@ -11,7 +11,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         private int Offset;
         private ManagedTexture texture = TextureManager.LoadMTexture("dash_bar", @"Objects\UI\dash_bar.png", new Vector2(0, 0), 2);
 
-        public Dash_Bar(int marginright, int marginbottom) : base()
+        public Dash_Bar(int marginright, int marginbottom)
         {
             MarginTop = Defaults.WindowHeight - (texture.Height + marginbottom);
             MarginLeft = Defaults.WindowWidth - (texture.Width + marginright);

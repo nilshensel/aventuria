@@ -129,12 +129,14 @@ namespace Aventuria
 			);
 		#endregion
 
-		public static Camera2D Camera = new Camera2D(
-			new Vector2((float)(Raylib.GetScreenWidth() * 0.5), (float)(Raylib.GetScreenHeight() * 0.5)),
-			new Vector2(0, 0),
-			0.0f,
-			1.0f
-		);
+		#region camera
+			public static Camera2D Camera = new Camera2D(
+				new Vector2((float)(Raylib.GetScreenWidth() * 0.5), (float)(Raylib.GetScreenHeight() * 0.5)),
+				new Vector2(0, 0),
+				0.0f,
+				1.0f
+			);
+		#endregion
 
 		public static float Zoom = 1;
 

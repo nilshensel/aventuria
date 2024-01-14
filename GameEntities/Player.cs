@@ -11,6 +11,7 @@ using Aventuria.Engine.SaveSystem;
 using Aventuria.Engine.Methods;
 using Aventuria.GameLevels.Layout.Interface;
 using System.Security.Cryptography.X509Certificates;
+using Aventuria.GameEntities.Enemies;
 
 namespace Aventuria.GameEntities
 {
@@ -43,8 +44,11 @@ namespace Aventuria.GameEntities
 
         public Inventory inventory;
 
-		private ManagedTexture UIHealthTexture;
-		private ManagedTexture UIAmmoTexture;
+		private ManagedTexture wandTexture = TextureManager.LoadMTexture("wizardWand", @"Objects\wand.png", new Vector2(0, 3), 1);
+		private int wandDistance = 6;
+		private int wandSmokeTimer = 10;
+
+		private ManagedTexture UIDarkness = TextureManager.LoadMTexture("UIDarkness", @"Objects\UI\darkness.png", new Vector2(540, 540), 1);
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
                       double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
@@ -81,14 +85,6 @@ namespace Aventuria.GameEntities
             TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
             TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
-
-			//prepare sprite for projectiles
-			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
-
-
-			//get ui sprites
-			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
-			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
         }
 
         public void takeDamage(double amount)
@@ -130,7 +126,13 @@ namespace Aventuria.GameEntities
 
             double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-            new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
+            new Projectile(
+				(float)(X + Method.LengthDirectionX(wandDistance + wandTexture.Width - 4, projectileDirection)), 
+				(float)(Y + Method.LengthDirectionY(wandDistance + wandTexture.Width - 4, projectileDirection)), 
+				projectileDirection, 
+				projSpeed, 
+				TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1)
+			);
 
             remainingShotCooldown = shotCooldown;
 
@@ -149,7 +151,14 @@ namespace Aventuria.GameEntities
             double nr = 3;
             for (double i = -nr; i <= nr; i++)
             {
-                new UltimateProjectile(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
+                new UltimateProjectile(
+					i / nr, 
+					X, 
+					Y, 
+					projectileDirection, 
+					projSpeed,
+					TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1)
+				);
             }
         }
 
@@ -294,6 +303,23 @@ namespace Aventuria.GameEntities
                     Texture = TextureManager.Get("wizard_idle");
                     TextureSpeed = 0.05f;
                 }
+
+				if(wandSmokeTimer > 0) wandSmokeTimer--;
+				else {
+					double dir = Method.PointDirection(X, Y, Method.GetMouseWorldX(), Method.GetMouseWorldY());
+
+					Entity particle = new FXParticle(
+						(float)(X + Method.LengthDirectionX(wandDistance + wandTexture.Width - 4, dir)), 
+						(float)(Y + Method.LengthDirectionY(wandDistance + wandTexture.Width - 4, dir)), 
+						TextureManager.LoadMTexture("wizardWandSmoke", @"Objects\projectiles\wizardWandSmoke.png", new Vector2(8, 8), 3)
+					);
+				
+					particle.Direction = 90;
+					particle.Speed = 0.5f;
+					particle.Depth = Depth+1;
+					
+					wandSmokeTimer = Program.GameRandom.Next(12,22);
+				}
             }
         }
         public void PlacePlayer(float X, float Y)
@@ -301,5 +327,27 @@ namespace Aventuria.GameEntities
             this.X = X;
             this.Y = Y;
         }
+
+
+		public override void OnDraw() {
+			DrawSelf();
+
+			double dir = Method.PointDirection(X, Y, Method.GetMouseWorldX(), Method.GetMouseWorldY());
+
+			TextureManager.DrawMTextureExt(
+				wandTexture, 
+				0, 
+				(int)(X + Method.LengthDirectionX(wandDistance, dir)), 
+				(int)(Y + Method.LengthDirectionY(wandDistance, dir)), 
+				1, 
+				1, 
+				(float)dir,
+				Color.WHITE
+			);
+		}
+
+		public override void BeginGUI() {
+			TextureManager.DrawMTexture(UIDarkness, 0, Defaults.WindowWidth / 2, Defaults.WindowHeight / 2);
+		}
 	}
 }

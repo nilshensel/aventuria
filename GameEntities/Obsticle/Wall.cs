@@ -16,17 +16,14 @@ namespace Aventuria.GameEntities.Obsticle
 
         public Wall(float x, float y, int width, int height)
         {
+			Depth = 9999;
+
             X = x;
             Y = y;
             this.width = width;
             this.height = height;
 
             Hitbox.Set(width, height);
-        }
-
-        public override void OnDraw()
-        {
-            //Hitbox.Draw();
         }
     }
 }

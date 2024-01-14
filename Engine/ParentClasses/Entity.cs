@@ -189,7 +189,7 @@ namespace Aventuria
                 (int)Y,
                 XScale,
                 YScale,
-				(float)drawRotation,
+				(float)DrawRotation,
                 BlendColor
             );
 
@@ -235,11 +235,7 @@ namespace Aventuria
 
 
             //update texture
-            if (Texture != null)
-            {
-                TextureFrame += TextureSpeed;
-                TextureFrame %= Texture.FrameCount;
-            }
+            if (Texture != null) TextureFrame = (TextureFrame+TextureSpeed) % Texture.FrameCount;
         }
 
         public virtual void BeginLogic() { }
@@ -265,7 +261,7 @@ namespace Aventuria
         {
             if (runOnDestroy) OnDestroy();
 
-            if (Program.layerList[Depth].Contains(this))
+            if(Program.layerList.ContainsKey(Depth) && Program.layerList[Depth].Contains(this))
             {
                 Program.layerList[Depth].Remove(this);
                 if (Program.layerList[Depth].Count <= 0) Program.layerList.Remove(Depth);

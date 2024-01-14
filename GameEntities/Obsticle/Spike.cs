@@ -17,6 +17,8 @@ namespace Aventuria.GameEntities.Obsticle
         private int lifeTimer = 5;
         public Spike(float x, float y) : base()
         {
+			Depth = 9998;
+
             X = x * 16;
             Y = y * 16;
             Hitbox.Set(16, 16);

@@ -23,7 +23,7 @@ namespace Aventuria.GameEntities.Obsticle
             Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;
-            TextureManager.LoadMTexture("door", @"Objects\door_small.png", new Vector2(0, 0), 2);
+            TextureManager.LoadMTexture("door", @"Objects\door_small.png", new Vector2(3, 1), 2);
             TextureSpeed = 0f;
             Texture = TextureManager.Get("door");
             this.nextLevel = nextLevel;

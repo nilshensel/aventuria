@@ -10,13 +10,12 @@ namespace Aventuria.GameEntities
     internal class Projectile : Entity
     {
         protected int lifeTimer = 600;
-        public Projectile(float X, float Y, double Direction, double Speed)
+        public Projectile(float X, float Y, double Direction, double Speed, ManagedTexture texture)
         {
             Hitbox.Set(4, 4);
 
-			Texture = TextureManager.Get("projectile_blue");
+			Texture = texture;
 
-            // todo: fix x, y
             this.X = X;
             this.Y = Y;
             this.Direction = Direction;
@@ -36,5 +35,14 @@ namespace Aventuria.GameEntities
             else Destroy();
         }
 
-    }
+		public override void OnDestroy() {
+			Entity particle = new FXParticle(
+				X, 
+				Y, 
+				TextureManager.LoadMTexture("projectilePop", @"Objects\projectiles\projectilePop.png", new Vector2(8, 8), 2)
+			);
+
+			particle.TextureSpeed = 0.25f;
+		}
+	}
 }

@@ -14,6 +14,8 @@ namespace Aventuria.GameEntities.Obsticle
     {
         public HoleObsticle(int X, int Y, int frame)
         {
+			Depth = 9998;
+
             Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;
@@ -24,11 +26,10 @@ namespace Aventuria.GameEntities.Obsticle
             {
                 case 0:
                     TextureFrame = 0;
-                    break;
+					break;
                 case 1:
                     TextureFrame = 1;
-                    break;
-
+					break;
             }
         }
     }

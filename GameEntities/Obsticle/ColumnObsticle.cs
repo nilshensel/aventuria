@@ -8,6 +8,8 @@ namespace Aventuria.GameEntities.Obsticle
     {
         public ColumnObsticle(int X, int Y, int width = 16, int height = 37)
         {
+			Depth = 9997;
+
 			Hitbox.Set(width, height);
             this.X = 16 * X;
             this.Y = 16 * Y -5;

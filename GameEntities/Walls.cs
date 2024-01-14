@@ -35,6 +35,8 @@ namespace Aventuria.GameEntities
 				WallTopAddon = new Tiles(@"\Objects\LevelTiles\wall_top_addon.png");
 				WallDownAddon = new Tiles(@"\Objects\LevelTiles\wall_bottom_addon.png");
 
+				Depth = 9999;
+
 				for (int y = 0; y < Rows; y++)
 				{
 					for (int x = 0; x < Columns; x++)

@@ -8,17 +8,18 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class SkeletonWizardProjectile : Enemy
     {
+		private int smokeTimer = 10;
+
         public SkeletonWizardProjectile(float x, float y)
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
+            Hitbox.Set(16, 16, new Vector2(8,8));
             Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
 
-            TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\enemies\skeletonguy\evilSkeletonGuy_skull.png");
-            Texture = TextureManager.Get("evilSkeletonGuy_skull");
+            Texture = TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\projectiles\skeletonWizardProjectile.png", new Vector2(8, 8), 3);
         }
 
         public override void OnLogic()
@@ -30,8 +31,28 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+				Speed = 1;
+				Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
             }
+
+			//flip sprite to face player
+			XScale = Math.Sign(EntitySpawner.player.Position.X - X);
+
+			//spawn smoke particles
+			if(smokeTimer > 0) smokeTimer--;
+			else {
+				Entity particle = new FXParticle(
+					X + Program.GameRandom.Next(-4,4), 
+					Y + Program.GameRandom.Next(-4,4),
+					TextureManager.LoadMTexture("evilSkeleton_projectileSmoke", @"Objects\projectiles\skeletonWizardSmoke.png", new Vector2(8, 8), 5)
+				);
+				
+				particle.Direction = 90;
+				particle.Speed = 0.6f;
+				particle.Depth = Depth+1;
+				
+				smokeTimer = Program.GameRandom.Next(8,12);
+			}
 
         }
     }

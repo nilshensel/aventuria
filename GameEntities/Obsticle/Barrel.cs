@@ -15,36 +15,32 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Barrel : DestroyableObsticle
     {
-        private Random random;
-
         public Barrel(float x, float y) : base()
         {
+			Depth = 9997;
+			
             X = 16 * x;
             Y = 16 * y - 5;
             Hitbox.Set(16, 21);
             MaxHP = 150;
             CurrentHP = MaxHP;
-            TextureManager.LoadMTexture("Barrel", @"Objects\props\Barrel.png", new Vector2(0, 0), 1);
-            TextureManager.LoadMTexture("Barrel1", @"Objects\props\Barrel_1.png", new Vector2(0, 0), 1);
-            TextureManager.LoadMTexture("Barrel2", @"Objects\props\Barrel_2.png", new Vector2(0, -8), 1);
-            Texture = TextureManager.Get("Barrel");
-            random = new Random();
+            Texture = TextureManager.LoadMTexture("Barrel", @"Objects\props\Barrel.png", new Vector2(0, 0), 3);
+			TextureSpeed = 0;
+
+			Console.WriteLine(CurrentHP / MaxHP * 2);
         }
         public override void takeDamage(double amount)
         {
             CurrentHP -= amount;
-            if (CurrentHP <= 100 && CurrentHP > 50)
-            {
-                Texture = TextureManager.Get("Barrel1");
-            }
-            else if (CurrentHP <= 50 && CurrentHP > 0)
-            {
-                Texture = TextureManager.Get("Barrel2");
-            }
-            else if (CurrentHP <= 0)
+
+			if(CurrentHP > 0) 
+			{
+				TextureFrame = (float)Math.Ceiling(Texture.FrameCount - (CurrentHP / MaxHP * Texture.FrameCount));
+			}
+            else
             {
                 Destroy();
-                int itemType = random.Next(0, 10);
+                int itemType = Program.GameRandom.Next(0, 10);
 
                 switch (itemType)
                 {

@@ -18,6 +18,8 @@ namespace Aventuria
 		public static bool GameShouldClose = false;	//when this is set to 'true' the window will be closed after finishing the current game loop
 		public static void CloseGame() { GameShouldClose = true; }	//method for simplicity
 
+		public static Random GameRandom = new Random();
+
 		static void Main(string[] args) {
 			View.WindowInit();
 
@@ -59,11 +61,9 @@ namespace Aventuria
 
 					//gui event
 					Raylib.BeginMode2D(View.GuiCamera);
-						foreach(List<Entity> layer in layerList.Values) {
-							foreach(Entity e in layer) { e.BeginGUI(); }
-							foreach(Entity e in layer) { e.OnGUI(); }
-							foreach(Entity e in layer) { e.EndGUI(); }
-						}
+						foreach(Entity e in copyList) { e.BeginGUI(); }
+						foreach(Entity e in copyList) { e.OnGUI(); }
+						foreach(Entity e in copyList) { e.EndGUI(); }
 					Raylib.EndMode2D();
 
 				Raylib.EndDrawing();

@@ -12,6 +12,8 @@ namespace Aventuria.GameEntities.Enemies
         private bool active = false;
         int ShootDirection = 0;
 
+		private double hoverVar;
+
         public ScryingEye(float x, float y) : base()
         {
             X = x;
@@ -59,5 +61,22 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-    }
+
+		public override void OnDraw() {
+			if (Texture == null) return;
+
+			hoverVar = (hoverVar+0.1) % (Math.PI * 2);
+
+            TextureManager.DrawMTextureExt(
+                Texture,
+                (int)TextureFrame,
+                (int)X,
+                (int)(Y + Math.Sin(hoverVar)*2),
+                XScale,
+                YScale,
+				(float)DrawRotation,
+                BlendColor
+            );
+		}
+	}
 }

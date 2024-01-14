@@ -15,10 +15,7 @@ namespace Aventuria.Items
         {
             this.X = x;
             this.Y = y;
-            TextureManager.LoadMTexture("key", @"Objects\items\pickups\key.png", new Vector2(0, 0), 1);
-            Texture = TextureManager.Get("key");
-
-
+            Texture = TextureManager.LoadMTexture("key", @"Objects\items\pickups\key.png", new Vector2(0, 0), 1);
         }
 
         public override void Effect()

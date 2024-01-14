@@ -27,17 +27,14 @@ namespace Aventuria.TextureManagement
 			public static ManagedTexture LoadMTexture(string key, string fileName, Vector2 origin = default, int frameCount = 1) {
 				string filePath = DirectoryString + fileName;
 
+				//check if key already exists
+				if(Get(key) != null) return managedTextures[key];
+
 				//throw an exception if the file doesn't exist
 				try { if(!File.Exists(filePath)) throw new FileNotFoundException(); }
 				catch(FileNotFoundException) {
 					Console.WriteLine($"TextureManager: could not load '{fileName}'");
 					throw;
-				}
-
-				//check if key already exists
-				if(Get(key) != null) {
-					Console.WriteLine($"TextureManager: '{key}' already has a texture assigned to it!");
-					return managedTextures[key];
 				}
 
 				//load teture and return managed texture

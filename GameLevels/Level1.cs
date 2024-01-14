@@ -25,8 +25,6 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnScryingEye(level1);
             EntitySpawner.spawnGoblinBomb(level1);
             soundManager = new SoundManager("/Sounds/Game.ogg");
-
-            EntitySpawner.spawnGoblinSword(level1);
             soundManager.PlaySound(0.1f);
         }
     

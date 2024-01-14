@@ -15,10 +15,10 @@ namespace Aventuria.GameEntities.Enemies
         public ScryingEyePillar(float x, float y)
         {
             X = x; 
-            Y = y + 8;
+            Y = y;
             Hitbox.Set(16, 16);
 
-            TextureManager.LoadMTexture("eye_pillar", @"Objects\enemies\eye\eye_pillar.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("eye_pillar", @"Objects\enemies\eye\eye_pillar.png");
             Texture = TextureManager.Get("eye_pillar");
         }
     }

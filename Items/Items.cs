@@ -2,6 +2,7 @@
 using Raylib_cs;
 using System;
 using System.Numerics;
+using Aventuria.GameLevels.Layout.Interface;
 
 namespace Aventuria.Items
 {
@@ -68,8 +69,8 @@ namespace Aventuria.Items
                 }
                 else
                 {
+                    EntitySpawner.Inventory.addItem(this);
                     Destroy();
-                    Effect();
                 }
 
             }

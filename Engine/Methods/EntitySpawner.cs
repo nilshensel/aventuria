@@ -4,6 +4,7 @@ using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
 using Aventuria.GameLevels.Layout;
+using Aventuria.GameLevels.Layout.Interface;
 using Aventuria.Methods;
 using Raylib_cs;
 
@@ -11,7 +12,7 @@ namespace Aventuria.Engine.Methods
 {
     internal static class EntitySpawner
     {
-
+        public static Inventory Inventory;
         public static Player player;
         public static GoblinBomb goblinB;
         public static GoblinSword goblinS;

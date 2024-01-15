@@ -13,7 +13,7 @@ namespace Aventuria.GameLevels
     {
         public override void OnStart()
         {
-            new Background();
+            new StartMenuScreen();
             new StartButton(0, -50);
             new LoadButton(0, 0);
             new ExitButton(0, 50);

@@ -16,8 +16,8 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
             this.X = X - 50;
             this.Y = Y ;
             Hitbox.Set(96, 30);
-            TextureManager.LoadMTexture("LadenButton", @"Objects\Laden.png", new Vector2(0, 0), 1);
-            TextureManager.LoadMTexture("LadenPressedButton", @"Objects\Laden_h.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("LadenButton", @"Objects\Menu\Laden.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("LadenPressedButton", @"Objects\Menu\Laden_h.png", new Vector2(0, 0), 1);
         }
 
         public override void BeginDraw()

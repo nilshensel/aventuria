@@ -8,6 +8,9 @@ using Aventuria.TextureManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
 using Aventuria.Engine.SaveSystem;
+using Aventuria.Engine.Methods;
+using Aventuria.GameLevels.Layout.Interface;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Aventuria.GameEntities
 {
@@ -29,7 +32,7 @@ namespace Aventuria.GameEntities
         public bool hasKey = false;
 		public bool ultimateUp = true;
 		public bool dashing = false;
-		public bool healUp = true;
+		public bool healUp = false;
 		public int dashDurationCounter = 0;
 		public int remainingShotCooldown = 0;
 		public int remainingDashCooldown = 0;
@@ -37,6 +40,8 @@ namespace Aventuria.GameEntities
 		public int healAmount;
 
 		public bool recharging = false;
+
+        public Inventory inventory;
 
 		private ManagedTexture UIHealthTexture;
 		private ManagedTexture UIAmmoTexture;
@@ -108,7 +113,7 @@ namespace Aventuria.GameEntities
 
         private void Heal()
         {
-            if (healUp && currentHP < maxHP)
+            if (currentHP < maxHP)
             {
 				currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
                 healUp = false;
@@ -159,7 +164,7 @@ namespace Aventuria.GameEntities
             if (remainingUltCooldown > 0) remainingUltCooldown--;
             else ultimateUp = true;
 
-            if (Raylib.IsKeyDown(KeyboardKey.KEY_Q))
+            if (healUp)
             {
                 Heal();
             }

@@ -4,18 +4,17 @@ using System.Numerics;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
-    internal class Orb : Entity
+    internal class Ult_Orb : Entity
     {
-        int MarginTop;
-        int MarginLeft;
-        int Offset;
-        ManagedTexture texture = TextureManager.LoadMTexture("ult_orb", @"Objects\UI\ult_orb.png", new Vector2(0, 0), 2);
+        private int MarginTop;
+        private int MarginLeft;
+        private int Offset;
+        private ManagedTexture texture = TextureManager.LoadMTexture("ult_orb", @"Objects\UI\ult_orb.png", new Vector2(0, 0), 2);
 
-        public Orb(int marginbottom, int marginright)
+        public Ult_Orb(int marginright, int marginbottom)
         {
-            MarginTop = marginbottom;
-            MarginLeft = marginright;
-
+            MarginTop = Defaults.WindowHeight - (texture.Height + marginbottom);
+            MarginLeft = Defaults.WindowWidth - (texture.Width + marginright);
         }
 
         public override void OnGUI()

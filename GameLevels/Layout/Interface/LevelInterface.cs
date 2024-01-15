@@ -1,13 +1,20 @@
-﻿namespace Aventuria.GameLevels.Layout.Interface
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
+using Aventuria.TextureManagement;
+using System.Numerics;
+
+namespace Aventuria.GameLevels.Layout.Interface
 {
     internal class LevelInterface
     {
-        public LevelInterface()
+        public Inventory inventory;
+        public LevelInterface(Items.Items item = null)
         {
-            new Bar_Vertical("Dash", 24, 24);
-            new Bar_Horizontal("Health", 28, 48);
-            new Bar_Horizontal("Ammo", 56, 48);
-            new Orb(84, 48);
+            EntitySpawner.Inventory = new Inventory(24, 24, item);
+            new Bar_Horizontal("Health", 24, 24);
+            new Bar_Horizontal("Ammo", 24, 48);
+            new Dash_Bar(24, 58);
+            new Ult_Orb(40, 56);
         }
     }
 }

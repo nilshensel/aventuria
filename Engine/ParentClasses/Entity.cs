@@ -147,7 +147,7 @@ namespace Aventuria
         #region visuals
 
         //sprites
-        private ManagedTexture? texture = null; //the managed texture the entity uses
+        public ManagedTexture? texture = null; //the managed texture the entity uses
 
 		private double drawRotation = 0;
 

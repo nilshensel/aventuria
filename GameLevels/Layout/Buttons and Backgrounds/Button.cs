@@ -1,4 +1,5 @@
-﻿using Aventuria.Methods;
+﻿using Aventuria.Engine.SoundManagement;
+using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -12,41 +13,26 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class Button : Entity
     {
-        public int hoveredButtonIndex;
-        public Rectangle hitbox;
-        public Button()
-        {
+        protected int hoveredButtonIndex;
 
-        }
         public override void OnLogic()
         {
-            // Check for mouse hover over buttons
             hoveredButtonIndex = 0;
-            if (Raylib.IsKeyPressed(KeyboardKey.KEY_F11))
-            {
-                hitbox.X *= 3;
-                hitbox.Y *= 3;
-                hitbox.Width *= 3;
-                hitbox.Height *= 3;
-            }
-            if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), hitbox))
+            if (Raylib.CheckCollisionPointRec(Method.GetMouseWorldPosition(), Hitbox.Rect))
             {
                 hoveredButtonIndex = 1; // Set the index of the hovered button
             }
             if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_LEFT_BUTTON))
             {
 
-                if (Raylib.CheckCollisionPointRec(Raylib.GetMousePosition(), hitbox))
+                if (Raylib.CheckCollisionPointRec(Method.GetMouseWorldPosition(), Hitbox.Rect))
                 {
+                    SoundManager soundManager = new SoundManager("/Sounds/Button_picked.wav");
+                    Raylib.SetSoundVolume(soundManager.loadSound, 0.01f);
+                    soundManager.PlaySound(0.1f);
                     ButtonPressedLogic();
                 }
             }
-        }
-        protected void SetHitbox(Rectangle Hitbox)
-        {
-            this.hitbox = Hitbox;
-            hitbox.X += View.Camera.Offset.X;
-            hitbox.Y += View.Camera.Offset.Y;
         }
         public virtual void ButtonPressedLogic() { }
     }

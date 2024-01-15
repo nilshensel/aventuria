@@ -1,6 +1,9 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -9,19 +12,16 @@ namespace Aventuria.GameEntities.Enemies
         private int lifetime = 300;
         private int time = 0;
 
-        public ScryingEyeProjectile(float x, float y)
+        public ScryingEyeProjectile(float x, float y, double direction)
         {
             X = x;
             Y = y;
-            Hitbox.Set(4, 4);
-
+            Hitbox.Set(16, 16);
             Speed = 4;
-            Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
-        }
+            Direction = direction;
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLACK);
+            TextureManager.LoadMTexture("eye_projectile", @"Objects\enemies\eye\eye_projectile.png");
+            Texture = TextureManager.Get("eye_projectile");
         }
 
         public override void OnLogic()
@@ -33,7 +33,12 @@ namespace Aventuria.GameEntities.Enemies
                     EntitySpawner.player.takeDamage(20);
                     Destroy();
                 }
-                if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Obsticle.Wall)) != null)
+
+                //if colliding with obsticle other than it's pillar
+                if ((Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null
+                    || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Enemy)) != null)
+                    && (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ScryingEyePillar)) == null
+                    && Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ScryingEye)) == null))
                 {
                     Destroy();
                 }

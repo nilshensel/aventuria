@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
-using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
+using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -14,39 +11,59 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int CDCounter;
         private bool active = false;
+        int ShootDirection = 0;
 
         public ScryingEye(float x, float y) : base()
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
             MaxHP = 250;
             CurrentHP = MaxHP;
-            AttackCD = 180;
+            AttackCD = 60;
             CDCounter = AttackCD;
-        }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.BLUE);
+            TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(0, 0), 2);
+            TextureManager.LoadMTexture("eye_wake", @"Objects\enemies\eye\eye_wake.png", new Vector2(0, 0), 4);
+            TextureManager.LoadMTexture("eye_open", @"Objects\enemies\eye\eye_open.png", new Vector2(0, 0), 1);
         }
 
         public override void OnLogic()
         {
-            if (!active && Method.PointDistance(this.Position, EntitySpawner.player.Position) <= 96)
+            if (active)
             {
-                active = true;
-            }
+                Texture = TextureManager.Get("eye_open");
 
-            if (active && CDCounter >= AttackCD)
-            {
-                new ScryingEyeProjectile(X, Y);
-                CDCounter = 0;
+                if (CDCounter >= AttackCD)
+                {
+                    for(int i = 0; i <= 360; i+=45)
+                    {
+                        new ScryingEyeProjectile(X, Y, i);
+                    }
+                    
+                    CDCounter = 0;
+                }
+                else
+                {
+                    CDCounter++;
+                }
             }
             else
             {
-                CDCounter++;
+                Texture = TextureManager.Get("eye_sleep");
+
+                if (Method.PointDistance(this.Position, EntitySpawner.player.Position) <= 80)
+                {
+                    Texture = TextureManager.Get("eye_wake");
+                    Hitbox.Set(16, 16);
+                    active = true;
+                }
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Scrying_Eye_Damage.wav");
+            soundManager.PlaySound(0.03f);
         }
 
     }

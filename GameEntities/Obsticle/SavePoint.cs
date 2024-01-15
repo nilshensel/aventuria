@@ -4,19 +4,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Aventuria.GameEntities.Obsticle
-{
-    using Aventuria.GameEntities.Obsticle;
-    using Raylib_cs;
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Numerics;
-    using System.Text;
-    using System.Threading.Tasks;
-    using global::Aventuria.Engine.Methods;
-    using global::Aventuria.TextureManagement;
-    using Aventuria.GameLevels;
+using Aventuria.GameEntities.Obsticle;
+using Raylib_cs;
+
+using System.Numerics;
+using global::Aventuria.Engine.Methods;
+using global::Aventuria.TextureManagement;
+using Aventuria.Engine.SaveSystem;
+using Aventuria.Engine.SoundManagement;
+//using Aventuria.GameLevels;
 
 namespace Aventuria.GameEntities.Obsticle
 {

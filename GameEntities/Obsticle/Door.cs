@@ -10,6 +10,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Aventuria.Engine.SoundManagement;
 
 namespace Aventuria.GameEntities.Obsticle
 {
@@ -18,6 +19,7 @@ namespace Aventuria.GameEntities.Obsticle
         LevelBuilder levelBuilder;
         private int[,] textureMap;
         Level nextLevel;
+        private bool open;
         public Door(int X, int Y, LevelBuilder currentLevel, Level nextLevel)
         {
             Hitbox.Set(16, 16);
@@ -29,6 +31,7 @@ namespace Aventuria.GameEntities.Obsticle
             this.nextLevel = nextLevel;
             levelBuilder = currentLevel;
             textureMap = currentLevel.GetTextureMap();
+            open = false;
         }
         public override void OnLogic()
         {

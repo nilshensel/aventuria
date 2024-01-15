@@ -1,0 +1,55 @@
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Enemies;
+using Aventuria.GameEntities.Obsticle;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection.Metadata.Ecma335;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aventuria.Engine.SaveSystem
+{
+    [Serializable] public class GameData
+    {
+        // Level Data 
+        public string currentLevel;
+
+        // Player Data
+        public float playerX;
+        public float playerY;
+        public double playerCurrentHP;
+        public int currentAmmo;
+        public bool hasKey;
+        public bool ultimateUp;
+        public int remaningUltCooldown;
+        public bool healUp;
+
+        // Todo: Enemy and Item Data ... 
+        public bool secretDoorDiscovered;
+        public bool chestLooted;
+
+        public int[] destroyableObsticleHPs;
+
+		public GameData()
+        {
+            currentLevel = Defaults.DefaultLevel.ToString();
+            playerX = EntitySpawner.player.X;
+            playerY = EntitySpawner.player.Y;
+            playerCurrentHP = EntitySpawner.player.currentHP;
+            currentAmmo = EntitySpawner.player.currentAmmo;
+            hasKey = EntitySpawner.player.hasKey;
+            ultimateUp = EntitySpawner.player.ultimateUp;
+			remaningUltCooldown = EntitySpawner.player.remainingUltCooldown;
+            healUp = EntitySpawner.player.healUp;
+
+			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];
+
+            for (int i = 0; i < EntitySpawner.currentLevelDestroyableObsticles.Length; i++)
+            {
+                destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
+
+			}
+        }
+    }
+}

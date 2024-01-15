@@ -44,6 +44,8 @@ internal class Chest : Entity
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
             if (distance <= interactionRange && Raylib.IsKeyDown(KeyboardKey.KEY_E) && isOpen == false)
             {
+                SoundManager soundManager = new SoundManager("/Sounds/chest_open.wav");
+                soundManager.PlaySound(0.1f);
                 TextureSpeed = 0.08f;
                 isOpen = true;
             }

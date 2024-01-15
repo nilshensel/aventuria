@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -23,7 +24,7 @@ namespace Aventuria.Items
 
         public override void Effect()
         {
-            EntitySpawner.player.HealUp = true;
+            EntitySpawner.player.healUp = true;
         }
     }
 }

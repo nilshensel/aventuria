@@ -147,7 +147,7 @@ namespace Aventuria
         #region visuals
 
         //sprites
-        private ManagedTexture? texture = null; //the managed texture the entity uses
+        public ManagedTexture? texture = null; //the managed texture the entity uses
 
 		private double drawRotation = 0;
 
@@ -204,8 +204,10 @@ namespace Aventuria
             set
             {
                 //remove from old layer		// it would probably be good to check if the layer exists first, but if it didn't that meant something would have gone horribly wrong anyway and we probably *want* that to cause an error
-                Program.layerList[depth].Remove(this);
-                if (Program.layerList[depth].Count <= 0) Program.layerList.Remove(depth);   //remove old layer if list is empty
+				if(Program.layerList.ContainsKey(depth)) {
+					Program.layerList[depth].Remove(this);
+					if (Program.layerList[depth].Count <= 0) Program.layerList.Remove(depth);   //remove old layer if list is empty
+				}
 
                 //update depth
                 depth = value;
@@ -263,7 +265,7 @@ namespace Aventuria
         {
             if (runOnDestroy) OnDestroy();
 
-            if (Program.layerList[Depth].Contains(this))
+            if (Program.layerList.ContainsKey(Depth) && Program.layerList[Depth].Contains(this))
             {
                 Program.layerList[Depth].Remove(this);
                 if (Program.layerList[Depth].Count <= 0) Program.layerList.Remove(Depth);

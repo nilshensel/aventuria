@@ -1,4 +1,7 @@
-﻿using Aventuria.TextureManagement;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SaveSystem;
+using Aventuria.TextureManagement;
+using Raylib_cs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,14 +13,14 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class LoadButton : Button
     {
+
         public LoadButton(float X, float Y)
         {
             this.X = X - 50;
             this.Y = Y ;
             Hitbox.Set(96, 30);
-            SetHitbox(Hitbox.Rect);
-            TextureManager.LoadMTexture("LadenButton", @"Objects\Laden.png", new Vector2(0, 0), 1);
-            TextureManager.LoadMTexture("LadenPressedButton", @"Objects\Laden_h.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("LadenButton", @"Objects\Menu\Laden.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("LadenPressedButton", @"Objects\Menu\Laden_h.png", new Vector2(0, 0), 1);
         }
 
         public override void BeginDraw()
@@ -31,6 +34,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-        }
+			SaveLoadSystem.LoadFile();
+		}
     }
 }

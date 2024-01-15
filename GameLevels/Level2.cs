@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities;
+using Aventuria.GameLevels.Layout;
 using Aventuria.Items;
 using Aventuria.Methods;
 
@@ -12,11 +14,21 @@ namespace Aventuria.GameLevels
 {
     public class Level2 : Level
     {
+        private SoundManager? soundManager;
         public override void OnStart()
         {
-            new Layout.Level2Layout();
+            Level2Layout level2 = new Level2Layout();
             EntitySpawner.player.PlacePlayer(16 * 14, 16 * 16);
-            EntitySpawner.spawnGoblinBomb(60, 180);
+            EntitySpawner.spawnGoblinBomb(level2);
+            EntitySpawner.player.hasKey = false;
+            soundManager = new SoundManager("/Sounds/Game.ogg");
+            soundManager.PlaySound(0.1f);
+        }
+        public override string ToString() => "Level2";
+        public override void OnEnd()
+        {
+            if (soundManager != null)
+                soundManager.StopSound();
         }
     }
 }

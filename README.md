@@ -24,4 +24,4 @@ changes so far:
     (had to change hitboxes, see next point)
 
 - hitbox fixes
-    (had to change the origin for the hitboxes to allow flipping them correctly. the hitboxes were all wonky anyway, but now this changes span positions so I don't know if this messes with anything?)
+    (had to change the origin for the hitboxes to allow flipping them correctly. the hitboxes were all wonky anyway, but now this changes spawn positions so I don't know if this messes with anything?)

@@ -34,7 +34,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-            Raylib.CloseWindow();
+			Program.CloseGame();
         }
     }
 }

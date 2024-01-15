@@ -20,11 +20,11 @@ namespace Aventuria.GameEntities.Obsticle
         Level nextLevel;
         public Door(int X, int Y, LevelBuilder currentLevel, Level nextLevel)
         {
-            Hitbox.Set(32, 32);
+            Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;
-            TextureManager.LoadMTexture("door", @"Objects\door.png", new Vector2(0, 0), 1);
-            TextureManager.LoadMTexture("door_open", @"Objects\door_open.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("door", @"Objects\door_small.png", new Vector2(0, 0), 2);
+            TextureSpeed = 0f;
             Texture = TextureManager.Get("door");
             this.nextLevel = nextLevel;
             levelBuilder = currentLevel;
@@ -35,11 +35,16 @@ namespace Aventuria.GameEntities.Obsticle
             bool open = false;
             float interactionRange = 50.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
-            if ((distance <= interactionRange) && EntitySpawner.player.hasKey == true)
+            if ((distance <= interactionRange))
             {
-                Defaults.DefaultLevel = nextLevel;
-                Texture = TextureManager.Get("door_open");
-                open = true;
+                EntitySpawner.Inventory.useKey();
+                if (EntitySpawner.player.hasKey == true)
+                {
+                    Defaults.DefaultLevel = nextLevel;
+                    TextureFrame = 1;
+                    Texture = TextureManager.Get("door");
+                    open = true;
+                }
 
             }
             if (open == true && Raylib.IsKeyDown(KeyboardKey.KEY_E))

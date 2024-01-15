@@ -1,5 +1,7 @@
-﻿using Aventuria.GameEntities;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels.Layout.Interface;
 using Raylib_cs;
 using System;
 using System.Numerics;
@@ -17,6 +19,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             walls = new Walls(currentTextureMap);
+            new LevelInterface(new Items.HealthPack(0,0));
 
         }
 
@@ -45,7 +48,9 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
-            new Chest(384, 382);
+            new Chest(25, 24);
+            new SavePoint(24, 21);
+            
             textureMap[y, x] = 5;
             walls = new Walls(textureMap);
             return textureMap;
@@ -85,20 +90,39 @@ namespace Aventuria.GameLevels.Layout
             {
                 new HoleObsticle(i, 10,0);
             }
-            #endregion
-            new SecretDoor(20, 24, this);
-            new Door(2, -1, this, new Level2());
-            #region Barrels
-            new Barrel(13, 3);
-            new Barrel(18, 2);
-            new Barrel(18, 15);
-            new Barrel(22, 16);
-            new Barrel(6, 20);
-            new Barrel(9, 25);
-            #endregion
-            #region Spikes
-            new Spike(13, 4);
+			#endregion
 
+			new Door(2, 0, this, new Level2());
+
+			#region Destroyable Obsticles
+			EntitySpawner.currentLevelDestroyableObsticles = null;
+            EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles for save/load system 
+			    new SecretDoor(20, 24, this),
+                new Barrel(13, 3),
+			    new Barrel(18, 2),
+			    new Barrel(18, 15),
+			    new Barrel(22, 16),
+			    new Barrel(6, 20),
+			    new Barrel(9, 25)
+		    };
+			#endregion
+
+            #region Spikes
+            for (int i = 0; i < 2; i++)
+            {
+                new Spike(7, 2 + i);
+                new Spike(8, 2 + i);
+                new Spike(9, 2 + i);
+
+                new Spike(3, 6 + i);
+                new Spike(4, 6 + i);
+                new Spike(7 + i, 13 + i);
+                new Spike(21 + i, 11 + i);
+            }
+            for (int i = 0; i < 9; i++)
+            {
+                new Spike(4 + i, 19 + i);
+            }
             #endregion
         }
     }

@@ -9,18 +9,29 @@ namespace Aventuria
 {
 	internal static partial class Program
 	{
-		public static List<Entity> entityList = new List<Entity>();
-
-    public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());
+		public static List<Entity> entityList = new List<Entity>();	//entities
+		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());	//layers
 
 		public static Level currentLevel = DefaultLevel; //engine settings have been moved to EngineSettings.cs! set the default level there and do not change anything in this file!
 														 // if there's a setting missing for something that you want changed tell me before changing anything in this file!
+		
+		public static bool GameShouldClose = false;	//when this is set to 'true' the window will be closed after finishing the current game loop
+		public static void CloseGame() { GameShouldClose = true; }	//method for simplicity
+
 		static void Main(string[] args) {
 			View.WindowInit();
 
 			Level.Load(currentLevel);
 
-			while(!Raylib.WindowShouldClose()) {
+			while(!GameShouldClose) {
+				
+				//closing window via raylib
+				if(Raylib.WindowShouldClose()) {
+					GameShouldClose = true;
+					break;
+				}
+
+				//switching to fullscreen
 				if(Raylib.IsKeyPressed(KeyboardKey.KEY_F11)) View.ToggleFullscreen();
 				if(Raylib.IsKeyDown(KeyboardKey.KEY_LEFT_ALT) && Raylib.IsKeyPressed(KeyboardKey.KEY_ENTER)) View.ToggleFullscreen();
 
@@ -47,11 +58,13 @@ namespace Aventuria
 					Raylib.EndMode2D();
 
 					//gui event
-					foreach(List<Entity> layer in layerList.Values) {
-						foreach(Entity e in layer) { e.BeginGUI(); }
-						foreach(Entity e in layer) { e.OnGUI(); }
-						foreach(Entity e in layer) { e.EndGUI(); }
-					}
+					Raylib.BeginMode2D(View.GuiCamera);
+						foreach(List<Entity> layer in layerList.Values) {
+							foreach(Entity e in layer) { e.BeginGUI(); }
+							foreach(Entity e in layer) { e.OnGUI(); }
+							foreach(Entity e in layer) { e.EndGUI(); }
+						}
+					Raylib.EndMode2D();
 
 				Raylib.EndDrawing();
 			}

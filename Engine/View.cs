@@ -118,7 +118,16 @@ namespace Aventuria
 				}
 			}
 		#endregion
-		
+
+
+		#region GUI
+			public static Camera2D GuiCamera = new Camera2D(
+				new Vector2(0f, 0f),
+				new Vector2(0, 0),
+				0.0f,
+				1.0f
+			);
+		#endregion
 
 		public static Camera2D Camera = new Camera2D(
 			new Vector2((float)(Raylib.GetScreenWidth() * 0.5), (float)(Raylib.GetScreenHeight() * 0.5)),
@@ -155,6 +164,9 @@ namespace Aventuria
 
 				screenShakeRemain = Math.Max(0, screenShakeRemain-(1/screenShakeDuration)*screenShakeStrength);
 			}
+
+			//update GUI camera
+			GuiCamera.Zoom = Camera.Zoom;
 		}
 	}
 }

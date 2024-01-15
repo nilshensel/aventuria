@@ -13,13 +13,14 @@ namespace Aventuria.GameLevels
 {
     internal class Level1 : Level
     {
-         public override void OnStart()
+        public override void OnStart()
         {
-            new Level1Layout();
-            EntitySpawner.spawnPlayer(30 ,30);
-            EntitySpawner.spawnGoblinBomb(60, 180);
-            EntitySpawner.spawnGoblinSword(60, 200);
-            EntitySpawner.spawnSkeletonWizard(90, 350);
+			Level1Layout level1 = new Level1Layout();
+            EntitySpawner.spawnPlayer();
+            EntitySpawner.spawnSkeletonWizard(level1);
+            EntitySpawner.spawnScryingEye(level1);
+            EntitySpawner.spawnGoblinSword(level1);
         }
+		public override string ToString() => "Level1";
     }
 }

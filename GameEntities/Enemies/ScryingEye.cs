@@ -8,9 +8,8 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class ScryingEye : Enemy
     {
-        private int CDCounter;
+        private int initialAttackCD;
         private bool active = false;
-        int ShootDirection = 0;
 
         public ScryingEye(float x, float y) : base()
         {
@@ -19,7 +18,7 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 250;
             CurrentHP = MaxHP;
             AttackCD = 60;
-            CDCounter = AttackCD;
+            initialAttackCD = AttackCD;
 
             TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("eye_wake", @"Objects\enemies\eye\eye_wake.png", new Vector2(0, 0), 4);
@@ -32,18 +31,17 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Texture = TextureManager.Get("eye_open");
 
-                if (CDCounter >= AttackCD)
+                if (AttackCD <= 0)
                 {
                     for(int i = 0; i <= 360; i+=45)
                     {
                         new ScryingEyeProjectile(X, Y, i);
                     }
-                    
-                    CDCounter = 0;
+                    AttackCD = initialAttackCD;
                 }
                 else
                 {
-                    CDCounter++;
+                    AttackCD--;
                 }
             }
             else

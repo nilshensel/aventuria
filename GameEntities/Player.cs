@@ -97,6 +97,8 @@ namespace Aventuria.GameEntities
             currentHP -= amount;
             if (currentHP <= 0)
             {
+                SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
+                soundManager.PlaySound(0.05f);
                 Destroy();
                 SaveLoadSystem.DeleteSaveFile();
                 Level.Load(new DeathScreen());

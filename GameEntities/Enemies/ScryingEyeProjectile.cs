@@ -34,7 +34,7 @@ namespace Aventuria.GameEntities.Enemies
                     Destroy();
                 }
 
-                //if colliding with obsticle other than it's pillar
+                //if colliding with anything other than the pillar and eye
                 if ((Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null
                     || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Enemy)) != null)
                     && (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ScryingEyePillar)) == null

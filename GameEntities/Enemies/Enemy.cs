@@ -31,11 +31,12 @@ namespace Aventuria.GameEntities.Enemies
 
         public Enemy() : base() { }
 
-        public virtual void move(double speed, double direction)
+        public virtual void move(double speed, double direction, Enemy exception = null)
         {
             float lookahead = (float)Method.LengthDirectionX(speed, direction);
-            if (Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(CollisionObsticle)) == null
+            if ((Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(CollisionObsticle)) == null
                 && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(Enemy)) == null)
+                || ( exception != null && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, exception.GetType()) != null))
             {
                 Speed = speed;
                 Direction = direction;

@@ -4,6 +4,8 @@ feedback on these ideas would be nice.
 
 changes so far:
 
+- some textures are overhauled
+
 - darkness
 
 - player wand

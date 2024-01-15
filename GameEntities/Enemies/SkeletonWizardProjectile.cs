@@ -1,48 +1,36 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using Raylib_cs;
+﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using System.Diagnostics.Metrics;
-using Aventuria.Engine.Methods;
+using Aventuria.TextureManagement;
+using Raylib_cs;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class SkeletonWizardProjectile : Enemy
     {
-        private int CDCounter;
-
         public SkeletonWizardProjectile(float x, float y)
         {
             X = x;
             Y = y;
-            Hitbox.Set(8, 8);
+            Hitbox.Set(16, 16);
             Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
-            AttackCD = 120;
-            CDCounter = AttackCD;
-        }
 
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.GREEN);
+            TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\enemies\skeletonguy\evilSkeletonGuy_skull.png");
+            Texture = TextureManager.Get("evilSkeletonGuy_skull");
         }
 
         public override void OnLogic()
         {
-            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+            if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(20);
-                CDCounter = 0;
+                takeDamage(MaxHP);
             }
             else
             {
                 move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
-                CDCounter++;
             }
 
         }

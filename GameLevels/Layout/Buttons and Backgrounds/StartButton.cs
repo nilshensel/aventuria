@@ -1,4 +1,5 @@
-﻿using Aventuria.Methods;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
@@ -32,7 +33,8 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-            Level.Load(new Level1());
-        }
+			Defaults.DefaultLevel = new Level1();
+            Level.Load(Defaults.DefaultLevel);
+		}
     }
 }

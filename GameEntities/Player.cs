@@ -7,41 +7,51 @@ using System.Runtime.CompilerServices;
 using Aventuria.TextureManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
+using Aventuria.Engine.SaveSystem;
 
 namespace Aventuria.GameEntities
 {
     internal class Player : Entity
     {
-        double currentHP;
+		public double currentHP;
         public double maxHP;
         public double movementSpeed;
-        double dashSpeed;
-        double dashDuration;
-        double projDamage;
-        double projSpeed;
-        int dashCooldown;
-        int shotCooldown;
-        int healAmount;
-        int maxAmmo;
-        int currentAmmo;
+		public double dashSpeed;
+		public double dashDuration;
+		public double projDamage;
+		public double projSpeed;
+		public int dashCooldown;
+		public int shotCooldown;
+		public int maxAmmo;
+		public int currentAmmo;
+        public int ultCD;
 
         public bool hasKey = false;
-        bool ultimateUp = true;
-        bool dashing = false;
-        bool healUp = true;
-        int dashDurationCounter = 0;
-        int remainingShotCooldown = 0;
-        int remainingDashCooldown = 0;
+		public bool ultimateUp = true;
+		public bool dashing = false;
+		public bool healUp = true;
+		public int dashDurationCounter = 0;
+		public int remainingShotCooldown = 0;
+		public int remainingDashCooldown = 0;
+		public int remainingUltCooldown = 0;
+		public int healAmount;
+
+		public bool recharging = false;
+
+		private ManagedTexture UIHealthTexture;
+		private ManagedTexture UIAmmoTexture;
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
-                      double movementSpeed = 3.5, int dashSpeed = 20, int dashDuration = 10, double projSpeed = 5,
+                      double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
                       int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200,
-                      int maxAmmo = 100, double projDamage = 50, int healAmount = 50)
+					  int currentAmmo = 30, int maxAmmo = 60, double projDamage = 50, int ultCD = 300)
         {
+
+			Depth--;
+
             Hitbox.Set(width, height, new Vector2(4, 4));
 
             IsPersistent = true;
-            Friction = 1;
 
             this.X = X;
             this.Y = Y;
@@ -55,22 +65,26 @@ namespace Aventuria.GameEntities
             this.maxHP = maxHP;
             this.dashSpeed = dashSpeed;
             this.projDamage = projDamage;
-            this.healAmount = healAmount;
-            this.maxAmmo = maxAmmo;
+            this.ultCD =  ultCD;
 
-            this.currentAmmo = maxAmmo;
+            this.currentAmmo = currentAmmo;
+            this.maxAmmo = maxAmmo;
+            this.healAmount = maxHP / 2;
 
             View.followEntity = this;
 
             TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
             TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
-        }
 
-        public bool HealUp { get => healUp; set => healUp = value; }
-        public double ProjDamage { get => projDamage; set => projDamage = value; }
-        public int CurrentAmmo { get => currentAmmo; set => currentAmmo = value; }
-        public int RemainingDashCooldown { get => remainingDashCooldown; set => remainingDashCooldown = value; }
+			//prepare sprite for projectiles
+			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
+
+
+			//get ui sprites
+			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
+			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
+        }
 
         public void takeDamage(double amount)
         {
@@ -78,7 +92,7 @@ namespace Aventuria.GameEntities
             if (currentHP <= 0)
             {
                 Destroy();
-                // todo: end game on player death
+                SaveLoadSystem.DeleteSaveFile();
                 Level.Load(new DeathScreen());
             }
         }
@@ -89,7 +103,6 @@ namespace Aventuria.GameEntities
             {
                 remainingDashCooldown = dashCooldown;
                 dashing = true;
-                Speed = dashSpeed;
             }
         }
 
@@ -97,12 +110,14 @@ namespace Aventuria.GameEntities
         {
             if (healUp && currentHP < maxHP)
             {
-                currentHP = currentHP + healAmount - (currentHP + healAmount) % maxHP; // heal up to full hp
+				currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
                 healUp = false;
             }
         }
 
-        private void ShootProjectile()
+
+
+		private void ShootProjectile()
         {
             currentAmmo--;
 
@@ -120,6 +135,7 @@ namespace Aventuria.GameEntities
         private void Ultimate()
         {
             ultimateUp = false;
+            remainingUltCooldown = ultCD;
 
             Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
@@ -132,24 +148,23 @@ namespace Aventuria.GameEntities
             }
         }
 
-        public override void BeginDraw()
-        {
-            //Hitbox.Draw();
-        }
+		public int rechargingCounter = 0;
 
-        public override void OnLogic()
+		public override void OnLogic()
         {
-			if(Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
+            if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
             if (remainingShotCooldown > 0) remainingShotCooldown--;
             if (remainingDashCooldown > 0) remainingDashCooldown--;
+            if (remainingUltCooldown > 0) remainingUltCooldown--;
+            else ultimateUp = true;
 
             if (Raylib.IsKeyDown(KeyboardKey.KEY_Q))
             {
                 Heal();
             }
 
-            if (currentAmmo > 0 && Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0)
+            if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
             {
                 ShootProjectile();
             }
@@ -159,21 +174,48 @@ namespace Aventuria.GameEntities
                 Ultimate();
             }
 
-            if (dashing)
+            if (recharging)
+            {
+                Speed = 0;
+                if (currentAmmo == maxAmmo)
+                {
+                    recharging = false;
+                }
+                else
+                {
+                    currentAmmo += 1;
+                }
+            }
+
+            else if (dashing)
             {
                 dashDurationCounter++;
+                Speed = dashSpeed;
 
                 // end dash on  end of duration or collision with wall
                 if (dashDurationCounter >= dashDuration
                 || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null)
-                {
-                    dashing = false;
-                    Speed = 0;
-                    dashDurationCounter = 0;
+                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
 
-                    View.SetScreenshake(4, 8);
-                }
+                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
+
+
+                //|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
+                {
+
+                    // continue dash if it ends with the player in a hole obsticle
+					dashing = false;
+					Speed = 0;
+					dashDurationCounter = 0;
+
+					if (Method.EntityCollisionPlace(this, X, Y, typeof(HoleObsticle)) != null)
+					{
+						dashing = true;
+                        Speed = dashSpeed;
+					}
+				}
+
+
 
                 Texture = TextureManager.Get("wizard_move");
                 TextureSpeed = 0.05f;
@@ -228,12 +270,21 @@ namespace Aventuria.GameEntities
                         {
                             Dash();
                         }
+                        else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+                        {
+                            recharging = true;
+                        }
                     }
                 }
                 else // player idle
                 {
                     Direction = 0;
                     Speed = 0;
+
+                    if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+                    {
+                        recharging = true;
+                    }
 
                     Texture = TextureManager.Get("wizard_idle");
                     TextureSpeed = 0.05f;
@@ -245,6 +296,5 @@ namespace Aventuria.GameEntities
             this.X = X;
             this.Y = Y;
         }
-    }
-
+	}
 }

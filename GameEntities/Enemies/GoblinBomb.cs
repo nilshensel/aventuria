@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using System.Numerics;
@@ -17,6 +18,7 @@ namespace Aventuria.GameEntities.Enemies
 
             TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(0, 0), 6);
+
         }
 
         public override void OnLogic()
@@ -39,6 +41,12 @@ namespace Aventuria.GameEntities.Enemies
                     Texture = TextureManager.Get("gobbomb_run");
                 }
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Goblin_Damage.wav");
+            soundManager.PlaySound(0.05f);
         }
     }
 }

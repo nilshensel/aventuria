@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.Items;
 using Aventuria.Methods;
@@ -36,13 +37,19 @@ namespace Aventuria.GameEntities.Obsticle
             if (CurrentHP <= 100 && CurrentHP > 50)
             {
                 Texture = TextureManager.Get("Barrel1");
+                SoundManager soundManager = new SoundManager("/Sounds/Barrel3.wav");
+                soundManager.PlaySound(0.05f);
             }
             else if (CurrentHP <= 50 && CurrentHP > 0)
             {
                 Texture = TextureManager.Get("Barrel2");
+                SoundManager soundManager = new SoundManager("/Sounds/Barrel4.wav");
+                soundManager.PlaySound(0.05f);
             }
             else if (CurrentHP <= 0)
             {
+                SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
+                soundManager.PlaySound(0.05f);
                 Destroy();
                 int itemType = random.Next(0, 10);
 

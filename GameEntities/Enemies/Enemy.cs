@@ -2,6 +2,7 @@
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 
+using Aventuria.TextureManagement;
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -10,6 +11,10 @@ namespace Aventuria.GameEntities.Enemies
         private double maxHP;
         private double currentHP;
         private int attackCD;
+
+		protected int hurtFramesCount = 15;	//the amount of frames the hurt animation will play
+		protected int hurtFramesLeft = 0;	//the amount of frames left for the current hurt animation
+		protected ManagedTexture hurtTexture;	//the texture to use for hurt animation
 
         public double MaxHP
         {
@@ -51,6 +56,10 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void takeDamage(double amount)
         {
+			if(hurtFramesLeft > 0) return;
+			hurtFramesLeft = hurtFramesCount;
+			TextureFrame = 0;
+
             CurrentHP -= amount;
             if (CurrentHP <= 0)
             {
@@ -71,6 +80,13 @@ namespace Aventuria.GameEntities.Enemies
                 p.Destroy();
                 this.takeDamage(EntitySpawner.player.projDamage);
             }
+
+			//hurt animation
+			if(hurtFramesLeft > 0) {
+				Texture = hurtTexture;
+
+				hurtFramesLeft--;
+			}
         }
     }
 }

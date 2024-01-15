@@ -39,6 +39,8 @@ namespace Aventuria.GameEntities
 		public int remainingDashCooldown = 0;
 		public int remainingUltCooldown = 0;
 		public int healAmount;
+		
+		private int hurtCooldown = 0;
 
 		public bool recharging = false;
 
@@ -84,11 +86,17 @@ namespace Aventuria.GameEntities
 
             TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
             TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
+			TextureManager.LoadMTexture("wizard_hurt", @"Objects\wizard_hurt.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
         }
 
         public void takeDamage(double amount)
         {
+			if(hurtCooldown > 0) return;
+			hurtCooldown = 20;
+
+			View.SetScreenshake(2,20);
+
             currentHP -= amount;
             if (currentHP <= 0)
             {
@@ -303,6 +311,15 @@ namespace Aventuria.GameEntities
                     Texture = TextureManager.Get("wizard_idle");
                     TextureSpeed = 0.05f;
                 }
+
+
+				//hurt
+				if(hurtCooldown > 0) {
+					hurtCooldown--;
+
+					Texture = TextureManager.Get("wizard_hurt");
+				}
+
 
 				if(wandSmokeTimer > 0) wandSmokeTimer--;
 				else {

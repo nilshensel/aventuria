@@ -17,6 +17,8 @@ namespace Aventuria.GameEntities.Enemies
 
             TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(0, 0), 6);
+
+			hurtTexture = TextureManager.LoadMTexture("gobbomb_hurt", @"Objects\enemies\goblinbomb\gobbomb_hurt.png", new Vector2(0, 0), 2);
         }
 
         public override void OnLogic()

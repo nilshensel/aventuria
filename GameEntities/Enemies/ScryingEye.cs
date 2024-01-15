@@ -26,6 +26,8 @@ namespace Aventuria.GameEntities.Enemies
             TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("eye_wake", @"Objects\enemies\eye\eye_wake.png", new Vector2(0, 0), 4);
             TextureManager.LoadMTexture("eye_open", @"Objects\enemies\eye\eye_open.png", new Vector2(0, 0), 1);
+
+			hurtTexture = TextureManager.LoadMTexture("eye_hurt", @"Objects\enemies\eye\eye_hurt.png", new Vector2(0, 0), 2);
         }
 
         public override void OnLogic()

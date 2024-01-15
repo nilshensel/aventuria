@@ -55,5 +55,5 @@ namespace Aventuria.GameEntities.Enemies
 			}
 
         }
-    }
+	}
 }

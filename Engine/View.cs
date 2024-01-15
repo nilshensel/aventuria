@@ -160,9 +160,8 @@ namespace Aventuria
 
 			//scrreenshake
 			if(screenShakeRemain > 0) {
-				Random r = new Random();
-				Camera.Target.X += r.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
-				Camera.Target.Y += r.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
+				Camera.Target.X += Program.GameRandom.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
+				Camera.Target.Y += Program.GameRandom.Next(-(int)screenShakeRemain, (int)screenShakeRemain);
 
 				screenShakeRemain = Math.Max(0, screenShakeRemain-(1/screenShakeDuration)*screenShakeStrength);
 			}

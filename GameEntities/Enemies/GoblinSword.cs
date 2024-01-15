@@ -14,17 +14,24 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
+            Hitbox.Set(15, 12, new Vector2(6,9));
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 180;
 
-            TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(0, 0), 6);
+            TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(6, 12), 2);
+            TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(6, 12), 6);
+
+			hurtTexture = TextureManager.LoadMTexture("gobsword_hurt", @"Objects\enemies\goblinsword\gobsword_hurt.png", new Vector2(6, 12), 2);
         }
 
-        public override void OnLogic()
+		public override void OnLogic()
         {
+			//face walking direction
+			int xscl = Math.Sign(Method.LengthDirectionX(Speed, Direction));
+			if(xscl != 0) XScale = xscl;
+
+
             if (Speed == 0)
             {
                 Texture = TextureManager.Get("gobsword_idle");

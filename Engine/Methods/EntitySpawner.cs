@@ -18,7 +18,10 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-		public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+        // stored values for save/load
+        public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+
+		public static Chest currentLevelChest;
 
 		public static void spawnPlayer(LevelBuilder level)
         {

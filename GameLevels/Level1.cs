@@ -20,7 +20,7 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnSkeletonWizard(level1);
             EntitySpawner.spawnScryingEye(level1);
             EntitySpawner.spawnGoblinSword(level1);
-        }
+		}
 		public override string ToString() => "Level1";
     }
 }

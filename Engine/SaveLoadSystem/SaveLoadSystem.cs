@@ -1,8 +1,10 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
 using Aventuria.GameLevels.Layout;
+using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
 using System.Collections.Generic;
@@ -78,26 +80,52 @@ namespace Aventuria.Engine.SaveSystem
 
 			EntitySpawner.player.PlacePlayer(gd.playerX, gd.playerY);
 
-
 			// set player properties to saved states
 			EntitySpawner.player.currentHP = gd.playerCurrentHP;
+			EntitySpawner.player.maxHP = gd.playerMaxHP;
 			EntitySpawner.player.currentAmmo = gd.currentAmmo;
             EntitySpawner.player.hasKey = gd.hasKey;
 			EntitySpawner.player.ultimateUp = gd.ultimateUp;
 			EntitySpawner.player.healUp = gd.healUp;
+			EntitySpawner.player.movementSpeed = gd.playerMovementSpeed;
+			EntitySpawner.player.projDamage = gd.playerProjDamage;
 
 			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++)
 			{
 				if (EntitySpawner.currentLevelDestroyableObsticles?[i] != null)
 				{
 					DestroyableObsticle obs = EntitySpawner.currentLevelDestroyableObsticles[i];
+					double dmgTaken = obs.MaxHP - gd.destroyableObsticleHPs[i];
 
-					EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(obs.MaxHP - gd.destroyableObsticleHPs[i]);
-					// todo: fix items dropping again after loading gamefile
+					if (dmgTaken >= obs.MaxHP && obs is not SecretDoor) // if barrel is dead destroy its entity
+					{
+						obs.Destroy();
+					}
+					else
+					{
+						EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(dmgTaken);
+					}
 				}
 			}
 
-			// todo load enemies
+
+			if (gd.chestLooted && gd.currentLevel != "BossLevel") // chest only on level 1 and 2 
+			{
+				EntitySpawner.currentLevelChest.isOpen = true;
+				EntitySpawner.currentLevelChest.itemSpawned = true;
+
+				EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
+
+			}
+
+			if (gd.hasKey) // all enemies are already dead
+			{
+				List<Entity> enemies = Entity.GetAll(typeof(Enemy));
+				foreach (Enemy e in enemies)
+				{
+					e.Destroy();
+				}
+			}
 		}
 
 	}

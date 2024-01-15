@@ -46,8 +46,8 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
-            new Chest(25, 24);
-            new SavePoint(24, 21);
+			EntitySpawner.currentLevelChest = new Chest(25, 24);
+			new SavePoint(24, 21);
             
             textureMap[y, x] = 5;
             walls = new Walls(textureMap);
@@ -91,7 +91,7 @@ namespace Aventuria.GameLevels.Layout
 			#endregion
 
 			new Door(2, 0, this, new Level2());
-
+            
 			#region Destroyable Obsticles
 			EntitySpawner.currentLevelDestroyableObsticles = null;
             EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles for save/load system 

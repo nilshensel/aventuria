@@ -8,11 +8,10 @@ using System.Numerics;
 internal class Chest : Entity
 {
 
-    private bool isOpen; // Add a variable to track chest state
-    private bool itemSpawned;
+    public bool isOpen; // Add a variable to track chest state
+    public bool itemSpawned;
 
-
-    public Chest(float X, float Y)
+	public Chest(float X, float Y)
     {
         this.X = 16 * X;
         this.Y = 16 * Y;
@@ -23,7 +22,7 @@ internal class Chest : Entity
         itemSpawned = false;
     }
 
-    public override void OnLogic()
+	public override void OnLogic()
     {
         if (isOpen && TextureFrame >= 3.9)
         {

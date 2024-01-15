@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using System;
@@ -18,15 +19,22 @@ namespace Aventuria.Engine.SaveSystem
         // Player Data
         public float playerX;
         public float playerY;
+        public double playerMovementSpeed;
         public double playerCurrentHP;
-        public int currentAmmo;
+        public double playerMaxHP;
+        public double playerProjDamage;
+
+		public int currentAmmo;
         public bool hasKey;
         public bool ultimateUp;
         public bool healUp;
 
+
         // Todo: Enemy and Item Data ... 
         public bool secretDoorDiscovered;
         public bool chestLooted;
+
+        public bool keyLooted;
 
         public int[] destroyableObsticleHPs;
 
@@ -36,18 +44,23 @@ namespace Aventuria.Engine.SaveSystem
             playerX = EntitySpawner.player.X;
             playerY = EntitySpawner.player.Y;
             playerCurrentHP = EntitySpawner.player.currentHP;
+			playerMaxHP = EntitySpawner.player.maxHP;
             currentAmmo = EntitySpawner.player.currentAmmo;
             hasKey = EntitySpawner.player.hasKey;
             ultimateUp = EntitySpawner.player.ultimateUp;
             healUp = EntitySpawner.player.healUp;
+            playerMovementSpeed = EntitySpawner.player.movementSpeed;
+			playerProjDamage = EntitySpawner.player.projDamage;
+
+			chestLooted = EntitySpawner.currentLevelChest.isOpen;
 
 			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];
 
             for (int i = 0; i < EntitySpawner.currentLevelDestroyableObsticles.Length; i++)
             {
                 destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
-
 			}
-        }
+
+		}
     }
 }

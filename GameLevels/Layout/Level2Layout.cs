@@ -1,6 +1,7 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels.Layout.Interface;
 
 namespace Aventuria.GameLevels.Layout
 {
@@ -15,6 +16,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             walls = new Walls(currentTextureMap);
+            new LevelInterface();
 
         }
 
@@ -92,7 +94,7 @@ namespace Aventuria.GameLevels.Layout
             }
             #endregion
 
-            new Door(13, 1, this, new BossLevel());
+            new Door(25, 20, this, new BossLevel());
 
 			#region Destroyable Obsticle
 			EntitySpawner.currentLevelDestroyableObsticles = null;

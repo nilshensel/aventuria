@@ -2,6 +2,7 @@
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels.Layout.Interface;
 using Raylib_cs;
 using System.Numerics;
 
@@ -16,6 +17,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             new Walls(currentTextureMap);
+            new LevelInterface();
         }
 
         public int[,] GenerateSpecificMap() //  Generates Map with the help of functions

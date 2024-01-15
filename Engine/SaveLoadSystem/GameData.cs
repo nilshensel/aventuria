@@ -27,6 +27,7 @@ namespace Aventuria.Engine.SaveSystem
 		public int currentAmmo;
         public bool hasKey;
         public bool ultimateUp;
+        public int remaningUltCooldown;
         public bool healUp;
 
 
@@ -48,6 +49,7 @@ namespace Aventuria.Engine.SaveSystem
             currentAmmo = EntitySpawner.player.currentAmmo;
             hasKey = EntitySpawner.player.hasKey;
             ultimateUp = EntitySpawner.player.ultimateUp;
+			remaningUltCooldown = EntitySpawner.player.remainingUltCooldown;
             healUp = EntitySpawner.player.healUp;
             playerMovementSpeed = EntitySpawner.player.movementSpeed;
 			playerProjDamage = EntitySpawner.player.projDamage;

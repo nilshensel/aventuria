@@ -8,8 +8,6 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class SkeletonWizardProjectile : Enemy
     {
-        private int CDCounter;
-
         public SkeletonWizardProjectile(float x, float y)
         {
             X = x;
@@ -18,26 +16,35 @@ namespace Aventuria.GameEntities.Enemies
             Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
-            AttackCD = 120;
-            CDCounter = AttackCD;
 
-            TextureManager.LoadMTexture("wizard_projectile", @"Objects\projectiles\projectile_green.png", new Vector2(0, 0), 1);
-            Texture = TextureManager.Get("wizard_projectile");
+            TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\enemies\skeletonguy\evilSkeletonGuy_skull.png");
+            Texture = TextureManager.Get("evilSkeletonGuy_skull");
         }
 
         public override void OnLogic()
         {
-            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+            if (!Program.layerList[Depth].Contains(EntitySpawner.skeletonWizard))
+            {
+                takeDamage(MaxHP);
+            }
+
+            if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(20);
-                CDCounter = 0;
+                takeDamage(MaxHP);
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), 800);
-                CDCounter++;
+                if(Method.EntityCollisionPlace(this, Position, EntitySpawner.skeletonWizard))
+                {
+                    Speed = 1;
+                    Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
+                }
+                else
+                {
+                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                }
             }
-
         }
     }
 }

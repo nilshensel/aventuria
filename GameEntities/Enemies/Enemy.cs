@@ -33,7 +33,9 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction)
         {
-            if (Method.EntityCollisionPlace(this, X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction), typeof(CollisionObsticle)) == null)
+            float lookahead = (float)Method.LengthDirectionX(speed, direction);
+            if (Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(CollisionObsticle)) == null
+                && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(Enemy)) == null)
             {
                 Speed = speed;
                 Direction = direction;

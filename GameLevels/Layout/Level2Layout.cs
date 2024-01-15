@@ -1,6 +1,7 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels.Layout.Interface;
 
 namespace Aventuria.GameLevels.Layout
 {
@@ -15,7 +16,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateObsticle();
             int[,] currentTextureMap = GetTextureMap();
             walls = new Walls(currentTextureMap);
-            new Interface.LevelInterface();
+            new LevelInterface();
 
         }
 

@@ -45,7 +45,15 @@ namespace Aventuria.Methods
 			);
 
 			entity.Position = prevPos;
-			return result;
+
+			if(entity != result)
+            {
+                return result;
+            }
+			else
+			{
+				return null;
+			}
 		}
 		/// <summary>
 		/// checks if an entity is colliding with any other entity at a given position

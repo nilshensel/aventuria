@@ -1,5 +1,5 @@
 # Visual Testing Sandbox
-I made this branch to (reliably) store changes I've done for testing. this should NOT be merged into main.
+branch for testing visual things. don't merge this to main, most of this stuff needs to be polished still.
 feedback on these ideas would be nice.
 
 changes so far:

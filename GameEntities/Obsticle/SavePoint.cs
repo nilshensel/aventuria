@@ -11,6 +11,7 @@ using System.Numerics;
 using global::Aventuria.Engine.Methods;
 using global::Aventuria.TextureManagement;
 using Aventuria.Engine.SaveSystem;
+using Aventuria.Engine.SoundManagement;
 //using Aventuria.GameLevels;
 
 namespace Aventuria.GameEntities.Obsticle
@@ -20,7 +21,7 @@ namespace Aventuria.GameEntities.Obsticle
 		private bool saved = false;
 		public SavePoint(int X, int Y)
 		{
-			Hitbox.Set(16, 16);
+			Hitbox.Set(16, 26);
 			this.X = 16 * X;
 			this.Y = 16 * Y + 10;
 			TextureManager.LoadMTexture("idle", @"Objects\save_point_idle.png", new Vector2(0, 0), 3);
@@ -30,12 +31,14 @@ namespace Aventuria.GameEntities.Obsticle
 		}
 		public override void OnLogic()
 		{
-			float interactionRange = 50.0f;
+			float interactionRange = 40.0f;
 			float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
 			if ((distance <= interactionRange) && saved == false && Raylib.IsKeyDown(KeyboardKey.KEY_E))
 			{
-				//Logic
-				Texture = TextureManager.Get("active");
+                //Logic
+                SoundManager soundManager = new SoundManager("/Sounds/save.wav");
+                soundManager.PlaySound(0.1f);
+                Texture = TextureManager.Get("active");
 				saved = true;
 				SaveLoadSystem.SaveFile();
 			}

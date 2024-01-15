@@ -32,16 +32,22 @@ namespace Aventuria.GameEntities.Obsticle
         }
         public override void OnLogic()
         {
-            bool open = false;
-            float interactionRange = 50.0f;
+            float interactionRange = 30.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
             if ((distance <= interactionRange) && EntitySpawner.player.hasKey == true)
             {
-                Defaults.DefaultLevel = nextLevel;
-                TextureFrame = 1;
-                Texture = TextureManager.Get("door");
-                open = true;
-
+                EntitySpawner.Inventory.useKey();
+                if (EntitySpawner.player.hasKey == true && open == false)
+                {
+                    SoundManager soundManager = new SoundManager("/Sounds/Door.wav");
+                    soundManager.PlaySound(0.1f);
+                    Defaults.DefaultLevel = nextLevel;
+                    TextureFrame = 1;
+                    Texture = TextureManager.Get("door");
+                    open = true;
+                }
+                if (open == true)
+                    new ESymbole(X, Y, this, 30f);
             }
             if (open == true && Raylib.IsKeyDown(KeyboardKey.KEY_E))
             {

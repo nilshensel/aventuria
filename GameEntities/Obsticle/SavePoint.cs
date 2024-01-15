@@ -33,15 +33,20 @@ namespace Aventuria.GameEntities.Obsticle
 		{
 			float interactionRange = 40.0f;
 			float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
-			if ((distance <= interactionRange) && saved == false && Raylib.IsKeyDown(KeyboardKey.KEY_E))
+			if ((distance <= interactionRange) && saved == false)
 			{
-                //Logic
-                SoundManager soundManager = new SoundManager("/Sounds/save.wav");
-                soundManager.PlaySound(0.1f);
-                Texture = TextureManager.Get("active");
-				saved = true;
-				SaveLoadSystem.SaveFile();
+				new ESymbole(X, Y, this, 40f);
+				if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+				{
+
+					SoundManager soundManager = new SoundManager("/Sounds/save.wav");
+					soundManager.PlaySound(0.1f);
+					Texture = TextureManager.Get("active");
+					saved = true;
+					SaveLoadSystem.SaveFile();
+				}
 			}
+
 		}
 	}
 }

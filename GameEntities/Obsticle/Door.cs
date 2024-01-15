@@ -35,9 +35,9 @@ namespace Aventuria.GameEntities.Obsticle
         }
         public override void OnLogic()
         {
-            float interactionRange = 50.0f;
+            float interactionRange = 30.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
-            if ((distance <= interactionRange))
+            if ((distance <= interactionRange) && EntitySpawner.player.hasKey == true)
             {
                 EntitySpawner.Inventory.useKey();
                 if (EntitySpawner.player.hasKey == true && open == false)
@@ -49,6 +49,8 @@ namespace Aventuria.GameEntities.Obsticle
                     Texture = TextureManager.Get("door");
                     open = true;
                 }
+                if (open == true)
+                    new ESymbole(X, Y, this, 30f);
             }
             if (open == true && Raylib.IsKeyDown(KeyboardKey.KEY_E))
             {

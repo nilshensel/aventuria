@@ -11,19 +11,19 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
+
             MaxHP = 150;
             CurrentHP = MaxHP;
+			 
+			Hitbox.Set(18, 14, new Vector2(9, 14));
 
-            TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(0, 0), 6);
-
-			hurtTexture = TextureManager.LoadMTexture("gobbomb_hurt", @"Objects\enemies\goblinbomb\gobbomb_hurt.png", new Vector2(0, 0), 2);
+            TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 20), 2);
+            TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(13, 20), 6);
+			hurtTexture = TextureManager.LoadMTexture("gobbomb_hurt", @"Objects\enemies\goblinbomb\gobbomb_hurt.png", new Vector2(13, 20), 2);
         }
 
         public override void OnLogic()
         {
-
             if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(40);

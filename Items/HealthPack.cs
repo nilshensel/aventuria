@@ -16,9 +16,11 @@ namespace Aventuria.Items
         {
             this.X = x;
             this.Y = y;
-            TextureManager.LoadMTexture("healthPotion", @"Objects\items\pickups\healthPotion.png", new Vector2(0, 0), 1);
+
+			Hitbox.Set(8, 14, new Vector2(4, 7f));
+
+            TextureManager.LoadMTexture("healthPotion", @"Objects\items\pickups\healthPotion.png", new Vector2(8, 8), 1);
             Texture = TextureManager.Get("healthPotion");
-			
         }
 
         public override void Effect()

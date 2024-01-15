@@ -14,16 +14,17 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
+
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 120;
             CDCounter = AttackCD;
 
-            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(0, 0), 4);
-            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(2, 0), 2);
+			Hitbox.Set(17, 22, new Vector2(9, 22));
 
-			hurtTexture = TextureManager.LoadMTexture("evilSkeletonGuy_hurt", @"Objects\enemies\skeletonguy\evilSkeletonGuy_hurt.png", new Vector2(2, 0), 2);
+            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(13, 24), 4);
+            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(13, 24), 2);
+			hurtTexture = TextureManager.LoadMTexture("evilSkeletonGuy_hurt", @"Objects\enemies\skeletonguy\evilSkeletonGuy_hurt.png", new Vector2(13, 24), 2);
         }
 
         public override void OnLogic()

@@ -34,10 +34,7 @@ namespace Aventuria.GameEntities.Enemies
 				Speed = 1;
 				Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
             }
-
-			//flip sprite to face player
-			XScale = Math.Sign(EntitySpawner.player.Position.X - X);
-
+			
 			//spawn smoke particles
 			if(smokeTimer > 0) smokeTimer--;
 			else {
@@ -55,5 +52,17 @@ namespace Aventuria.GameEntities.Enemies
 			}
 
         }
+
+		public override void OnDestroy() {
+			Entity particle = new FXParticle(
+				X + Program.GameRandom.Next(-4,4), 
+				Y + Program.GameRandom.Next(-4,4),
+				TextureManager.LoadMTexture("evilSkeleton_projectileSmoke", @"Objects\projectiles\skeletonWizardSmoke.png", new Vector2(8, 8), 5)
+			);
+				
+			particle.Direction = 90;
+			particle.Speed = 0.6f;
+			particle.Depth = Depth+1;
+		}
 	}
 }

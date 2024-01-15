@@ -73,8 +73,12 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void EndLogic()
         {
-            List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
+			//face in correct direction
+			int xscl = Math.Sign(Method.LengthDirectionX(Speed, Direction));
+			if(xscl != 0) XScale = xscl;
 
+			//take damage when colliding with player projectiles
+            List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
             foreach (Projectile p in projectiles)
             {
                 p.Destroy();

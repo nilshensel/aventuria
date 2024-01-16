@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Aventuria.Collision;
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
@@ -48,8 +49,11 @@ namespace Aventuria.Engine.Methods
         {
             ScryingEyePillar pillar = new ScryingEyePillar(0, 0);
             scryingEye = new ScryingEye(0, 0);
-            randomPosition(scryingEye, level);
-            pillar.Position = scryingEye.Position + new Vector2(0, 10);
+            float prevHitboxHeight = pillar.Hitbox.Height;
+            pillar.Hitbox.Set(pillar.Hitbox.Width, pillar.Hitbox.Height + 6, new Vector2(0, 10));
+            randomPosition(pillar, level);
+            pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight + 6, new Vector2(0, 0));
+            scryingEye.Position = pillar.Position - new Vector2(0, 10);
         }
 
         public static void spawnSkeletonWizard(LevelBuilder level)
@@ -73,7 +77,9 @@ namespace Aventuria.Engine.Methods
                 entity.Y = 16 * column;
             }
             while (layout.textureMap[column, row] < 5 || layout.textureMap[column, row] > 9
-                || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(CollisionObsticle)) != null);
+                || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(CollisionObsticle)) != null
+                || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(Enemy)) != null
+                || Method.PointDistance(entity.Position, player.Position) < 80);
         }
     }
 }

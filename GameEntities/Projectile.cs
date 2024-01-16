@@ -20,7 +20,6 @@ namespace Aventuria.GameEntities
 			Texture = TextureManager.Get("projectile_blue");
             SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
             soundManager.PlaySound(0.1f);
-            // todo: fix x, y
             this.X = X;
             this.Y = Y;
             this.Direction = Direction;

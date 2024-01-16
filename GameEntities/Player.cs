@@ -44,8 +44,9 @@ namespace Aventuria.GameEntities
 
         public Inventory inventory;
 
-        private ManagedTexture UIHealthTexture;
-        private ManagedTexture UIAmmoTexture;
+		private ManagedTexture ProjectileTexture = TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
+
+        private ManagedTexture DraknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540,540), 1);
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
                       double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
@@ -82,14 +83,6 @@ namespace Aventuria.GameEntities
             TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
             TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
-
-            //prepare sprite for projectiles
-            TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
-
-
-            //get ui sprites
-            UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
-            UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
         }
 
         public void takeDamage(double amount)
@@ -137,7 +130,8 @@ namespace Aventuria.GameEntities
 
             double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-            new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
+            Entity proj = new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
+			proj.Texture = ProjectileTexture;
 
             remainingShotCooldown = shotCooldown;
 
@@ -305,7 +299,12 @@ namespace Aventuria.GameEntities
                 }
             }
         }
-        public void PlacePlayer(float X, float Y)
+
+		public override void EndDraw() {
+			TextureManager.DrawMTexture(DraknessTexture, 0, (int)X, (int)Y);
+		}
+
+		public void PlacePlayer(float X, float Y)
         {
             this.X = X;
             this.Y = Y;

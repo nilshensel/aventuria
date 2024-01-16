@@ -44,7 +44,7 @@ namespace Aventuria.GameEntities
 
         public Inventory inventory;
 
-		private ManagedTexture ProjectileTexture = TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
+		private ManagedTexture ProjectileTexture = TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1);
 
         private ManagedTexture DraknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540,540), 1);
 

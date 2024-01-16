@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Raylib_cs;
 using System;
 using System.Numerics;
@@ -71,6 +72,8 @@ namespace Aventuria.Items
                 {
                     EntitySpawner.Inventory.addItem(this);
                     Destroy();
+                    SoundManager soundManager = new SoundManager("/Sounds/Item.wav");
+                    soundManager.PlaySound(0.1f);
                 }
 
             }

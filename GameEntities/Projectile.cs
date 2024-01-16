@@ -1,5 +1,8 @@
-﻿using Aventuria.GameEntities.Enemies;
+﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -15,7 +18,8 @@ namespace Aventuria.GameEntities
             Hitbox.Set(4, 4);
 
 			Texture = TextureManager.Get("projectile_blue");
-
+            SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
+            soundManager.PlaySound(0.1f);
             // todo: fix x, y
             this.X = X;
             this.Y = Y;

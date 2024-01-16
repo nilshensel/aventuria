@@ -265,7 +265,7 @@ namespace Aventuria
         {
             if (runOnDestroy) OnDestroy();
 
-            if (Program.layerList[Depth].Contains(this))
+            if (Program.layerList.ContainsKey(Depth) && Program.layerList[Depth].Contains(this))
             {
                 Program.layerList[Depth].Remove(this);
                 if (Program.layerList[Depth].Count <= 0) Program.layerList.Remove(Depth);

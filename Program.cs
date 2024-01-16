@@ -20,8 +20,8 @@ namespace Aventuria
 
 		static void Main(string[] args) {
 			View.WindowInit();
-
-			Level.Load(currentLevel);
+			Raylib.InitAudioDevice();
+            Level.Load(currentLevel);
 
 			while(!GameShouldClose) {
 				
@@ -68,7 +68,8 @@ namespace Aventuria
 
 				Raylib.EndDrawing();
 			}
-			Raylib.CloseWindow();
+            Raylib.CloseAudioDevice();
+            Raylib.CloseWindow();
 		}
 	}
 }

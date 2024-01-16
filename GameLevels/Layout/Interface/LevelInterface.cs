@@ -13,8 +13,8 @@ namespace Aventuria.GameLevels.Layout.Interface
             EntitySpawner.Inventory = new Inventory(24, 24, item);
             new Bar_Horizontal("Health", 24, 24);
             new Bar_Horizontal("Ammo", 24, 48);
-            new Dash_Bar(24, 58);
-            new Ult_Orb(40, 56);
+            new Dash_Bar(24, 66);
+            new Ult_Orb(40, 64);
         }
     }
 }

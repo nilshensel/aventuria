@@ -21,6 +21,10 @@ namespace Aventuria.GameLevels.Layout.Interface
             Type = type;
             MarginTop = margintop;
             MarginLeft = marginleft;
+            if(type == "Ammo")
+            {
+                new UIButton('r', 114, 48);
+            }
         }
 
         public override void OnGUI()

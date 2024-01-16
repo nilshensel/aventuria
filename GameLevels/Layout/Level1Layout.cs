@@ -93,7 +93,7 @@ namespace Aventuria.GameLevels.Layout
 			#endregion
 
 			new Door(2, 0, this, new Level2());
-            
+
 			#region Destroyable Obsticles
 			EntitySpawner.currentLevelDestroyableObsticles = null;
             EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles for save/load system 

@@ -13,7 +13,6 @@ namespace Aventuria.GameEntities.Enemies
             X = x;
             Y = y;
             Hitbox.Set(16, 16);
-            Speed = 1;
             MaxHP = 50;
             CurrentHP = MaxHP;
 
@@ -27,23 +26,14 @@ namespace Aventuria.GameEntities.Enemies
             {
                 takeDamage(MaxHP);
             }
-
-            if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+            else if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(20);
                 takeDamage(MaxHP);
             }
             else
             {
-                if(Method.EntityCollisionPlace(this, Position, EntitySpawner.skeletonWizard))
-                {
-                    Speed = 1;
-                    Direction = Method.PointDirection(Position, EntitySpawner.player.Position);
-                }
-                else
-                {
-                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
-                }
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), EntitySpawner.skeletonWizard);
             }
         }
     }

@@ -15,9 +15,15 @@ namespace Aventuria.GameLevels.Layout.Interface
 
         public Inventory(int marginright, int marginbottom, Items.Items initial)
         {
-            MarginTop = Defaults.WindowHeight - (tile.Height + marginbottom);
-            MarginLeft = Defaults.WindowWidth - (tile.Width + marginright);
+            MarginTop = Defaults.WindowHeight - (marginbottom + 16);
+            MarginLeft = Defaults.WindowWidth - (marginright + tile.Width);
             Offset = tile.Width + 4;
+
+            new UIButton('1', MarginLeft - (Offset * 2) + (tile.Width / 2) - 8, MarginTop);
+            new UIButton('2', MarginLeft - Offset + (tile.Width / 2) - 8, MarginTop);
+            new UIButton('3', MarginLeft + (tile.Width / 2) - 8, MarginTop);
+
+            MarginTop -= (tile.Height - 8);
 
             if (initial != null)
             {

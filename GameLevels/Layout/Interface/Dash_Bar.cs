@@ -15,6 +15,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         {
             MarginTop = Defaults.WindowHeight - (texture.Height + marginbottom);
             MarginLeft = Defaults.WindowWidth - (texture.Width + marginright);
+            new UIButton(')', MarginLeft + texture.Width - 16, MarginTop + texture.Height - 10);
         }
 
         public override void OnGUI()

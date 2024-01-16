@@ -15,8 +15,7 @@ namespace Aventuria.GameLevels
         public override void OnStart()
         {
             BossLevelLayout bosslevel = new BossLevelLayout();
-            //EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
-            EntitySpawner.spawnPlayer();
+            EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
             EntitySpawner.spawnNecromacer(bosslevel);
         }
 

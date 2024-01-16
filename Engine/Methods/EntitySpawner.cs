@@ -41,8 +41,7 @@ namespace Aventuria.Engine.Methods
 
         public static void spawnNecromacer(LevelBuilder level)
         {
-            necromancer = new Necromancer(0, 0);
-            randomPosition(necromancer, level);
+            necromancer = new Necromancer(160, 400);
         }
 
         public static void spawnScryingEye(LevelBuilder level)

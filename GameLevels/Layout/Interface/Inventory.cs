@@ -66,15 +66,15 @@ namespace Aventuria.GameLevels.Layout.Interface
         {
             if (Raylib.IsKeyDown(KeyboardKey.KEY_ONE))
             {
-                useItem(0);
+                useItem(1);
             }
             if (Raylib.IsKeyDown(KeyboardKey.KEY_TWO))
             {
-                useItem(1);
+                useItem(2);
             }
             if (Raylib.IsKeyDown(KeyboardKey.KEY_THREE))
             {
-                useItem(2);
+                useItem(3);
             }
 
             if (!EntitySpawner.player.hasKey)

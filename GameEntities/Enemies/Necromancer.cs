@@ -15,7 +15,7 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(42, 56);
+            Hitbox.Set(16, 16);
             MaxHP = 1000;
             CurrentHP = MaxHP;
             AttackCD = 120;
@@ -39,12 +39,10 @@ namespace Aventuria.GameEntities.Enemies
 
             if (ultCD <= 0)
             {
-                new NecromancerAlly(X, Y);
-                new NecromancerAlly(X + 16, Y);
-                new NecromancerAlly(X + 16, Y - 16);
-                new NecromancerAlly(X - 16, Y + 16);
-                new NecromancerAlly(X - 16, Y);
-                new NecromancerAlly(X - 16, Y - 16);
+                for(int i = 0; i < 6; i++)
+                {
+                    new NecromancerAlly(X, Y);
+                }
                 ultCD = initialUltCD;
             }
             else if (AttackCD <= 0)

@@ -9,17 +9,16 @@
 
   <ItemGroup>
     <Compile Remove="Saved\**" />
+    <Compile Remove="SaveFiles\**" />
     <EmbeddedResource Remove="Saved\**" />
+    <EmbeddedResource Remove="SaveFiles\**" />
     <None Remove="Saved\**" />
+    <None Remove="SaveFiles\**" />
   </ItemGroup>
 
   <ItemGroup>
 	  <PackageReference Include="raylib" Version="4.5.0" />
 	  <PackageReference Include="Raylib-cs" Version="5.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="SaveFiles\" />
   </ItemGroup>
 
   <ItemGroup>

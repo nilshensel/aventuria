@@ -2,6 +2,7 @@
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,6 +40,9 @@ namespace Aventuria.Engine.SaveSystem
 
         public int[] destroyableObsticleHPs;
 
+        // Inventory
+        public string[] inventoryItems = new string[3];
+
 		public GameData()
         {
             currentLevel = Defaults.DefaultLevel.ToString();
@@ -61,6 +65,31 @@ namespace Aventuria.Engine.SaveSystem
             for (int i = 0; i < EntitySpawner.currentLevelDestroyableObsticles.Length; i++)
             {
                 destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
+			}
+
+            Items.Items[] items = EntitySpawner.Inventory.GetItems();
+            for (int i = 0; i < 3; i++)
+            {
+				if (items[i] is HealthPack)
+                {
+                    inventoryItems[i] = "HealthPack";
+				}
+				else if (items[i] is Key)
+				{
+					inventoryItems[i] = "Key";
+				}
+				else if (items[i] is PowerUpHealth)
+				{
+					inventoryItems[i] = "PowerUpHealth";
+				}
+				else if (items[i] is PowerUpDamage)
+				{
+					inventoryItems[i] = "PowerUpDamage";
+				}
+				else if (items[i] is PowerUpSpeed)
+				{
+					inventoryItems[i] = "PowerUpSpeed";
+				}
 			}
 
 		}

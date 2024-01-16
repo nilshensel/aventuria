@@ -1,4 +1,5 @@
-﻿using Aventuria.Methods;
+﻿using Aventuria.GameEntities.Players;
+using Aventuria.Methods;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities
 {
-  internal class UltimateProjectile : Projectile
+    internal class UltimateProjectile : Projectile
   {
 	double nr;
 

@@ -21,9 +21,9 @@ namespace Aventuria.Engine.SaveSystem
         public float playerX;
         public float playerY;
         public double playerMovementSpeed;
-        public double playerCurrentHP;
-        public double playerMaxHP;
-        public double playerProjDamage;
+        public int playerCurrentHP;
+        public int playerMaxHP;
+        public int playerProjDamage;
 
 		public int currentAmmo;
         public bool hasKey;

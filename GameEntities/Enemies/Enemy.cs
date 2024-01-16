@@ -1,5 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
 
 
@@ -47,7 +48,7 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-        public virtual void attack(double amount)
+        public virtual void attack(int amount)
         {
             EntitySpawner.player.takeDamage(amount);
         }

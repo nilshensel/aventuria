@@ -2,6 +2,7 @@
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Players;
 using Aventuria.GameLevels;
 using Aventuria.GameLevels.Layout;
 using Aventuria.GameLevels.Layout.Interface;
@@ -27,7 +28,9 @@ namespace Aventuria.Engine.Methods
 
 		public static void spawnPlayer()
         {
-            player = new Player(32, 32);
+            //player = new Player(32, 32);
+            //player = new Shotgunner(32, 32);
+            player = new Wizard(32, 32);
         }
 
         public static void spawnGoblinBomb(LevelBuilder level)

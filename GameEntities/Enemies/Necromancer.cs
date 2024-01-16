@@ -28,7 +28,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if(Speed == 0)
+            if (Speed == 0)
             {
                 Texture = TextureManager.Get("necromancer_idle");
             }
@@ -39,8 +39,12 @@ namespace Aventuria.GameEntities.Enemies
 
             if (ultCD <= 0)
             {
+                new NecromancerAlly(X, Y);
                 new NecromancerAlly(X + 16, Y);
+                new NecromancerAlly(X + 16, Y - 16);
+                new NecromancerAlly(X - 16, Y + 16);
                 new NecromancerAlly(X - 16, Y);
+                new NecromancerAlly(X - 16, Y - 16);
                 ultCD = initialUltCD;
             }
             else if (AttackCD <= 0)

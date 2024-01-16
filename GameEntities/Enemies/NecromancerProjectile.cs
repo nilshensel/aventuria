@@ -31,7 +31,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (time < lifetime)
+            if (time < lifetime && Program.layerList[Depth].Contains(EntitySpawner.necromancer))
             {
                 if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
                 {

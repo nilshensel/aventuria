@@ -1,4 +1,5 @@
 ﻿using Aventuria.Collision;
+using Aventuria.Engine.Methods;
 using Aventuria.Engine.SaveSystem;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
@@ -119,6 +120,12 @@ namespace Aventuria.GameEntities.Players
                 currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
                 healUp = false;
             }
+        }
+
+        public override void OnDestroy()
+        {
+            EntitySpawner.Inventory.clearInventory();
+            base.OnDestroy();
         }
     }
 }

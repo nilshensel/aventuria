@@ -16,7 +16,7 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Barrel : DestroyableObsticle
     {
-        private Random random;
+		private ManagedTexture paticleTexture = TextureManager.LoadMTexture("barrel_particles", @"Objects\FX\barrelParticles.png", new Vector2(8, 8), 8);
 
         public Barrel(float x, float y) : base()
         {
@@ -30,10 +30,30 @@ namespace Aventuria.GameEntities.Obsticle
             TextureManager.LoadMTexture("Barrel", @"Objects\props\Barrel.png", new Vector2(0, 0), 3);
             Texture = TextureManager.Get("Barrel");
 			TextureSpeed = 0;
-            random = new Random();
         }
         public override void takeDamage(double amount)
         {
+			//particles
+			for(int i=0; i<Program.GameRandom.Next(1,3); i++) {
+
+				FXParticle particle = new FXParticle(
+					X + Texture.Width / 2,
+					Y + Texture.Height / 2,
+					paticleTexture,
+					0,
+					Program.GameRandom.Next(360),
+					Program.GameRandom.Next(1,3) * 0.75
+				);
+
+				particle.Depth = Depth+1;
+
+				particle.Friction = 0.05;
+				particle.BounceOffSolid = true;
+				
+				particle.TextureFrame = Program.GameRandom.Next(paticleTexture.FrameCount);
+				particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
+			}
+
             CurrentHP -= amount;
             if (CurrentHP <= 100 && CurrentHP > 50)
             {
@@ -52,7 +72,7 @@ namespace Aventuria.GameEntities.Obsticle
                 SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
                 soundManager.PlaySound(0.05f);
                 Destroy();
-                int itemType = random.Next(0, 10);
+                int itemType = Program.GameRandom.Next(0, 10);
 
                 switch (itemType)
                 {
@@ -64,7 +84,7 @@ namespace Aventuria.GameEntities.Obsticle
                 }
             }
         }
-    }
+	}
 }
 
 

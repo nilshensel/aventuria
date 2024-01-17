@@ -25,7 +25,9 @@ namespace Aventuria.GameEntities.Enemies
             Speed = 3;
             Direction = direction;
 
-            Texture = TextureManager.LoadMTexture("necromancer_projectile", @"Objects\enemies\necromancer\necromancer_projectile.png", new Vector2(8,8));
+            movingTexture = TextureManager.LoadMTexture("necromancer_projectile", @"Objects\enemies\necromancer\necromancer_projectile.png", new Vector2(8,8));
+			idleTexture = movingTexture;
+			hurtTexture = movingTexture;
 
 			Hitbox.Set(10, 10, new Vector2(5,5));
         }

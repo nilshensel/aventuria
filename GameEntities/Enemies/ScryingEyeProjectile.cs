@@ -17,7 +17,7 @@ namespace Aventuria.GameEntities.Enemies
             X = x;
             Y = y;
 
-            Speed = 4;
+            Speed = 3;
             Direction = direction;
 
             Texture = TextureManager.LoadMTexture("projectile_red", @"Objects\projectiles\projectile_red.png", new Vector2(8,8));

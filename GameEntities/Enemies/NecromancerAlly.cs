@@ -1,7 +1,9 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
+using System.Data.Common;
 using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
@@ -13,14 +15,20 @@ namespace Aventuria.GameEntities.Enemies
 
         public NecromancerAlly(float x, float y) : base()
         {
-            X = x;
-            Y = y;
+            do
+            {
+                X = x +(float)Raylib.GetRandomValue(-32, 32);
+                Y = y + (float)Raylib.GetRandomValue(-32, 32);
+            }
+            while (Method.EntityCollisionPlace(this, this.X, this.Y, typeof(CollisionObsticle)) != null
+                || Method.EntityCollisionPlace(this, this.X, this.Y, typeof(Enemy)) != null);
+
             Hitbox.Set(16, 16);
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 120;
             initialAttackCD = AttackCD;
-            moveCD = 30;
+            moveCD = 60;
             TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(0, 0), 4);
             TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(0, 0), 4);
         }
@@ -50,7 +58,7 @@ namespace Aventuria.GameEntities.Enemies
                 }
                 else
                 {
-                    move(2, Method.PointDirection(Position, EntitySpawner.player.Position), EntitySpawner.necromancer);
+                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position), EntitySpawner.necromancer);
                     AttackCD--;
                 }
             }

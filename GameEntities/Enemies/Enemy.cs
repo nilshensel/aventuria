@@ -2,6 +2,7 @@
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
+using System.Numerics;
 
 
 namespace Aventuria.GameEntities.Enemies
@@ -34,10 +35,10 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction, Enemy exception = null)
         {
-            float lookahead = (float)Method.LengthDirectionX(speed, direction);
-            if ((Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(CollisionObsticle)) == null
-                && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(Enemy)) == null)
-                || ( exception != null && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, exception.GetType()) != null))
+            Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
+            if ((Method.EntityCollisionPlace(this, lookahead, typeof(CollisionObsticle)) == null
+                && Method.EntityCollisionPlace(this, lookahead, typeof(Enemy)) == null)
+                || (exception != null && Method.EntityCollisionPlace(this, lookahead, exception.GetType()) != null))
             {
                 Speed = speed;
                 Direction = direction;

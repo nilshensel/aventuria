@@ -23,6 +23,14 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
+            if (Speed == 0)
+            {
+                Texture = TextureManager.Get("gobbomb_idle");
+            }
+            else
+            {
+                Texture = TextureManager.Get("gobbomb_run");
+            }
 
             if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
@@ -32,16 +40,9 @@ namespace Aventuria.GameEntities.Enemies
             else
             {
                 move(4, Method.PointDirection(Position, EntitySpawner.player.Position));
-                if (Speed == 0)
-                {
-                    Texture = TextureManager.Get("gobbomb_idle");
-                }
-                else
-                {
-                    Texture = TextureManager.Get("gobbomb_run");
-                }
             }
         }
+
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);

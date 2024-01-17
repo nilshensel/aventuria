@@ -105,7 +105,7 @@ namespace Aventuria.GameEntities.Players
 
             double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-            new WizardProj(X, Y, projectileDirection, projSpeed); // fix projectile position
+            new WizardProj(X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
 
             remainingShotCooldown = shotCooldown;
         }
@@ -122,7 +122,7 @@ namespace Aventuria.GameEntities.Players
             double nr = 3;
             for (double i = -nr; i <= nr; i++)
             {
-                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
+                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
             }
         }
 

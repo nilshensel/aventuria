@@ -12,9 +12,12 @@ namespace Aventuria.GameEntities.Players
 {
     internal class GunnerProj : Projectile
     {
-        public GunnerProj(float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
+        
+
+        public GunnerProj(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg)
         {
 			Hitbox.Set(2, 2);
+            lifeTimer = 20;
 		}
 
         public override void OnDraw() // todo: remove this and add texture

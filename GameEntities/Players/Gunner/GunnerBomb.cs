@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-	internal class GunnerUltProj : Projectile
+	internal class GunnerBomb : Projectile
 	{
 		static Random Random = new Random();
 		double initialDirection;
 
-		public GunnerUltProj(float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed) 
+		public GunnerBomb(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg) 
 		{
 			Hitbox.Set(8, 8);
 			initialDirection = Direction;
@@ -40,7 +40,7 @@ namespace Aventuria.GameEntities.Players
 
 			for (int i = -4; i < 4; i++)
 			{
-				new GunnerProj(X, Y, 40 * i, 5); // todo: increase dmg of these
+				new GunnerProj(X, Y, 40 * i, 5, 100); // 360 / 9 = 40
 			}
 		}
 	}

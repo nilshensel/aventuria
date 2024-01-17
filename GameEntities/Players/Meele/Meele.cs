@@ -96,19 +96,6 @@ namespace Aventuria.GameEntities.Players
             }
         }
 
-        public override void ShootProjectile()
-        {
-            currentAmmo--;
-
-            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
-
-            new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
-
-            remainingShotCooldown = shotCooldown;
-        }
-
         public override void Ultimate()
         {
             ultimateUp = false;
@@ -121,7 +108,7 @@ namespace Aventuria.GameEntities.Players
             double nr = 3;
             for (double i = -nr; i <= nr; i++)
             {
-                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
+                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
             }
         }
 

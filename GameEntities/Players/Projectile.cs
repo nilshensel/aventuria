@@ -13,19 +13,25 @@ namespace Aventuria.GameEntities.Players
     internal class Projectile : Entity
     {
         protected int lifeTimer = 200;
-        public Projectile(float X, float Y, double Direction, double Speed)
+
+		protected int projDmg;
+		public int ProjDmg { get => projDmg; }
+
+
+		public Projectile(float X, float Y, double Direction, double Speed, int projDmg)
         {
             this.X = X;
             this.Y = Y;
             this.Direction = Direction;
             this.Speed = Speed;
+            this.projDmg = projDmg;
 
             //Hitbox.Set(4, 4); 
 
             // set hitbox, texture, sound in derived projectile classes
         }
 
-        public override void OnLogic()
+		public override void OnLogic()
         {
             // destroy projectile on collision with a wall entity
             if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null

@@ -49,7 +49,7 @@ namespace Aventuria.GameEntities.Players
         public ManagedTexture UIHealthTexture;
         public ManagedTexture UIAmmoTexture;
 
-        public Player(float X = 100, float Y = 100, int width = 8, int height = 8,
+        public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
                   double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
                   int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
                   int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
@@ -126,7 +126,7 @@ namespace Aventuria.GameEntities.Players
 
             double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-            new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
+            new Projectile(X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
 
             remainingShotCooldown = shotCooldown;
         }
@@ -143,7 +143,7 @@ namespace Aventuria.GameEntities.Players
             double nr = 3;
             for (double i = -nr; i <= nr; i++)
             {
-                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
+                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
             }
         }
 

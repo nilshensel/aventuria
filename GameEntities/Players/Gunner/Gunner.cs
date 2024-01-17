@@ -12,238 +12,243 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-    internal class Gunner : Player
-    {
-        public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
-                  double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 15, double projSpeed = 5,
-                  int shotCooldown = 30, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 50,
-                  int currentAmmo = 15, int maxAmmo = 30, int projDamage = 30, int ultCD = 300)
-        {
-            Depth--;
+	internal class Gunner : Player
+	{
+		public int ultDmg;
+		public int bulletsPerShot;
 
-            Hitbox.Set(width, height, new Vector2(4, 4));
+		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
+				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
+				  int shotCooldown = 30, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
+				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 25, int ultCD = 500, int ultDmg = 300, int bulletsPerShot = 5)
+		{
+			Depth--;
 
-            IsPersistent = true;
+			Hitbox.Set(width, height, new Vector2(4, 4));
 
-            this.X = X;
-            this.Y = Y;
-            this.movementSpeed = movementSpeed;
-            this.dashSpeed = dashSpeed;
-            this.dashDuration = dashDuration;
-            this.projSpeed = projSpeed;
-            this.shotCooldown = shotCooldown;
-            this.dashCooldown = dashCooldown;
-            this.currentHP = currentHP;
-            this.maxHP = maxHP;
-            this.dashSpeed = dashSpeed;
-            this.projDamage = projDamage;
-            this.ultCD = ultCD;
+			IsPersistent = true;
 
-            this.currentAmmo = currentAmmo;
-            this.maxAmmo = maxAmmo;
-            this.healAmount = healAmount;
+			this.X = X;
+			this.Y = Y;
+			this.movementSpeed = movementSpeed;
+			this.dashSpeed = dashSpeed;
+			this.dashDuration = dashDuration;
+			this.projSpeed = projSpeed;
+			this.shotCooldown = shotCooldown;
+			this.dashCooldown = dashCooldown;
+			this.currentHP = currentHP;
+			this.maxHP = maxHP;
+			this.dashSpeed = dashSpeed;
+			this.projDamage = projDamage;
+			this.ultCD = ultCD;
+			this.ultDmg = ultDmg;
+			this.bulletsPerShot = bulletsPerShot;
 
-            View.followEntity = this;
+			this.currentAmmo = currentAmmo;
+			this.maxAmmo = maxAmmo;
+			this.healAmount = healAmount;
 
-            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
-            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
-            Texture = TextureManager.Get("wizard_idle");
+			View.followEntity = this;
 
-            //prepare sprite for projectiles
-            TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
+			TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
+			TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
+			Texture = TextureManager.Get("wizard_idle");
 
-
-            //get ui sprites
-            UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
-            UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
-        }
-
-        public override void ShootProjectile()
-        {
-            currentAmmo -= 5;
-
-            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+			//prepare sprite for projectiles
+			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
 
 
-            double nr = 2; 
-            for (double i = -nr; i <= nr; i++)
-            {
-                new GunnerProj(X, Y, projectileDirection + i * 4, projSpeed); // fix projectile position
-            }
+			//get ui sprites
+			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
+			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
+		}
 
-            remainingShotCooldown = shotCooldown;
-        }
+		public override void ShootProjectile()
+		{
+			currentAmmo -= bulletsPerShot;
 
-        public override void Dash()
-        {
-            if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/dash.wav");
-                soundManager.PlaySound(0.1f);
+			Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
-                remainingDashCooldown = dashCooldown;
-                dashing = true;
-            }
-        }
+			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-        public override void Ultimate()
-        {
-            ultimateUp = false;
-            remainingUltCooldown = ultCD;
 
-            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
+			int nr = bulletsPerShot / 2;
+			for (int i = -nr; i <= nr; i++)
+			{
+				new GunnerProj(X, Y, projectileDirection + i * 5, projSpeed, projDamage);
+			}
 
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+			remainingShotCooldown = shotCooldown;
+		}
 
-            new GunnerUltProj(X,Y,projectileDirection, 2);
-        }
+		public override void Dash()
+		{
+			if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
+			{
+				SoundManager soundManager = new SoundManager("/Sounds/dash.wav");
+				soundManager.PlaySound(0.1f);
 
-        public override void OnLogic()
-        {
-            if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
+				remainingDashCooldown = dashCooldown;
+				dashing = true;
+			}
+		}
 
-            if (remainingShotCooldown > 0) remainingShotCooldown--;
-            if (remainingDashCooldown > 0) remainingDashCooldown--;
-            if (remainingUltCooldown > 0) remainingUltCooldown--;
-            else ultimateUp = true;
+		public override void Ultimate()
+		{
+			ultimateUp = false;
+			remainingUltCooldown = ultCD;
 
-            if (healUp)
-            {
-                Heal();
-            }
+			Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
-            if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
-            {
-                ShootProjectile();
-            }
+			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
-            {
-                Ultimate();
-            }
+			new GunnerBomb(X, Y, projectileDirection, 2, ultDmg);
+		}
 
-            if (recharging)
-            {
-                Speed = 0;
+		public override void OnLogic()
+		{
+			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
-                //SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
-                //soundManager.PlaySound(0.1f);
+			if (remainingShotCooldown > 0) remainingShotCooldown--;
+			if (remainingDashCooldown > 0) remainingDashCooldown--;
+			if (remainingUltCooldown > 0) remainingUltCooldown--;
+			else ultimateUp = true;
 
-                if (currentAmmo >= maxAmmo)
-                {
-                    recharging = false;
-                    currentAmmo = maxAmmo;
-                }
-                else
-                {
-                    currentAmmo += 5;
-                }
-            }
+			if (healUp)
+			{
+				Heal();
+			}
 
-            else if (dashing)
-            {
-                dashDurationCounter++;
-                Speed = dashSpeed;
+			if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
+			{
+				ShootProjectile();
+			}
 
-                // end dash on  end of duration or collision with wall
-                if (dashDurationCounter >= dashDuration
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
-                //|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
-                {
-                    // continue dash if it ends with the player in a hole obsticle
-                    dashing = false;
-                    Speed = 0;
-                    dashDurationCounter = 0;
+			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
+			{
+				Ultimate();
+			}
 
-                    if (Method.EntityCollisionPlace(this, X, Y, typeof(HoleObsticle)) != null)
-                    {
-                        dashing = true;
-                        Speed = dashSpeed;
-                    }
-                    else
-                    {
-                        recharging = true;
-                    }
-                }
+			if (recharging)
+			{
+				Speed = 0;
 
-                Texture = TextureManager.Get("wizard_move");
-                TextureSpeed = 0.05f;
-            }
-            else
-            {
-                int moveDirectionX = (int)Raylib.IsKeyDown(KeyboardKey.KEY_D) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_A);
-                int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
+				//SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
+				//soundManager.PlaySound(0.1f);
 
-                Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
-                double newDirection = Method.PointDirection(Vector2.Zero, moveDirection);
+				if (currentAmmo >= maxAmmo)
+				{
+					recharging = false;
+					currentAmmo = maxAmmo;
+				}
+				else
+				{
+					currentAmmo += 5;
+				}
+			}
 
-                if (moveDirection != Vector2.Zero)
-                {
-                    Speed = movementSpeed;
-                    Direction = Method.PointDirection(Vector2.Zero, moveDirection);
+			else if (dashing)
+			{
+				dashDurationCounter++;
+				Speed = dashSpeed;
 
-                    if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null)
-                    {
-                        if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(CollisionObsticle)) == null)
-                        { // only coliding on y-axis
-                            Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
+				// end dash on  end of duration or collision with wall
+				if (dashDurationCounter >= dashDuration
+				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
+				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
+				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
+				//|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
+				{
+					// continue dash if it ends with the player in a hole obsticle
+					dashing = false;
+					Speed = 0;
+					dashDurationCounter = 0;
 
-                            Texture = TextureManager.Get("wizard_move");
-                            TextureSpeed = 0.05f;
-                        }
-                        else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
-                        {
-                            Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
+					if (Method.EntityCollisionPlace(this, X, Y, typeof(HoleObsticle)) != null)
+					{
+						dashing = true;
+						Speed = dashSpeed;
+					}
+					else
+					{
+						recharging = true;
+					}
+				}
 
-                            Texture = TextureManager.Get("wizard_move");
-                            TextureSpeed = 0.05f;
-                        }
-                        else
-                        { // stop movement on collision
-                            Speed = 0;
-                            Direction = 0;
+				Texture = TextureManager.Get("wizard_move");
+				TextureSpeed = 0.05f;
+			}
+			else
+			{
+				int moveDirectionX = (int)Raylib.IsKeyDown(KeyboardKey.KEY_D) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_A);
+				int moveDirectionY = (int)Raylib.IsKeyDown(KeyboardKey.KEY_S) - (int)Raylib.IsKeyDown(KeyboardKey.KEY_W);
 
-                            Texture = TextureManager.Get("wizard_idle");
-                            TextureSpeed = 0.05f;
-                        }
-                    }
-                    else
-                    {
-                        Speed = movementSpeed;
-                        Direction = newDirection;
+				Vector2 moveDirection = new(moveDirectionX, moveDirectionY);
+				double newDirection = Method.PointDirection(Vector2.Zero, moveDirection);
 
-                        Texture = TextureManager.Get("wizard_move");
-                        TextureSpeed = 0.05f;
+				if (moveDirection != Vector2.Zero)
+				{
+					Speed = movementSpeed;
+					Direction = Method.PointDirection(Vector2.Zero, moveDirection);
 
-                        if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
-                        {
-                            Dash();
-                        }
-                        else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
-                        {
-                            recharging = true;
-                        }
-                    }
-                }
-                else // player idle
-                {
-                    Direction = 0;
-                    Speed = 0;
+					if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null)
+					{
+						if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(CollisionObsticle)) == null)
+						{ // only coliding on y-axis
+							Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
 
-                    if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
-                    {
+							Texture = TextureManager.Get("wizard_move");
+							TextureSpeed = 0.05f;
+						}
+						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
+						{
+							Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
 
-                        recharging = true;
-                    }
+							Texture = TextureManager.Get("wizard_move");
+							TextureSpeed = 0.05f;
+						}
+						else
+						{ // stop movement on collision
+							Speed = 0;
+							Direction = 0;
 
-                    Texture = TextureManager.Get("wizard_idle");
-                    TextureSpeed = 0.05f;
-                }
-            }
-        }
-    }
+							Texture = TextureManager.Get("wizard_idle");
+							TextureSpeed = 0.05f;
+						}
+					}
+					else
+					{
+						Speed = movementSpeed;
+						Direction = newDirection;
+
+						Texture = TextureManager.Get("wizard_move");
+						TextureSpeed = 0.05f;
+
+						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
+						{
+							Dash();
+						}
+						else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+						{
+							recharging = true;
+						}
+					}
+				}
+				else // player idle
+				{
+					Direction = 0;
+					Speed = 0;
+
+					if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+					{
+
+						recharging = true;
+					}
+
+					Texture = TextureManager.Get("wizard_idle");
+					TextureSpeed = 0.05f;
+				}
+			}
+		}
+	}
 }

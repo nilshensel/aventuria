@@ -11,7 +11,7 @@ namespace Aventuria.GameEntities.Players
 {
 	internal class WizardProj : Projectile
 	{
-		public WizardProj(float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
+		public WizardProj(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg)
 		{
 			Hitbox.Set(4, 4); 
 

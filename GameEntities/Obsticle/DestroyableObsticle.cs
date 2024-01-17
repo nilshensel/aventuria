@@ -39,11 +39,11 @@ namespace Aventuria.GameEntities.Obsticle
         {
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
-            foreach (Projectile p in projectiles)
-            {
-                p.Destroy();
-                this.takeDamage(EntitySpawner.player.projDamage);
-            }
-        }
+			foreach (Projectile p in projectiles)
+			{
+				p.Destroy();
+				this.takeDamage(p.ProjDmg);
+			}
+		}
     }
 }

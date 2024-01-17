@@ -13,7 +13,7 @@ namespace Aventuria.GameEntities.Players
     {
         double nr;
 
-        public WizardUltProj(double nr, float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
+        public WizardUltProj(double nr, float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg)
         {
             this.nr = nr;
             lifeTimer = 60;

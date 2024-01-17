@@ -73,7 +73,7 @@ namespace Aventuria.GameEntities.Enemies
 			foreach (Projectile p in projectiles)
             {
                 p.Destroy();
-                this.takeDamage(EntitySpawner.player.projDamage);
+                this.takeDamage(p.ProjDmg);
             }
         }
     }

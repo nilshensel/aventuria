@@ -1,6 +1,7 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Enemies;
+using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -34,6 +35,8 @@ namespace Aventuria.GameEntities.Obsticle
             textureMap[(int)y,(int) x] = 5;
         }
 
+
+        
         public override void takeDamage(double amount)
         {
             CurrentHP -= amount;
@@ -60,8 +63,26 @@ namespace Aventuria.GameEntities.Obsticle
                 Destroy();
                 levelBuilder.GenerateSecretRoom((int)Y / 16, (int)X / 16);
             }
-        }
-    }
+		}
+
+		public override void EndLogic()
+		{
+			List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
+
+			foreach (Projectile p in projectiles)
+			{
+				if (p is not Sword)
+				{
+					p.Destroy();
+				}
+			}
+
+            if (projectiles.Count > 0)
+            {
+				this.takeDamage(50);
+			}
+		}
+	}
 }
     
 

@@ -1,8 +1,12 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
 using Aventuria.GameLevels.Layout;
+using Aventuria.GameLevels.Layout.Interface;
+using Aventuria.Items;
+using Aventuria.TextureManagement;
 using Raylib_cs;
 using System;
 using System.Collections.Generic;
@@ -11,55 +15,51 @@ using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
 using System.Threading.Tasks;
+using Aventuria.GameEntities.Players;
 
 namespace Aventuria.Engine.SaveSystem
 {
-    public static class SaveLoadSystem
-    {
-        static string saveFilesDir = "..\\..\\..\\SaveFiles\\";
+	public static class SaveLoadSystem
+	{
+		static string saveFilePath = "..\\..\\..\\savefile.bin";
 
 		public static void DeleteSaveFile()
 		{
-			File.Delete(saveFilesDir + "testing" + ".bin");
+			File.Delete(saveFilePath);
 		}
 
-        public static void SaveFile()
-        {
-            BinaryFormatter formatter = new BinaryFormatter();
+		public static void SaveFile()
+		{
+			BinaryFormatter formatter = new BinaryFormatter();
 
-			// Save files using time:
-            //string fileName = DateTime.Now.ToString("dd-M-yyyy-HH-mm-ss");
-            //string path = saveFilesDir+fileName+".bin";
+			FileStream stream = new FileStream(saveFilePath, FileMode.Create);
 
-            string path = saveFilesDir+"testing"+".bin"; // this file will be overwritten each time
+			GameData gameData = new GameData();
 
-            FileStream stream = new FileStream(path, FileMode.Create);
+			formatter.Serialize(stream, gameData);
 
-            GameData gameData = new GameData();
+			stream.Close();
+		}
 
-            formatter.Serialize(stream, gameData);
+		public static void LoadFile()
+		{
 
-            stream.Close();
-        }
+			if (File.Exists(saveFilePath))
+			{
+				BinaryFormatter formatter = new BinaryFormatter();
 
-		public static void LoadFile(string path= "..\\..\\..\\SaveFiles\\testing.bin")
-        {
-            if (File.Exists(path))
-            {
-                BinaryFormatter formatter = new BinaryFormatter();
+				FileStream stream = new FileStream(saveFilePath, FileMode.Open);
 
-                FileStream stream = new FileStream(path, FileMode.Open);
+				GameData gameData = formatter.Deserialize(stream) as GameData;
 
-                GameData gameData = formatter.Deserialize(stream) as GameData;
+				stream.Close();
 
-                stream.Close();
-
-                LoadGameData(gameData);
-            }
-        }
+				LoadGameData(gameData);
+			}
+		}
 
 		public static void LoadGameData(GameData gd)
-        {
+		{
 			// Set to saved level
 			if (gd.currentLevel == "Level1")
 			{
@@ -79,32 +79,91 @@ namespace Aventuria.Engine.SaveSystem
 				Level.Load(Defaults.DefaultLevel);
 			}
 
-
-
 			EntitySpawner.player.PlacePlayer(gd.playerX, gd.playerY);
-
 
 			// set player properties to saved states
 			EntitySpawner.player.currentHP = gd.playerCurrentHP;
+			EntitySpawner.player.maxHP = gd.playerMaxHP;
 			EntitySpawner.player.currentAmmo = gd.currentAmmo;
-            EntitySpawner.player.hasKey = gd.hasKey;
+			EntitySpawner.player.hasKey = gd.hasKey;
 			EntitySpawner.player.ultimateUp = gd.ultimateUp;
 			EntitySpawner.player.remainingUltCooldown = gd.remaningUltCooldown;
 			EntitySpawner.player.healUp = gd.healUp;
+			EntitySpawner.player.movementSpeed = gd.playerMovementSpeed;
+			EntitySpawner.player.attackDmg = gd.playerProjDamage;
 
 			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++)
 			{
 				if (EntitySpawner.currentLevelDestroyableObsticles?[i] != null)
 				{
 					DestroyableObsticle obs = EntitySpawner.currentLevelDestroyableObsticles[i];
+					double dmgTaken = obs.MaxHP - gd.destroyableObsticleHPs[i];
 
-					EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(obs.MaxHP - gd.destroyableObsticleHPs[i]);
-					// todo: fix items dropping again after loading gamefile
+					if (dmgTaken >= obs.MaxHP && obs is not SecretDoor) // if barrel is dead destroy its entity
+					{
+						obs.Destroy();
+					}
+					else
+					{
+						EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(dmgTaken);
+					}
 				}
 			}
 
-			// todo load enemies
-		}
 
+			//if (gd.chestLooted && gd.currentLevel != "BossLevel") // chest only on level 1 and 2 
+			//{
+			//	EntitySpawner.currentLevelChest.isOpen = true;
+			//	EntitySpawner.currentLevelChest.itemSpawned = true;
+
+			//	EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
+			//}
+
+			//EntitySpawner.Inventory.ClearInventory();
+
+			//for (int i = 0; i < 3; i++)
+			//{
+			//	if (gd.inventoryItems[i] == "HealthPack")
+			//	{
+			//		HealthPack tempItem = new HealthPack(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+
+			//	}
+			//	else if (gd.inventoryItems[i] == "Key")
+			//	{
+			//		Key tempItem = new Key(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//	else if (gd.inventoryItems[i] == "PowerUpDamage")
+			//	{
+			//		PowerUpDamage tempItem = new PowerUpDamage(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//	else if (gd.inventoryItems[i] == "PowerUpHealth")
+			//	{
+			//		PowerUpHealth tempItem = new PowerUpHealth(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//	else if (gd.inventoryItems[i] == "PowerUpSpeed")
+			//	{
+			//		PowerUpSpeed tempItem = new PowerUpSpeed(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//}
+
+			//if (EntitySpawner.player.hasKey) // all enemies are already dead 
+			//{
+			//	List<Entity> enemies = Entity.GetAll(typeof(Enemy));
+			//	foreach (Enemy e in enemies)
+			//	{
+			//		e.Destroy();
+			//	}
+			//}
+		}
 	}
 }

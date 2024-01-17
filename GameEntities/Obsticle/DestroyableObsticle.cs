@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
 using System;
 using System.Collections.Generic;
@@ -38,11 +39,14 @@ namespace Aventuria.GameEntities.Obsticle
         {
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
-            foreach (Projectile p in projectiles)
-            {
-                p.Destroy();
-                this.takeDamage(EntitySpawner.player.projDamage);
-            }
-        }
+			foreach (Projectile p in projectiles)
+			{
+				if (p is not Sword)
+				{
+					p.Destroy();
+				}
+				this.takeDamage(p.ProjDmg);
+			}
+		}
     }
 }

@@ -18,7 +18,7 @@ namespace Aventuria.GameEntities.Players
         {
 			Hitbox.Set(2, 2);
             lifeTimer = 20;
-		}
+        }
 
         public override void OnDraw() // todo: remove this and add texture
         {

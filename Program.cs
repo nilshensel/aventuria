@@ -62,7 +62,6 @@ namespace Aventuria
 						foreach(Entity e in copyList) { e.BeginGUI(); }
 						foreach(Entity e in copyList) { e.OnGUI(); }
 						foreach(Entity e in copyList) { e.EndGUI(); }
-						
 					Raylib.EndMode2D();
 
 				Raylib.EndDrawing();

@@ -55,9 +55,7 @@ namespace Aventuria.GameEntities
         {
 
             Depth--;
-
-            Hitbox.Set(width, height, new Vector2(4, 4));
-
+			
             IsPersistent = true;
 
             this.X = X;
@@ -80,9 +78,11 @@ namespace Aventuria.GameEntities
 
             View.followEntity = this;
 
-            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
-            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
+            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 9), 2);
+            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 9), 2);
             Texture = TextureManager.Get("wizard_idle");
+
+			Hitbox.Set(12, 14, new Vector2(6, 8));
         }
 
         public void takeDamage(double amount)
@@ -128,14 +128,16 @@ namespace Aventuria.GameEntities
 
             Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+            Entity proj = new Projectile(
+				X,
+				Y,
+				Method.PointDirection(Position, mousePos), 
+				projSpeed
+			);
 
-            Entity proj = new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
 			proj.Texture = ProjectileTexture;
 
             remainingShotCooldown = shotCooldown;
-
-            //View.SetScreenshake(2, 4);
         }
 
         private void Ultimate()

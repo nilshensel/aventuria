@@ -16,12 +16,12 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
+
             Speed = 4;
             Direction = direction;
 
-            TextureManager.LoadMTexture("eye_projectile", @"Objects\enemies\eye\eye_projectile.png");
-            Texture = TextureManager.Get("eye_projectile");
+            Texture = TextureManager.LoadMTexture("projectile_red", @"Objects\projectiles\projectile_red.png", new Vector2(8,8));
+			Hitbox.Set(8, 8, new Vector2(4, 4));
         }
 
         public override void OnLogic()

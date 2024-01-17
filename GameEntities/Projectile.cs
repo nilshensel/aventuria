@@ -13,17 +13,20 @@ namespace Aventuria.GameEntities
     internal class Projectile : Entity
     {
         protected int lifeTimer = 600;
-        public Projectile(float X, float Y, double Direction, double Speed)
-        {
-            Hitbox.Set(4, 4);
 
-			Texture = TextureManager.Get("projectile_purple");
-            SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
+        public Projectile(float x, float y, double direction, double speed, ManagedTexture ?texture = null)
+        {
+			Texture = texture ?? TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1);
+            
+			Hitbox.Set(8, 8, new Vector2(4,4));
+
+			SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
             soundManager.PlaySound(0.1f);
-            this.X = X;
-            this.Y = Y;
-            this.Direction = Direction;
-            this.Speed = Speed;
+
+            X = x;
+            Y = y;
+            Direction = direction;
+            Speed = speed;
         }
 
         public override void OnLogic()

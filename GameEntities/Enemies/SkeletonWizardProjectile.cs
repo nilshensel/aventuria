@@ -16,9 +16,10 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 50;
             CurrentHP = MaxHP;
 
-            TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\enemies\skeletonguy\evilSkeletonGuy_skull.png");
-            Texture = TextureManager.Get("evilSkeletonGuy_skull");
-        }
+            Texture = TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\projectiles\skeletonWizardProjectile.png", new Vector2(8,8), 3);
+			
+			Hitbox.Set(10, 10, new Vector2(5,5));
+		}
 
         public override void OnLogic()
         {

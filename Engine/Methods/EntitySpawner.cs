@@ -22,6 +22,8 @@ namespace Aventuria.Engine.Methods
 
 		public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
 
+		private static int cellWidth = 16;
+
 		public static void spawnPlayer()
         {
             player = new Player(32, 32);
@@ -69,8 +71,8 @@ namespace Aventuria.Engine.Methods
             {
                 row = Raylib.GetRandomValue(1, layout.Rows - 1);
                 column = Raylib.GetRandomValue(1, layout.Columns - 1);
-                entity.X = 16 * row;
-                entity.Y = 16 * column;
+                entity.X = 16 * row + cellWidth / 2;
+                entity.Y = 16 * column + cellWidth / 2;
             }
             while (layout.textureMap[column, row] < 5 || layout.textureMap[column, row] > 9
                 || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(CollisionObsticle)) != null);

@@ -11,30 +11,25 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int MoveCD = 0;
         private int DashDuration = 30;
+
         public GoblinSword(float x, float y) : base()
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 180;
 
-            TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(0, 0), 6);
+            idleTexture = TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(7, 7), 2);
+            movingTexture = TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(7, 7), 6);
 
+			Hitbox.Set(14, 12, new Vector2(7, 6));
         }
 
         public override void OnLogic()
         {
-            if (Speed == 0)
-            {
-                Texture = TextureManager.Get("gobsword_idle");
-            }
-            else
-            {
-                Texture = TextureManager.Get("gobsword_run");
-            }
+            if(Speed == 0) Texture = idleTexture;
+			else Texture = movingTexture;
 
             if(MoveCD <= 0)
             {

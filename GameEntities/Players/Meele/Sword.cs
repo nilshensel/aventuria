@@ -25,16 +25,22 @@ namespace Aventuria.GameEntities.Players
 
 		public Sword(float X, float Y, double direction, double speed, int attackDmg) : base(X, Y, direction, speed, 0)
 		{
+			Depth--;
 			IsPersistent = true;
 			this.attackDmg = attackDmg;
-			Hitbox.Set(4, 4, new(7, 2));
 			this.lifeTimer = 1; // Lifetimer is used for sword distance while attacking
 
+			Hitbox.Set(5, 5, new(7, 2));
+
+			//prepare sprite for baton
+			TextureManager.LoadMTexture("baton", @"Objects\baton.png", new(10, 18));
+			Texture = TextureManager.Get("baton");
 		}
 
 		public override void OnDraw() // todo: remove this and add texture
 		{
-			Hitbox.Draw();
+			base.OnDraw();
+			//Hitbox.Draw();
 		}
 
 		public override void OnLogic()
@@ -54,6 +60,9 @@ namespace Aventuria.GameEntities.Players
 				X = EntitySpawner.player.X + (float)horizontalSpeed * lifeTimer;
 				Y = EntitySpawner.player.Y + (float)verticalSpeed * lifeTimer;
 
+				DrawRotation = swordDirection-lifeTimer*10;
+
+
 				if (lifeTimer == hitDuration - 1) // let sword deal damage for one frame then end attack
 				{
 					projDmg = attackDmg;
@@ -64,6 +73,8 @@ namespace Aventuria.GameEntities.Players
 			}
 			else
 			{
+				DrawRotation = swordDirection;
+
 				double horizontalSpeed = Method.LengthDirectionX(10, swordDirection);
 				double verticalSpeed = Method.LengthDirectionY(10, swordDirection);
 

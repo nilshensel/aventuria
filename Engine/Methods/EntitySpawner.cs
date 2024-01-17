@@ -40,7 +40,7 @@ namespace Aventuria.Engine.Methods
                     player = new Gunner(32, 32);
                     break;
                 case(2):
-                    player = new Meele(32, 32);
+                    player = new Melee(32, 32);
                     break;
                 default:
                 break;

@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
@@ -68,6 +69,12 @@ namespace Aventuria.GameEntities.Enemies
             {
                 moveCD--;
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Damage.wav");
+            soundManager.PlaySound(0.05f);
         }
     }
 }

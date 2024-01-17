@@ -85,7 +85,10 @@ namespace Aventuria.GameEntities.Enemies
                 {
                     p.Destroy();
                 }
-                this.takeDamage(p.ProjDmg);
+                if (currentHP > 0)
+                {
+                    this.takeDamage(p.ProjDmg);
+                }
             }
         }
     }

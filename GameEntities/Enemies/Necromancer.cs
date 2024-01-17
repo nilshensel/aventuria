@@ -1,42 +1,61 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Methods;
-using Raylib_cs;
+using Aventuria.TextureManagement;
+using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
 {
     internal class Necromancer : Enemy
     {
+        private int ultCD;
+        private int initialUltCD;
+        private int initialAttackCD;
+
         public Necromancer(float x, float y) : base()
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
-            Speed = 2;
-            MaxHP = 500;
+            Hitbox.Set(16, 16);
+            MaxHP = 1000;
             CurrentHP = MaxHP;
             AttackCD = 120;
-        }
-
-        private int CDCounter = 0;
-
-        public override void OnDraw()
-        {
-            Raylib.DrawRectangle((int)X, (int)Y, (int)Hitbox.Width, (int)Hitbox.Height, Color.RED);
+            initialAttackCD = AttackCD;
+            ultCD = 900;
+            initialUltCD = ultCD;
+            TextureManager.LoadMTexture("necromancer_idle", @"Objects\enemies\necromancer\necromancer_idle.png", new Vector2(0, 0), 4);
+            TextureManager.LoadMTexture("necromancer_move", @"Objects\enemies\necromancer\necromancer_move.png", new Vector2(0, 0), 4);
         }
 
         public override void OnLogic()
         {
-            if (CDCounter >= AttackCD && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+            if (Speed == 0)
             {
-                attack(40);
-                CDCounter = 0;
+                Texture = TextureManager.Get("necromancer_idle");
             }
             else
             {
-                move(2, Method.PointDirection(Position, EntitySpawner.player.Position));
-                CDCounter++;
+                Texture = TextureManager.Get("necromancer_move");
+            }
+
+            if (ultCD <= 0)
+            {
+                for(int i = 0; i < 6; i++)
+                {
+                    new NecromancerAlly(X, Y);
+                }
+                ultCD = initialUltCD;
+            }
+            else if (AttackCD <= 0)
+            {
+                new NecromancerProjectile(X, Y, Method.PointDirection(Position, EntitySpawner.player.Position));
+                AttackCD = initialAttackCD;
+            }
+            else
+            {
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position));
+                AttackCD--;
+                ultCD--;
             }
         }
-
     }
 }

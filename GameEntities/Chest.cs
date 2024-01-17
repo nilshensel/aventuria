@@ -1,5 +1,7 @@
 ﻿using Aventuria;
 using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Items;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -8,11 +10,10 @@ using System.Numerics;
 internal class Chest : Entity
 {
 
-    private bool isOpen; // Add a variable to track chest state
-    private bool itemSpawned;
+    public bool isOpen; // Add a variable to track chest state
+    public bool itemSpawned;
 
-
-    public Chest(float X, float Y)
+	public Chest(float X, float Y)
     {
         this.X = 16 * X;
         this.Y = 16 * Y;
@@ -21,9 +22,10 @@ internal class Chest : Entity
         Texture = TextureManager.Get("chestOpen");
         isOpen = false; // Initialize as closed
         itemSpawned = false;
+        new ESymbole(this.X,this.Y, this, 20f);
     }
 
-    public override void OnLogic()
+	public override void OnLogic()
     {
         if (isOpen && TextureFrame >= 3.9)
         {
@@ -37,14 +39,16 @@ internal class Chest : Entity
         }
         if (!isOpen && EntitySpawner.player != null)
         {
-            float interactionRange = 30.0f;
+            float interactionRange = 20.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
-
-            if (distance <= interactionRange && Raylib.IsKeyDown(KeyboardKey.KEY_E))
+            if (distance <= interactionRange && Raylib.IsKeyDown(KeyboardKey.KEY_E) && isOpen == false)
             {
+                SoundManager soundManager = new SoundManager("/Sounds/chest_open.wav");
+                soundManager.PlaySound(0.1f);
                 TextureSpeed = 0.08f;
-                isOpen = true; // Change the state to open when player is in range
+                isOpen = true;
             }
+            
         }
     }
 

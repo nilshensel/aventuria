@@ -1,26 +1,28 @@
-﻿using Aventuria.GameEntities.Enemies;
+﻿using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
-using Raylib_cs;
-using System.Numerics;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace Aventuria.GameEntities
+namespace Aventuria.GameEntities.Players
 {
-    internal class Projectile : Entity
+    internal class GunnerProj : Projectile
     {
-        protected int lifeTimer = 600;
-        public Projectile(float X, float Y, double Direction, double Speed)
+        
+
+        public GunnerProj(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg)
         {
-            Hitbox.Set(4, 4);
+			Hitbox.Set(2, 2);
+            lifeTimer = 20;
+		}
 
-			Texture = TextureManager.Get("projectile_blue");
-
-            // todo: fix x, y
-            this.X = X;
-            this.Y = Y;
-            this.Direction = Direction;
-            this.Speed = Speed;
+        public override void OnDraw() // todo: remove this and add texture
+        {
+            Hitbox.Draw();
         }
 
         public override void OnLogic()
@@ -35,6 +37,5 @@ namespace Aventuria.GameEntities
             if (lifeTimer > 0) lifeTimer--;
             else Destroy();
         }
-
     }
 }

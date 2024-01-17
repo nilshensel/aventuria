@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -21,6 +22,7 @@ namespace Aventuria.GameEntities.Enemies
 
             TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(0, 0), 6);
+
         }
 
         public override void OnLogic()
@@ -53,6 +55,8 @@ namespace Aventuria.GameEntities.Enemies
                     if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
                     {
                         attack(20);
+                        SoundManager soundManager = new SoundManager("/Sounds/stab_1.wav");
+                        soundManager.PlaySound(0.05f);
                         DashDuration = 6;
                         DashDuration = 6;
                         AttackCD = 120;
@@ -70,6 +74,12 @@ namespace Aventuria.GameEntities.Enemies
                 Speed = 0;
                 MoveCD--;
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Goblin_Damage.wav");
+            soundManager.PlaySound(0.05f);
         }
     }
 }

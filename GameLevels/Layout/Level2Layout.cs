@@ -47,7 +47,7 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(7, 8, 12, 22);
-            new Chest(28, 15);
+			new Chest(28, 15);
             new SavePoint(24, 11);
             new Barrel(23, 17);
             new Barrel(24, 17);

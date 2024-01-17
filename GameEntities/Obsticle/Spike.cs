@@ -14,7 +14,7 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Spike : Entity
     {
-        private int lifeTimer = 5;
+        private int lifeTimer = 30;
         public Spike(float x, float y) : base()
         {
             X = x * 16;
@@ -36,11 +36,11 @@ namespace Aventuria.GameEntities.Obsticle
                 else
                 {
                     attack(4);
-                    lifeTimer = 10;
+                    lifeTimer = 30;
                 }
             }
         }
-        public void attack(double amount)
+        public void attack(int amount)
         {
             EntitySpawner.player.takeDamage(amount);
         }

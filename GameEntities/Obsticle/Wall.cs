@@ -23,10 +23,5 @@ namespace Aventuria.GameEntities.Obsticle
 
             Hitbox.Set(width, height);
         }
-
-        public override void OnDraw()
-        {
-            //Hitbox.Draw();
-        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Raylib_cs;
 using System;
 using System.Numerics;
@@ -70,7 +71,6 @@ namespace Aventuria.Items
                 else
                 {
                     EntitySpawner.Inventory.addItem(this);
-                    Destroy();
                 }
 
             }

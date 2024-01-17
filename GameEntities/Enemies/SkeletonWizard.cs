@@ -23,7 +23,8 @@ namespace Aventuria.GameEntities.Enemies
 
             idleTexture = TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(13, 12), 4);
             movingTexture = TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(15, 12), 2);
-			
+			hurtTexture = TextureManager.LoadMTexture("evilSkeletonGuy_hurt", @"Objects\enemies\skeletonguy\evilSkeletonGuy_hurt.png", new Vector2(13, 12), 2);
+
 			Hitbox.Set(16, 22, new Vector2(8, 11));
 		}
 
@@ -37,10 +38,6 @@ namespace Aventuria.GameEntities.Enemies
             else
             {
                 move(3, -Method.PointDirection(Position, EntitySpawner.player.Position));
-               
-				if(Speed == 0) Texture = idleTexture;
-				else Texture = movingTexture;
-
                 CDCounter++;
             }
         }

@@ -17,7 +17,6 @@ namespace Aventuria.GameEntities.Players
 		protected int projDmg;
 		public int ProjDmg { get => projDmg; }
 
-
 		public Projectile(float X, float Y, double Direction, double Speed, int projDmg)
         {
             this.X = X;
@@ -26,7 +25,7 @@ namespace Aventuria.GameEntities.Players
             this.Speed = Speed;
             this.projDmg = projDmg;
 
-            //Hitbox.Set(4, 4); 
+            //Hitbox.Set(4, 4);
 
             // set hitbox, texture, sound in derived projectile classes
         }
@@ -44,5 +43,13 @@ namespace Aventuria.GameEntities.Players
             else Destroy();
         }
 
+		public override void OnDestroy() {
+			Entity particle = new FXParticle(
+				X,
+				Y,
+				TextureManager.LoadMTexture("projectile_pop", @"Objects\FX\projectilePop.png", new Vector2(8,8), 2),
+				0.4f
+			);
+		}
 	}
 }

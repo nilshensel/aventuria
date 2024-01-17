@@ -11,6 +11,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         private int MarginTop;
         private int MarginLeft;
         private int Offset;
+        private UIButton rButton;
         private ManagedTexture icons = TextureManager.LoadMTexture("icons", @"Objects\UI\icons.png", new Vector2(0, 0), 3);
         private ManagedTexture edge = TextureManager.LoadMTexture("bar_edge", @"Objects\UI\bar_edge.png", new Vector2(0, 0), 2);
         private ManagedTexture color = TextureManager.LoadMTexture("bar_color", @"Objects\UI\bar_color.png", new Vector2(0, 0), 4);
@@ -21,36 +22,37 @@ namespace Aventuria.GameLevels.Layout.Interface
             Type = type;
             MarginTop = margintop;
             MarginLeft = marginleft;
-            if(type == "Ammo")
+            if (Type == "Ammo")
             {
-                new UIButton('r', 114, 48);
+                rButton = new UIButton('r', -16, MarginTop);
             }
         }
 
         public override void OnGUI()
         {
-            double maxhp = EntitySpawner.player.maxHP;
-            double currenthp = EntitySpawner.player.currentHP;
-            double maxammo = EntitySpawner.player.maxAmmo;
-            double currentammo = EntitySpawner.player.currentAmmo;
+            int maxhp = EntitySpawner.player.maxHP;
+            int currenthp = EntitySpawner.player.currentHP;
+            int maxammo = EntitySpawner.player.maxAmmo;
+            int currentammo = EntitySpawner.player.currentAmmo;
 
             if (Type == "Health")
             {
                 TextureManager.DrawMTexture(icons, 0, MarginLeft, MarginTop);
                 TextureManager.DrawMTexture(edge, 0, MarginLeft + 20, MarginTop);
-                TextureManager.DrawMTexture(edge, 1, MarginLeft + (int)maxhp + 24, MarginTop);
+                TextureManager.DrawMTexture(edge, 1, MarginLeft + maxhp + 24, MarginTop);
                 fillHealthBar(currenthp, maxhp);
             }
             if (Type == "Ammo")
             {
                 TextureManager.DrawMTexture(icons, 1, MarginLeft, MarginTop);
                 TextureManager.DrawMTexture(edge, 0, MarginLeft + 20, MarginTop);
-                TextureManager.DrawMTexture(edge, 1, MarginLeft + (int)maxammo + 24, MarginTop);
+                TextureManager.DrawMTexture(edge, 1, MarginLeft + maxammo + 24, MarginTop);
+                rButton.SetPositon(MarginLeft + EntitySpawner.player.maxAmmo + 32, MarginTop);
                 fillAmmoBar(currentammo, maxammo);
             }
         }
 
-        public void fillHealthBar(double current, double max)
+        public void fillHealthBar(int current, int max)
         {
             for (int i = 0; i <= max; i++)
             {
@@ -78,7 +80,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             }
         }
 
-        public void fillAmmoBar(double current, double max)
+        public void fillAmmoBar(int current, int max)
         {
             for (int i = 0; i <= max; i++)
             {

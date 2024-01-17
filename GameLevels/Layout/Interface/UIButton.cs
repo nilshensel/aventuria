@@ -63,6 +63,12 @@ namespace Aventuria.GameLevels.Layout.Interface
             }
         }
 
+        public void SetPositon(int X, int Y)
+        {
+            MarginLeft = X;
+            MarginTop = Y;
+        }
+
         public void Toggle(bool status)
         {
             Show = status;

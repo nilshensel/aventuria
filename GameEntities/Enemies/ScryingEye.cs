@@ -21,9 +21,12 @@ namespace Aventuria.GameEntities.Enemies
             AttackCD = 60;
             initialAttackCD = AttackCD;
 
-            TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("eye_wake", @"Objects\enemies\eye\eye_wake.png", new Vector2(0, 0), 4);
-            TextureManager.LoadMTexture("eye_open", @"Objects\enemies\eye\eye_open.png", new Vector2(0, 0), 1);
+            TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(8, 8), 2);
+            TextureManager.LoadMTexture("eye_wake", @"Objects\enemies\eye\eye_wake.png", new Vector2(8, 8), 4);
+            TextureManager.LoadMTexture("eye_open", @"Objects\enemies\eye\eye_open.png", new Vector2(8, 8), 1);
+
+			Hitbox.Set(14, 14, new Vector2(7,7));
+			Hitbox.Enabled = false;
         }
 
         public override void OnLogic()
@@ -52,7 +55,7 @@ namespace Aventuria.GameEntities.Enemies
                 if (Method.PointDistance(this.Position, EntitySpawner.player.Position) <= 80)
                 {
                     Texture = TextureManager.Get("eye_wake");
-                    Hitbox.Set(16, 16);
+                    Hitbox.Enabled = true;
                     active = true;
                 }
             }

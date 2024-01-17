@@ -27,11 +27,13 @@ namespace Aventuria.Engine.Methods
 
 		public static Chest currentLevelChest;
 
+		private static int cellWidth = 16;
+
 		public static void spawnPlayer()
         {
             //player = new Player(32, 32);
             //player = new Wizard(32, 32);
-            player = new Gunner(32, 32);
+			player = new Gunner(32, 32);
             //player = new Meele(32, 32);
         }
 
@@ -56,10 +58,14 @@ namespace Aventuria.Engine.Methods
         {
             ScryingEyePillar pillar = new ScryingEyePillar(0, 0);
             scryingEye = new ScryingEye(0, 0);
+
             float prevHitboxHeight = pillar.Hitbox.Height;
+			Vector2 prevHitboxOffset = pillar.Hitbox.Offset;
+
             pillar.Hitbox.Set(pillar.Hitbox.Width, pillar.Hitbox.Height + 6, new Vector2(0, 10));
             randomPosition(pillar, level);
-            pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight + 6, new Vector2(0, 0));
+            pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight, prevHitboxOffset);
+
             scryingEye.Position = pillar.Position - new Vector2(0, 10);
         }
 
@@ -80,8 +86,8 @@ namespace Aventuria.Engine.Methods
             {
                 row = Raylib.GetRandomValue(1, layout.Rows - 1);
                 column = Raylib.GetRandomValue(1, layout.Columns - 1);
-                entity.X = 16 * row;
-                entity.Y = 16 * column;
+                entity.X = 16 * row + cellWidth / 2;
+                entity.Y = 16 * column + cellWidth / 2;
             }
             while (layout.textureMap[column, row] < 5 || layout.textureMap[column, row] > 9
                 || Method.EntityCollisionPlace(entity, entity.X, entity.Y, typeof(CollisionObsticle)) != null

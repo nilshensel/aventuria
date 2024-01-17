@@ -2,6 +2,7 @@
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using System.Numerics;
 
 
@@ -12,6 +13,9 @@ namespace Aventuria.GameEntities.Enemies
         private double maxHP;
         private double currentHP;
         private int attackCD;
+
+		protected ManagedTexture idleTexture;
+		protected ManagedTexture movingTexture;
 
         public double MaxHP
         {
@@ -47,6 +51,10 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Speed = 0;
             }
+
+
+			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
+			if(facingDirection != 0) XScale = facingDirection;
         }
 
         public virtual void attack(int amount)

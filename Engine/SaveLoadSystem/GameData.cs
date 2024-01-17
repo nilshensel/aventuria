@@ -58,7 +58,7 @@ namespace Aventuria.Engine.SaveSystem
             playerMovementSpeed = EntitySpawner.player.movementSpeed;
 			playerProjDamage = EntitySpawner.player.attackDmg;
 
-			chestLooted = EntitySpawner.currentLevelChest.isOpen;
+			//chestLooted = EntitySpawner.currentLevelChest.isOpen;
 
 			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];
 
@@ -67,30 +67,30 @@ namespace Aventuria.Engine.SaveSystem
                 destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
 			}
 
-            Items.Items[] items = EntitySpawner.Inventory.GetItems();
-            for (int i = 0; i < 3; i++)
-            {
-				if (items[i] is HealthPack)
-                {
-                    inventoryItems[i] = "HealthPack";
-				}
-				else if (items[i] is Key)
-				{
-					inventoryItems[i] = "Key";
-				}
-				else if (items[i] is PowerUpHealth)
-				{
-					inventoryItems[i] = "PowerUpHealth";
-				}
-				else if (items[i] is PowerUpDamage)
-				{
-					inventoryItems[i] = "PowerUpDamage";
-				}
-				else if (items[i] is PowerUpSpeed)
-				{
-					inventoryItems[i] = "PowerUpSpeed";
-				}
-			}
+   //         Items.Items[] items = EntitySpawner.Inventory.GetItems();
+   //         for (int i = 0; i < 3; i++)
+   //         {
+			//	if (items[i] is HealthPack)
+   //             {
+   //                 inventoryItems[i] = "HealthPack";
+			//	}
+			//	else if (items[i] is Key)
+			//	{
+			//		inventoryItems[i] = "Key";
+			//	}
+			//	else if (items[i] is PowerUpHealth)
+			//	{
+			//		inventoryItems[i] = "PowerUpHealth";
+			//	}
+			//	else if (items[i] is PowerUpDamage)
+			//	{
+			//		inventoryItems[i] = "PowerUpDamage";
+			//	}
+			//	else if (items[i] is PowerUpSpeed)
+			//	{
+			//		inventoryItems[i] = "PowerUpSpeed";
+			//	}
+			//}
 
 		}
     }

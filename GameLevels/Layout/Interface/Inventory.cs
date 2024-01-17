@@ -131,22 +131,5 @@ namespace Aventuria.GameLevels.Layout.Interface
                 inventoryItem[slot] = null;
             }
         }
-
-		public Items.Items[] GetItems()
-		{
-			return inventoryItem;
-		}
-
-		public void ClearInventory()
-		{
-			for (int i = 0; i < inventoryItem.Length; i++)
-			{
-				if (inventoryItem[i] != null)
-				{
-					inventoryItem[i].Destroy();
-					inventoryItem[i] = null;
-				}
-			}
-		}
 	}
 }

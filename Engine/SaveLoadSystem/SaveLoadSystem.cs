@@ -111,59 +111,59 @@ namespace Aventuria.Engine.SaveSystem
 			}
 
 
-			if (gd.chestLooted && gd.currentLevel != "BossLevel") // chest only on level 1 and 2 
-			{
-				EntitySpawner.currentLevelChest.isOpen = true;
-				EntitySpawner.currentLevelChest.itemSpawned = true;
+			//if (gd.chestLooted && gd.currentLevel != "BossLevel") // chest only on level 1 and 2 
+			//{
+			//	EntitySpawner.currentLevelChest.isOpen = true;
+			//	EntitySpawner.currentLevelChest.itemSpawned = true;
 
-				EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
-			}
+			//	EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
+			//}
 
-			EntitySpawner.Inventory.ClearInventory();
+			//EntitySpawner.Inventory.ClearInventory();
 
-			for (int i = 0; i < 3; i++)
-			{
-				if (gd.inventoryItems[i] == "HealthPack")
-				{
-					HealthPack tempItem = new HealthPack(0, 0);
-					EntitySpawner.Inventory.addItem(tempItem);
-					tempItem.Destroy();
+			//for (int i = 0; i < 3; i++)
+			//{
+			//	if (gd.inventoryItems[i] == "HealthPack")
+			//	{
+			//		HealthPack tempItem = new HealthPack(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
 
-				}
-				else if (gd.inventoryItems[i] == "Key")
-				{
-					Key tempItem = new Key(0, 0);
-					EntitySpawner.Inventory.addItem(tempItem);
-					tempItem.Destroy();
-				}
-				else if (gd.inventoryItems[i] == "PowerUpDamage")
-				{
-					PowerUpDamage tempItem = new PowerUpDamage(0, 0);
-					EntitySpawner.Inventory.addItem(tempItem);
-					tempItem.Destroy();
-				}
-				else if (gd.inventoryItems[i] == "PowerUpHealth")
-				{
-					PowerUpHealth tempItem = new PowerUpHealth(0, 0);
-					EntitySpawner.Inventory.addItem(tempItem);
-					tempItem.Destroy();
-				}
-				else if (gd.inventoryItems[i] == "PowerUpSpeed")
-				{
-					PowerUpSpeed tempItem = new PowerUpSpeed(0, 0);
-					EntitySpawner.Inventory.addItem(tempItem);
-					tempItem.Destroy();
-				}
-			}
+			//	}
+			//	else if (gd.inventoryItems[i] == "Key")
+			//	{
+			//		Key tempItem = new Key(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//	else if (gd.inventoryItems[i] == "PowerUpDamage")
+			//	{
+			//		PowerUpDamage tempItem = new PowerUpDamage(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//	else if (gd.inventoryItems[i] == "PowerUpHealth")
+			//	{
+			//		PowerUpHealth tempItem = new PowerUpHealth(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//	else if (gd.inventoryItems[i] == "PowerUpSpeed")
+			//	{
+			//		PowerUpSpeed tempItem = new PowerUpSpeed(0, 0);
+			//		EntitySpawner.Inventory.addItem(tempItem);
+			//		tempItem.Destroy();
+			//	}
+			//}
 
-			if (EntitySpawner.player.hasKey) // all enemies are already dead 
-			{
-				List<Entity> enemies = Entity.GetAll(typeof(Enemy));
-				foreach (Enemy e in enemies)
-				{
-					e.Destroy();
-				}
-			}
+			//if (EntitySpawner.player.hasKey) // all enemies are already dead 
+			//{
+			//	List<Entity> enemies = Entity.GetAll(typeof(Enemy));
+			//	foreach (Enemy e in enemies)
+			//	{
+			//		e.Destroy();
+			//	}
+			//}
 		}
 	}
 }

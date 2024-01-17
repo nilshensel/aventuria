@@ -25,7 +25,7 @@ namespace Aventuria.GameEntities.Players
 		public Meele(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2, int dashSpeed = 5, int dashDuration = 15, double projSpeed = 5,
 				  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 300, int maxHP = 200, int healAmount = 50,
-				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200, 
+				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
 				  int attackDmg = 50, int invulnerabilityDuration = 60)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
@@ -63,9 +63,15 @@ namespace Aventuria.GameEntities.Players
 			}
 		}
 
+		public override void OnDestroy()
+		{
+			sword.Destroy();
+			base.OnDestroy();
+		}
+
 		public override void OnLogic()
 		{
-            if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
+			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
 			if (remainingInvulnerabilityCounter > 0) remainingInvulnerabilityCounter--;
 			if (remainingShotCooldown > 0) remainingShotCooldown--;

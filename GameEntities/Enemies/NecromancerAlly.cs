@@ -15,23 +15,25 @@ namespace Aventuria.GameEntities.Enemies
 
         public NecromancerAlly(float x, float y) : base()
         {
-            do
+            MaxHP = 150;
+            CurrentHP = MaxHP;
+            AttackCD = 120;
+            initialAttackCD = AttackCD;
+            moveCD = 60;
+
+            idleTexture = TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(8, 8), 4);
+            movingTexture = TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(8, 8), 4);
+			
+			Hitbox.Set(10, 14, new Vector2(5, 7));
+
+			do
             {
                 X = x +(float)Raylib.GetRandomValue(-32, 32);
                 Y = y + (float)Raylib.GetRandomValue(-32, 32);
             }
             while (Method.EntityCollisionPlace(this, this.X, this.Y, typeof(CollisionObsticle)) != null
                 || Method.EntityCollisionPlace(this, this.X, this.Y, typeof(Enemy)) != null);
-
-            Hitbox.Set(16, 16);
-            MaxHP = 150;
-            CurrentHP = MaxHP;
-            AttackCD = 120;
-            initialAttackCD = AttackCD;
-            moveCD = 60;
-            TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(0, 0), 4);
-            TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(0, 0), 4);
-        }
+		}
 
         public override void OnLogic()
         {

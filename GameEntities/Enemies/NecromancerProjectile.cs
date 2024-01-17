@@ -14,6 +14,8 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class NecromancerProjectile : Enemy
     {
+        private ManagedTexture particleTexture = TextureManager.LoadMTexture("necromancerSmoke", @"Objects\FX\necromancerSmoke.png", new Vector2(8, 8), 5);
+        private int particleTimer = 20;
         private int lifetime = 300;
         private int time = 0;
 
@@ -21,16 +23,34 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
+			
             Speed = 3;
             Direction = direction;
 
-            TextureManager.LoadMTexture("necromancer_projectile", @"Objects\enemies\necromancer\necromancer_projectile.png");
-            Texture = TextureManager.Get("necromancer_projectile");
+            Texture = TextureManager.LoadMTexture("necromancerProjectile", @"Objects\projectiles\necromancerProjectile.png", new Vector2(8,8), 3);
+
+			Hitbox.Set(10, 10, new Vector2(5,5));
         }
 
         public override void OnLogic()
         {
+            if (particleTimer > 0) particleTimer--;
+            else
+            {
+                Entity particle = new FXParticle(
+                    X + Program.GameRandom.Next(-3, 4),
+                    Y + Program.GameRandom.Next(-3, 4),
+                    particleTexture,
+                    0.3f,
+                    90,
+                    0.5
+                );
+
+                particle.Depth += 1;
+                particle.TextureFrame = Program.GameRandom.Next(0, 2);
+
+                particleTimer = Program.GameRandom.Next(20, 40);
+            }
             if (time < lifetime && Program.layerList[Depth].Contains(EntitySpawner.necromancer))
             {
                 if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))

@@ -21,28 +21,23 @@ namespace Aventuria.GameEntities.Enemies
             AttackCD = 120;
             CDCounter = AttackCD;
 
-            TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(0, 0), 4);
-            TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(2, 0), 2);
-        }
+            idleTexture = TextureManager.LoadMTexture("evilSkeletonGuy_idle", @"Objects\enemies\skeletonguy\evilSkeletonGuy_idle.png", new Vector2(13, 12), 4);
+            movingTexture = TextureManager.LoadMTexture("evilSkeletonGuy_move", @"Objects\enemies\skeletonguy\evilSkeletonGuy_move.png", new Vector2(15, 12), 2);
+			hurtTexture = TextureManager.LoadMTexture("evilSkeletonGuy_hurt", @"Objects\enemies\skeletonguy\evilSkeletonGuy_hurt.png", new Vector2(13, 12), 2);
+
+			Hitbox.Set(16, 22, new Vector2(8, 11));
+		}
 
         public override void OnLogic()
         {
             if (CDCounter >= AttackCD && !Program.layerList[Depth].Contains(projectile))
             {
-                projectile = new SkeletonWizardProjectile(X, Y);
+                projectile = new SkeletonWizardProjectile(X, Y - 12);
                 CDCounter = 0;
             }
             else
             {
                 move(3, -Method.PointDirection(Position, EntitySpawner.player.Position));
-                if (Speed == 0)
-                {
-                    Texture = TextureManager.Get("evilSkeletonGuy_idle");
-                }
-                else
-                {
-                    Texture = TextureManager.Get("evilSkeletonGuy_move");
-                }
                 CDCounter++;
             }
         }

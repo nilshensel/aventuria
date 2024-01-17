@@ -21,6 +21,8 @@ namespace Aventuria.GameEntities.Obsticle
 		private bool saved = false;
 		public SavePoint(int X, int Y)
 		{
+			Depth = 9998;
+
 			Hitbox.Set(16, 26);
 			this.X = 16 * X;
 			this.Y = 16 * Y + 10;

@@ -4,6 +4,7 @@ using Aventuria.TextureManagement;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,7 +19,7 @@ namespace Aventuria.GameEntities.Players
             this.nr = nr;
             lifeTimer = 60;
 
-			Texture = TextureManager.Get("projectile_blue");
+			Texture = TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1);
 			//SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
 			//soundManager.PlaySound(0.1f);
 		}

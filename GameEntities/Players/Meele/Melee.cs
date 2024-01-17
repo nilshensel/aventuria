@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-	internal class Meele : Player
+	internal class Melee : Player
 	{
 		// using shotCooldown for meele attack CD
 		// currentAmmo, maxAmmo for sword durability? recharge for ult repair
@@ -22,29 +22,21 @@ namespace Aventuria.GameEntities.Players
 		int invulnerabilityDuration; // player gains invunerability after dashing
 		int remainingInvulnerabilityCounter = 0;
 
-		public Meele(float X = 100, float Y = 100, int width = 8, int height = 8,
+		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
-				  int shotCooldown = 10, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+				  int shotCooldown = 8, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
-				  int attackDmg = 100, int invulnerabilityDuration = 60)
+				  int attackDmg = 80, int invulnerabilityDuration = 60)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
 			sword = new Sword(X, Y, Direction, projSpeed, attackDmg);
+			Depth--; // put player above sword
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures
-			TextureManager.LoadMTexture("wizard_idle", @"Objects\dwarf_idle.png", new Vector2(8, 20), 4);
-			TextureManager.LoadMTexture("wizard_move", @"Objects\dwarf_move.png", new Vector2(8, 20), 4);
-			Texture = TextureManager.Get("wizard_idle");
-
-			//prepare sprite for projectiles
-			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
-
-
-			//get ui sprites
-			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
-			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
+			idleTexture = TextureManager.LoadMTexture("lizard_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
+            movingTexture = TextureManager.LoadMTexture("lizard_run", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
 		}
 
 		public override void takeDamage(int amount)
@@ -69,13 +61,6 @@ namespace Aventuria.GameEntities.Players
 			base.OnDestroy();
 		}
 
-		public override void OnDraw() // todo
-		{
-			//base.OnDraw();
-			//DrawSelf();
-			Hitbox.Draw();
-		}
-
 		public override void OnLogic()
 		{
 			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
@@ -84,8 +69,6 @@ namespace Aventuria.GameEntities.Players
 			{
 				remainingInvulnerabilityCounter--;
 			}
-
-
 
 			if (remainingShotCooldown > 0) remainingShotCooldown--;
 			if (remainingDashCooldown > 0) remainingDashCooldown--;
@@ -108,6 +91,13 @@ namespace Aventuria.GameEntities.Players
 			{
 				ultimateUp = false;
 				remainingUltCooldown = ultCD;
+
+				
+				for (int i = 0; i < 360; i += 60)
+				{
+					new MeleeUltProj(this, i, attackDmg);
+				}
+
 			}
 
 			else if (dashing)
@@ -133,9 +123,6 @@ namespace Aventuria.GameEntities.Players
 						Speed = dashSpeed;
 					}
 				}
-
-				Texture = TextureManager.Get("wizard_move");
-				TextureSpeed = 0.05f;
 			}
 			else
 			{
@@ -156,32 +143,23 @@ namespace Aventuria.GameEntities.Players
 						{ // only coliding on y-axis
 							Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
 
-							Texture = TextureManager.Get("wizard_move");
+							Texture = TextureManager.Get("melee_move");
 							TextureSpeed = 0.05f;
 						}
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{
 							Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
-
-							Texture = TextureManager.Get("wizard_move");
-							TextureSpeed = 0.05f;
 						}
 						else
 						{ // stop movement on collision
 							Speed = 0;
 							Direction = 0;
-
-							Texture = TextureManager.Get("wizard_idle");
-							TextureSpeed = 0.05f;
 						}
 					}
 					else
 					{
 						Speed = movementSpeed;
 						Direction = newDirection;
-
-						Texture = TextureManager.Get("wizard_move");
-						TextureSpeed = 0.05f;
 
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
 						{
@@ -199,9 +177,6 @@ namespace Aventuria.GameEntities.Players
 
 						recharging = true;
 					}
-
-					Texture = TextureManager.Get("wizard_idle");
-					TextureSpeed = 0.05f;
 				}
 			}
 		}

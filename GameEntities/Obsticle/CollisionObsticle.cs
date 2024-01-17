@@ -6,7 +6,5 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Obsticle
 {
-    internal class CollisionObsticle : Entity
-    { 
-    }
+    internal class CollisionObsticle : Entity {}
 }

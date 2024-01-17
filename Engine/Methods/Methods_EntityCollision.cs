@@ -76,7 +76,7 @@ namespace Aventuria.Methods
 		/// <param name="otherType"> the specific type to check for </param>
 		/// <returns> a list of entites found </returns>
 		public static List<Entity> EntityCollisionPlaceList(Entity entity, Vector2 position, Type? otherType) { 
-			if(!entity.Hitbox.Enabled) return null;
+			if(!entity.Hitbox.Enabled) return new List<Entity>();
 
 			Vector2 prevPos = entity.Position;
 			entity.Position = position;

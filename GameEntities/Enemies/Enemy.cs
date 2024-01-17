@@ -1,5 +1,6 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
 using System.Numerics;
 
@@ -48,7 +49,7 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-        public virtual void attack(double amount)
+        public virtual void attack(int amount)
         {
             EntitySpawner.player.takeDamage(amount);
         }
@@ -70,10 +71,13 @@ namespace Aventuria.GameEntities.Enemies
         {
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
-            foreach (Projectile p in projectiles)
+			foreach (Projectile p in projectiles)
             {
-                p.Destroy();
-                this.takeDamage(EntitySpawner.player.projDamage);
+                if (p is not Sword) // todo: make sword undestroyable
+                {
+                    p.Destroy();
+                }
+                this.takeDamage(p.ProjDmg);
             }
         }
     }

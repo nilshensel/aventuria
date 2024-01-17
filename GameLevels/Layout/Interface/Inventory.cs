@@ -131,5 +131,5 @@ namespace Aventuria.GameLevels.Layout.Interface
                 inventoryItem[slot] = null;
             }
         }
-    }
+	}
 }

@@ -3,6 +3,7 @@ using Aventuria.Collision;
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Players;
 using Aventuria.GameLevels;
 using Aventuria.GameLevels.Layout;
 using Aventuria.GameLevels.Layout.Interface;
@@ -21,11 +22,17 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
 
-		public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+        // stored values for save/load
+        public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+
+		public static Chest currentLevelChest;
 
 		public static void spawnPlayer()
         {
-            player = new Player(32, 32);
+            //player = new Player(32, 32);
+            //player = new Wizard(32, 32);
+            player = new Gunner(32, 32);
+            //player = new Meele(32, 32);
         }
 
         public static void spawnGoblinBomb(LevelBuilder level)

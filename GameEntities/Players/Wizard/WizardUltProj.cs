@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Players
             lifeTimer = 60;
 
 			Texture = TextureManager.Get("projectile_blue");
-			SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
+			//SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
 			//soundManager.PlaySound(0.1f);
 		}
 

@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-	internal class GunnerBomb : Projectile
+	internal class GunnerUltBomb : Projectile
 	{
 		static Random Random = new Random();
 		double initialDirection;
 
-		public GunnerBomb(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg) 
+		public GunnerUltBomb(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg) 
 		{
 			Hitbox.Set(8, 8);
 			initialDirection = Direction;

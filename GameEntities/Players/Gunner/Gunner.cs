@@ -14,44 +14,23 @@ namespace Aventuria.GameEntities.Players
 {
 	internal class Gunner : Player
 	{
-		public int ultDmg;
+		public int ultProjDmg;
 		public int bulletsPerShot;
 
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
 				  int shotCooldown = 30, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
-				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 25, int ultCD = 500, int ultDmg = 300, int bulletsPerShot = 5)
+				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 25, int ultCD = 500, 
+				  int ultProjDmg = 300, int bulletsPerShot = 5)
+
+			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
 		{
-			Depth--;
-
-			Hitbox.Set(width, height, new Vector2(4, 4));
-
-			IsPersistent = true;
-
-			this.X = X;
-			this.Y = Y;
-			this.movementSpeed = movementSpeed;
-			this.dashSpeed = dashSpeed;
-			this.dashDuration = dashDuration;
-			this.projSpeed = projSpeed;
-			this.shotCooldown = shotCooldown;
-			this.dashCooldown = dashCooldown;
-			this.currentHP = currentHP;
-			this.maxHP = maxHP;
-			this.dashSpeed = dashSpeed;
-			this.projDamage = projDamage;
-			this.ultCD = ultCD;
-			this.ultDmg = ultDmg;
+			this.ultProjDmg = ultProjDmg;
 			this.bulletsPerShot = bulletsPerShot;
 
-			this.currentAmmo = currentAmmo;
-			this.maxAmmo = maxAmmo;
-			this.healAmount = healAmount;
-
-			View.followEntity = this;
-
-			TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
-			TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
+			// todo : textures
+			TextureManager.LoadMTexture("wizard_idle", @"Objects\dwarf_idle.png", new Vector2(8, 20), 4);
+			TextureManager.LoadMTexture("wizard_move", @"Objects\dwarf_move.png", new Vector2(8, 20), 4);
 			Texture = TextureManager.Get("wizard_idle");
 
 			//prepare sprite for projectiles
@@ -63,7 +42,7 @@ namespace Aventuria.GameEntities.Players
 			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
 		}
 
-		public override void ShootProjectile()
+		public void ShootProjectile()
 		{
 			currentAmmo -= bulletsPerShot;
 
@@ -75,7 +54,7 @@ namespace Aventuria.GameEntities.Players
 			int nr = bulletsPerShot / 2;
 			for (int i = -nr; i <= nr; i++)
 			{
-				new GunnerProj(X, Y, projectileDirection + i * 5, projSpeed, projDamage);
+				new GunnerProj(X, Y, projectileDirection + i * 5, projSpeed, attackDmg);
 			}
 
 			remainingShotCooldown = shotCooldown;
@@ -93,7 +72,7 @@ namespace Aventuria.GameEntities.Players
 			}
 		}
 
-		public override void Ultimate()
+		public void Ultimate()
 		{
 			ultimateUp = false;
 			remainingUltCooldown = ultCD;
@@ -102,7 +81,7 @@ namespace Aventuria.GameEntities.Players
 
 			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-			new GunnerBomb(X, Y, projectileDirection, 2, ultDmg);
+			new GunnerUltBomb(X, Y, projectileDirection, 2, ultProjDmg);
 		}
 
 		public override void OnLogic()

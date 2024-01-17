@@ -41,7 +41,10 @@ namespace Aventuria.GameEntities.Obsticle
 
 			foreach (Projectile p in projectiles)
 			{
-				p.Destroy();
+				if (p is not Sword) // todo: make sword undestroyable
+				{
+					p.Destroy();
+				}
 				this.takeDamage(p.ProjDmg);
 			}
 		}

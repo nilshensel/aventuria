@@ -19,36 +19,11 @@ namespace Aventuria.GameEntities.Players
     {
         public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
           double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
-          int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+          int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
           int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
+
+            : base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
         {
-
-            Depth--;
-
-            Hitbox.Set(width, height, new Vector2(4, 4));
-
-            IsPersistent = true;
-
-            this.X = X;
-            this.Y = Y;
-            this.movementSpeed = movementSpeed;
-            this.dashSpeed = dashSpeed;
-            this.dashDuration = dashDuration;
-            this.projSpeed = projSpeed;
-            this.shotCooldown = shotCooldown;
-            this.dashCooldown = dashCooldown;
-            this.currentHP = currentHP;
-            this.maxHP = maxHP;
-            this.dashSpeed = dashSpeed;
-            this.projDamage = projDamage;
-            this.ultCD = ultCD;
-
-            this.currentAmmo = currentAmmo;
-            this.maxAmmo = maxAmmo;
-            this.healAmount = healAmount;
-
-            View.followEntity = this;
-
             TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
             TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
             Texture = TextureManager.Get("wizard_idle");
@@ -56,48 +31,12 @@ namespace Aventuria.GameEntities.Players
             //prepare sprite for projectiles
             TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
 
-
             //get ui sprites
             UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
             UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
         }
 
-        public void takeDamage(int amount)
-        {
-            currentHP -= amount;
-            if (currentHP <= 0)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
-                soundManager.PlaySound(0.05f);
-                Destroy();
-                SaveLoadSystem.DeleteSaveFile();
-                Level.Load(new DeathScreen());
-            }
-        }
-
-        public override void Dash()
-        {
-            if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/dash.wav");
-                soundManager.PlaySound(0.1f);
-                remainingDashCooldown = dashCooldown;
-                dashing = true;
-            }
-        }
-
-        public override void Heal()
-        {
-            if (currentHP < maxHP)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/heal.wav");
-                soundManager.PlaySound(0.1f);
-                currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
-                healUp = false;
-            }
-        }
-
-        public override void ShootProjectile()
+        public void ShootProjectile()
         {
             currentAmmo--;
 
@@ -105,12 +44,12 @@ namespace Aventuria.GameEntities.Players
 
             double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-            new WizardProj(X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
+            new WizardProj(X, Y, projectileDirection, projSpeed, attackDmg); // fix projectile position
 
             remainingShotCooldown = shotCooldown;
         }
 
-        public override void Ultimate()
+        public void Ultimate()
         {
             ultimateUp = false;
             remainingUltCooldown = ultCD;
@@ -122,7 +61,7 @@ namespace Aventuria.GameEntities.Players
             double nr = 3;
             for (double i = -nr; i <= nr; i++)
             {
-                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed, projDamage); // fix projectile position
+                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed, attackDmg); // fix projectile position
             }
         }
 

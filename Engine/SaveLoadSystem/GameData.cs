@@ -56,7 +56,7 @@ namespace Aventuria.Engine.SaveSystem
 			remaningUltCooldown = EntitySpawner.player.remainingUltCooldown;
             healUp = EntitySpawner.player.healUp;
             playerMovementSpeed = EntitySpawner.player.movementSpeed;
-			playerProjDamage = EntitySpawner.player.projDamage;
+			playerProjDamage = EntitySpawner.player.attackDmg;
 
 			chestLooted = EntitySpawner.currentLevelChest.isOpen;
 

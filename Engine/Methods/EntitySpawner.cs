@@ -30,7 +30,8 @@ namespace Aventuria.Engine.Methods
         {
             //player = new Player(32, 32);
             //player = new Wizard(32, 32);
-            player = new Gunner(32, 32);
+            //player = new Gunner(32, 32);
+            player = new Meele(32, 32);
         }
 
         public static void spawnGoblinBomb(LevelBuilder level)

@@ -90,7 +90,7 @@ namespace Aventuria.Engine.SaveSystem
 			EntitySpawner.player.remainingUltCooldown = gd.remaningUltCooldown;
 			EntitySpawner.player.healUp = gd.healUp;
 			EntitySpawner.player.movementSpeed = gd.playerMovementSpeed;
-			EntitySpawner.player.projDamage = gd.playerProjDamage;
+			EntitySpawner.player.attackDmg = gd.playerProjDamage;
 
 			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++)
 			{

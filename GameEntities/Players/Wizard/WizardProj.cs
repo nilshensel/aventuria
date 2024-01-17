@@ -15,7 +15,7 @@ namespace Aventuria.GameEntities.Players
 		{
 			Hitbox.Set(4, 4); 
 
-			Texture = TextureManager.Get("projectile_blue");
+			Texture = TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1);
 			SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
 			soundManager.PlaySound(0.1f);
 

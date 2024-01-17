@@ -35,13 +35,8 @@ namespace Aventuria.GameEntities.Players
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures
-			TextureManager.LoadMTexture("melee_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
-			TextureManager.LoadMTexture("melee_move", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
-			Texture = TextureManager.Get("melee_idle");
-
-			//get ui sprites
-			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
-			UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
+			idleTexture = TextureManager.LoadMTexture("lizard_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
+            movingTexture = TextureManager.LoadMTexture("lizard_run", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
 		}
 
 		public override void takeDamage(int amount)
@@ -128,9 +123,6 @@ namespace Aventuria.GameEntities.Players
 						Speed = dashSpeed;
 					}
 				}
-
-				Texture = TextureManager.Get("melee_move");
-				TextureSpeed = 0.05f;
 			}
 			else
 			{
@@ -157,26 +149,17 @@ namespace Aventuria.GameEntities.Players
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{
 							Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
-
-							Texture = TextureManager.Get("melee_move");
-							TextureSpeed = 0.05f;
 						}
 						else
 						{ // stop movement on collision
 							Speed = 0;
 							Direction = 0;
-
-							Texture = TextureManager.Get("melee_idle");
-							TextureSpeed = 0.05f;
 						}
 					}
 					else
 					{
 						Speed = movementSpeed;
 						Direction = newDirection;
-
-						Texture = TextureManager.Get("melee_move");
-						TextureSpeed = 0.05f;
 
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
 						{
@@ -194,9 +177,6 @@ namespace Aventuria.GameEntities.Players
 
 						recharging = true;
 					}
-
-					Texture = TextureManager.Get("melee_idle");
-					TextureSpeed = 0.05f;
 				}
 			}
 		}

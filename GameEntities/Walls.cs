@@ -26,6 +26,8 @@ namespace Aventuria.GameEntities
 
 			public Walls(int[,] TextureMap)
 			{
+				Depth = 9999;
+
 				this.textureMap = TextureMap;
 				Rows = textureMap.GetLength(0);
 				Columns = textureMap.GetLength(1);

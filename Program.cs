@@ -12,9 +12,10 @@ namespace Aventuria
 		public static List<Entity> entityList = new List<Entity>();	//entities
 		public static SortedList<int, List<Entity>> layerList = new SortedList<int, List<Entity>>(new LayerComparer());	//layers
 
-		public static Level currentLevel = DefaultLevel; //engine settings have been moved to EngineSettings.cs! set the default level there and do not change anything in this file!
-														 // if there's a setting missing for something that you want changed tell me before changing anything in this file!
+		public static Level currentLevel = DefaultLevel;
 		
+		public static Random GameRandom = new Random();
+
 		public static bool GameShouldClose = false;	//when this is set to 'true' the window will be closed after finishing the current game loop
 		public static void CloseGame() { GameShouldClose = true; }	//method for simplicity
 
@@ -59,11 +60,9 @@ namespace Aventuria
 
 					//gui event
 					Raylib.BeginMode2D(View.GuiCamera);
-						foreach(List<Entity> layer in layerList.Values) {
-							foreach(Entity e in layer) { e.BeginGUI(); }
-							foreach(Entity e in layer) { e.OnGUI(); }
-							foreach(Entity e in layer) { e.EndGUI(); }
-						}
+						foreach(Entity e in copyList) { e.BeginGUI(); }
+						foreach(Entity e in copyList) { e.OnGUI(); }
+						foreach(Entity e in copyList) { e.EndGUI(); }
 					Raylib.EndMode2D();
 
 				Raylib.EndDrawing();

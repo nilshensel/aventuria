@@ -8,6 +8,9 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class SkeletonWizardProjectile : Enemy
     {
+		private ManagedTexture particleTexture = TextureManager.LoadMTexture("evilSkeletonGuy_smoke", @"Objects\FX\skeletonWizardSmoke.png", new Vector2(8,8), 5);
+		private int particleTimer = 20;
+
         public SkeletonWizardProjectile(float x, float y)
         {
             X = x;
@@ -16,12 +19,30 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 50;
             CurrentHP = MaxHP;
 
-            TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\enemies\skeletonguy\evilSkeletonGuy_skull.png");
-            Texture = TextureManager.Get("evilSkeletonGuy_skull");
-        }
+            Texture = TextureManager.LoadMTexture("evilSkeletonGuy_skull", @"Objects\projectiles\skeletonWizardProjectile.png", new Vector2(8,8), 3);
+			
+			Hitbox.Set(10, 10, new Vector2(5,5));
+		}
 
         public override void OnLogic()
         {
+			if(particleTimer > 0) particleTimer--;
+			else {
+				Entity particle = new FXParticle(
+					X + Program.GameRandom.Next(-3, 4),
+					Y + Program.GameRandom.Next(-3, 4),
+					particleTexture,
+					0.1f,
+					90,
+					0.5
+				);
+
+				particle.Depth += 1;
+				particle.TextureFrame = Program.GameRandom.Next(0,2);
+
+				particleTimer = Program.GameRandom.Next(20,40);
+			}
+
             if (!Program.layerList[Depth].Contains(EntitySpawner.skeletonWizard))
             {
                 takeDamage(MaxHP);

@@ -1,4 +1,5 @@
 ﻿using Aventuria.Collision;
+using Aventuria.Engine.Methods;
 using Aventuria.Engine.SaveSystem;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
@@ -45,9 +46,11 @@ namespace Aventuria.GameEntities.Players
         public bool recharging = false;
 
         public Inventory inventory;
+		
+		protected ManagedTexture idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 6), 2);
+		protected ManagedTexture movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
 
-        public ManagedTexture UIHealthTexture;
-        public ManagedTexture UIAmmoTexture;
+		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540, 540), 1);
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
                   double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
@@ -120,5 +123,19 @@ namespace Aventuria.GameEntities.Players
                 healUp = false;
             }
         }
-    }
+
+		public override void EndLogic() {
+			Texture = (Speed > 0) ? movingTexture : idleTexture;
+		}
+
+		public override void OnDestroy()
+        {
+            EntitySpawner.Inventory.clearInventory();
+            base.OnDestroy();
+        }
+
+		public override void EndDraw() {
+			TextureManager.DrawMTexture(darknessTexture, 0, (int)X, (int)Y);
+		}
+	}
 }

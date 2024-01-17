@@ -76,7 +76,7 @@ namespace Aventuria.Engine.Methods
             randomPosition(pillar, level);
             pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight, prevHitboxOffset);
 
-            scryingEye.Position = pillar.Position - new Vector2(0, 10);
+            scryingEye.Position = pillar.Position - new Vector2(0, 6);
         }
 
         public static void spawnSkeletonWizard(LevelBuilder level)

@@ -15,8 +15,8 @@ namespace Aventuria.GameLevels.Layout.Interface
         private int Offset;
         private ManagedTexture tile = TextureManager.LoadMTexture("inventory_slot", @"Objects\UI\inventory_slot.png", new Vector2(0, 0), 2);
         private static Items.Items[] inventoryItem = new Items.Items[4];
-        private static UIButton[] inventoryButton = new UIButton[3];
-        private static bool[] buttonStatus = new bool[3];
+        private static UIButton[] inventoryButton = new UIButton[4];
+        private static bool[] buttonStatus = new bool[4];
 
         public Inventory(int marginright, int marginbottom, Items.Items initial)
         {
@@ -24,9 +24,9 @@ namespace Aventuria.GameLevels.Layout.Interface
             MarginLeft = Defaults.WindowWidth - (marginright + tile.Width);
             Offset = tile.Width + 4;
 
-            inventoryButton[0] = new UIButton('1', MarginLeft - (Offset * 2) + (tile.Width / 2) - 8, MarginTop, buttonStatus[0]);
-            inventoryButton[1] = new UIButton('2', MarginLeft - Offset + (tile.Width / 2) - 8, MarginTop, buttonStatus[0]);
-            inventoryButton[2] = new UIButton('3', MarginLeft + (tile.Width / 2) - 8, MarginTop, buttonStatus[0]);
+            inventoryButton[1] = new UIButton('1', MarginLeft - (Offset * 2) + (tile.Width / 2) - 8, MarginTop, buttonStatus[0]);
+            inventoryButton[2] = new UIButton('2', MarginLeft - Offset + (tile.Width / 2) - 8, MarginTop, buttonStatus[0]);
+            inventoryButton[3] = new UIButton('3', MarginLeft + (tile.Width / 2) - 8, MarginTop, buttonStatus[0]);
 
             MarginTop -= (tile.Height - 8);
 
@@ -49,9 +49,9 @@ namespace Aventuria.GameLevels.Layout.Interface
                 TextureManager.DrawMTexture(tile, 1, MarginLeft - Offset * 3, MarginTop);
             }
 
-            inventoryButton[0].Toggle(buttonStatus[0]);
             inventoryButton[1].Toggle(buttonStatus[1]);
             inventoryButton[2].Toggle(buttonStatus[2]);
+            inventoryButton[3].Toggle(buttonStatus[3]);
 
             for (int i = 0; i < inventoryItem.Length; i++)
             {
@@ -90,6 +90,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             {
                 inventoryItem[0] = toAdd;
                 itemAdded = true;
+                toAdd.Effect();
             }
             else
             {
@@ -99,12 +100,7 @@ namespace Aventuria.GameLevels.Layout.Interface
                     {
                         inventoryItem[i] = toAdd;
                         itemAdded = true;
-
-                        if (Helpers.IsType(ref toAdd, typeof(HealthPack)))
-                        {
-                            buttonStatus[i - 1] = true;
-                        }
-
+                        buttonStatus[i] = true;
                         break;
                     }
                 }
@@ -112,10 +108,6 @@ namespace Aventuria.GameLevels.Layout.Interface
 
             if (itemAdded)
             {
-                if (!Helpers.IsType(ref toAdd, typeof(HealthPack)))
-                {
-                    toAdd.Effect();
-                }
                 toAdd.Destroy();
                 SoundManager soundManager = new SoundManager("/Sounds/Item.wav");
                 soundManager.PlaySound(0.1f);
@@ -124,9 +116,9 @@ namespace Aventuria.GameLevels.Layout.Interface
 
         public void useItem(int slot)
         {
-            if (inventoryItem[slot] != null && Helpers.IsType(ref inventoryItem[slot], typeof(HealthPack)))
+            if (inventoryItem[slot] != null)
             {
-                buttonStatus[slot-1] = false;
+                buttonStatus[slot] = false;
                 inventoryItem[slot].Effect();
                 inventoryItem[slot] = null;
             }
@@ -134,11 +126,11 @@ namespace Aventuria.GameLevels.Layout.Interface
 
         public void clearInventory()
         {
-            for(int i = 0; i < inventoryItem.Length - 1;i++)
+            for (int i = 1; i < inventoryItem.Length; i++)
             {
-                inventoryItem[i+1] = null;
+                inventoryItem[i] = null;
                 buttonStatus[i] = false;
             }
         }
-	}
+    }
 }

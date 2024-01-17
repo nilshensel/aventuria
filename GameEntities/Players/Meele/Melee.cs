@@ -24,7 +24,7 @@ namespace Aventuria.GameEntities.Players
 
 		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
-				  int shotCooldown = 10, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+				  int shotCooldown = 8, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
 				  int attackDmg = 100, int invulnerabilityDuration = 60)
 
@@ -37,10 +37,6 @@ namespace Aventuria.GameEntities.Players
 			TextureManager.LoadMTexture("melee_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
 			TextureManager.LoadMTexture("melee_move", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
 			Texture = TextureManager.Get("melee_idle");
-
-			//prepare sprite for projectiles
-			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
-
 
 			//get ui sprites
 			UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
@@ -67,12 +63,6 @@ namespace Aventuria.GameEntities.Players
 		{
 			sword.Destroy();
 			base.OnDestroy();
-		}
-
-		public override void OnDraw() // todo
-		{
-			base.OnDraw();
-			Hitbox.Draw();
 		}
 
 		public override void OnLogic()

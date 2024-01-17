@@ -29,9 +29,8 @@ namespace Aventuria.GameEntities.Players
 			this.bulletsPerShot = bulletsPerShot;
 
 			// todo : textures
-			TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(7, 12), 4);
-			TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(7, 12), 4);
-			Texture = TextureManager.Get("dwarf_idle");
+			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(7, 12), 4);
+			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(7, 12), 4);
 		}
 
 		public void ShootProjectile()
@@ -145,9 +144,6 @@ namespace Aventuria.GameEntities.Players
 						Speed = dashSpeed;
 					}
 				}
-
-				Texture = TextureManager.Get("dwarf_move");
-				TextureSpeed = 0.05f;
 			}
 			else
 			{
@@ -167,33 +163,21 @@ namespace Aventuria.GameEntities.Players
 						if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(CollisionObsticle)) == null)
 						{ // only coliding on y-axis
 							Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
-
-							Texture = TextureManager.Get("dwarf_move");
-							TextureSpeed = 0.05f;
 						}
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{
 							Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
-
-							Texture = TextureManager.Get("dwarf_move");
-							TextureSpeed = 0.05f;
 						}
 						else
 						{ // stop movement on collision
 							Speed = 0;
 							Direction = 0;
-
-							Texture = TextureManager.Get("dwarf_idle");
-							TextureSpeed = 0.05f;
 						}
 					}
 					else
 					{
 						Speed = movementSpeed;
 						Direction = newDirection;
-
-						Texture = TextureManager.Get("dwarf_move");
-						TextureSpeed = 0.05f;
 
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
 						{
@@ -215,9 +199,6 @@ namespace Aventuria.GameEntities.Players
 
 						recharging = true;
 					}
-
-					Texture = TextureManager.Get("dwarf_idle");
-					TextureSpeed = 0.05f;
 				}
 			}
 		}

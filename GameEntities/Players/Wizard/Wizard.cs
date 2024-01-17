@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Players
     {
         public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
           double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
-          int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
+          int shotCooldown = 20, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
           int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
 
             : base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
@@ -100,10 +100,9 @@ namespace Aventuria.GameEntities.Players
                 Speed = dashSpeed;
 
                 // end dash on  end of duration or collision with wall
-                if (dashDurationCounter >= dashDuration
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
-                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
+                if ((dashDurationCounter >= dashDuration
+                || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null)
+                && Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(HoleObsticle)) == null)
                 //|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
                 {
                     // continue dash if it ends with the player in a hole obsticle

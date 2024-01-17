@@ -39,7 +39,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(3, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(2, Method.PointDirection(Position, EntitySpawner.player.Position));
             }
         }
 

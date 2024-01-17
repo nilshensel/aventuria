@@ -34,9 +34,8 @@ namespace Aventuria.GameEntities.Players
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures
-			TextureManager.LoadMTexture("wizard_idle", @"Objects\dwarf_idle.png", new Vector2(8, 20), 4);
-			TextureManager.LoadMTexture("wizard_move", @"Objects\dwarf_move.png", new Vector2(8, 20), 4);
-			Texture = TextureManager.Get("wizard_idle");
+			idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 6), 2);
+            movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
 		}
 
 		public override void takeDamage(int amount)
@@ -125,9 +124,6 @@ namespace Aventuria.GameEntities.Players
 						Speed = dashSpeed;
 					}
 				}
-
-				Texture = TextureManager.Get("wizard_move");
-				TextureSpeed = 0.05f;
 			}
 			else
 			{
@@ -154,26 +150,17 @@ namespace Aventuria.GameEntities.Players
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{
 							Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
-
-							Texture = TextureManager.Get("wizard_move");
-							TextureSpeed = 0.05f;
 						}
 						else
 						{ // stop movement on collision
 							Speed = 0;
 							Direction = 0;
-
-							Texture = TextureManager.Get("wizard_idle");
-							TextureSpeed = 0.05f;
 						}
 					}
 					else
 					{
 						Speed = movementSpeed;
 						Direction = newDirection;
-
-						Texture = TextureManager.Get("wizard_move");
-						TextureSpeed = 0.05f;
 
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
 						{
@@ -191,9 +178,6 @@ namespace Aventuria.GameEntities.Players
 
 						recharging = true;
 					}
-
-					Texture = TextureManager.Get("wizard_idle");
-					TextureSpeed = 0.05f;
 				}
 			}
 		}

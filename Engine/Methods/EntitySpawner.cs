@@ -21,7 +21,7 @@ namespace Aventuria.Engine.Methods
         public static Necromancer necromancer;
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
-
+        public static int Characternr;
         // stored values for save/load
         public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
 
@@ -31,10 +31,20 @@ namespace Aventuria.Engine.Methods
 
 		public static void spawnPlayer()
         {
-            //player = new Player(32, 32);
-            //player = new Wizard(32, 32);
-			player = new Gunner(32, 32);
-            //player = new Meele(32, 32);
+            switch(Characternr)
+            {
+                case (0):
+                    player = new Wizard(32, 32);
+                    break;
+                case (1):
+                    player = new Gunner(32, 32);
+                    break;
+                case(2):
+                    player = new Meele(32, 32);
+                    break;
+                default:
+                break;
+            }
         }
 
         public static void spawnGoblinBomb(LevelBuilder level)

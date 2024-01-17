@@ -22,6 +22,8 @@ namespace Aventuria.GameEntities.Obsticle
         private bool open;
         public Door(int X, int Y, LevelBuilder currentLevel, Level nextLevel)
         {
+			Depth = 9998;
+
             Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;

@@ -20,6 +20,8 @@ namespace Aventuria.GameEntities.Obsticle
 
         public Barrel(float x, float y) : base()
         {
+			Depth = 9998;
+
             X = 16 * x;
             Y = 16 * y - 5;
             Hitbox.Set(16, 21);

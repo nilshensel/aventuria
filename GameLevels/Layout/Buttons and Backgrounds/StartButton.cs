@@ -33,7 +33,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-			Defaults.DefaultLevel = new Level1();
+			Defaults.DefaultLevel = new CharacterSelection();
             Level.Load(Defaults.DefaultLevel);
 		}
     }

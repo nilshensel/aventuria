@@ -47,6 +47,9 @@ namespace Aventuria.GameEntities.Players
 
         public Inventory inventory;
 		
+		protected ManagedTexture idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 6), 2);
+		protected ManagedTexture movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
+
 		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540, 540), 1);
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
@@ -121,7 +124,11 @@ namespace Aventuria.GameEntities.Players
             }
         }
 
-        public override void OnDestroy()
+		public override void EndLogic() {
+			Texture = (Speed > 0) ? movingTexture : idleTexture;
+		}
+
+		public override void OnDestroy()
         {
             EntitySpawner.Inventory.clearInventory();
             base.OnDestroy();

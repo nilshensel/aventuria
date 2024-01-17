@@ -48,7 +48,7 @@ namespace Aventuria.GameLevels.Layout
             walls.Destroy();
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
-			EntitySpawner.currentLevelChest = new Chest(25, 24);
+			new Chest(25, 24);
 			new SavePoint(23, 21);
             
             textureMap[y, x] = 5;

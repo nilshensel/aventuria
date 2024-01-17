@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Players
 
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
-				  int shotCooldown = 30, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
+				  int shotCooldown = 25, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
 				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 25, int ultCD = 500, 
 				  int ultProjDmg = 300, int bulletsPerShot = 5)
 

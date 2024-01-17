@@ -1,0 +1,131 @@
+﻿using Aventuria.Collision;
+using Aventuria.Engine.Methods;
+using Aventuria.Engine.SaveSystem;
+using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels;
+using Aventuria.GameLevels.Layout.Interface;
+using Aventuria.Methods;
+using Aventuria.TextureManagement;
+using Raylib_cs;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aventuria.GameEntities.Players
+{
+    internal class Player : Entity
+    {
+        public int currentHP;
+        public int maxHP;
+        public int healAmount;
+        public int attackDmg;
+        public int dashDuration;
+        public double movementSpeed;
+        public double dashSpeed;
+        public double projSpeed;
+        public int dashCooldown;
+        public int shotCooldown;
+        public int maxAmmo;
+        public int currentAmmo;
+        public int ultCD;
+
+        public bool hasKey = false;
+        public bool ultimateUp = true;
+        public bool dashing = false;
+        public bool healUp = false;
+        public int dashDurationCounter = 0;
+        public int remainingShotCooldown = 0;
+        public int remainingDashCooldown = 0;
+        public int remainingUltCooldown = 0;
+        public int rechargingCounter = 0;
+
+        public bool recharging = false;
+
+        public Inventory inventory;
+
+        public ManagedTexture UIHealthTexture;
+        public ManagedTexture UIAmmoTexture;
+
+        public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
+                  double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
+                  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+                  int currentAmmo = 30, int maxAmmo = 60, int attackDmg = 50, int ultCD = 300)
+        {
+
+            Depth--;
+            Hitbox.Set(width, height, new Vector2(4, 4));
+            IsPersistent = true;
+            View.followEntity = this;
+
+            this.X = X;
+            this.Y = Y;
+            this.movementSpeed = movementSpeed;
+            this.dashSpeed = dashSpeed;
+            this.dashDuration = dashDuration;
+            this.dashCooldown = dashCooldown;
+            this.currentHP = currentHP;
+            this.maxHP = maxHP;
+            this.dashSpeed = dashSpeed;
+            this.attackDmg = attackDmg;
+            this.ultCD = ultCD;
+            this.healAmount = healAmount;
+
+            this.projSpeed = projSpeed;
+            this.shotCooldown = shotCooldown;
+            this.currentAmmo = currentAmmo;
+            this.maxAmmo = maxAmmo;
+        }
+
+		public void PlacePlayer(float X, float Y)
+		{
+			this.X = X;
+			this.Y = Y;
+		}
+
+		public virtual void takeDamage(int amount)
+        {
+            currentHP -= amount;
+            if (currentHP <= 0)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
+                soundManager.PlaySound(0.05f);
+                Destroy();
+                SaveLoadSystem.DeleteSaveFile();
+                Level.Load(new DeathScreen());
+            }
+        }
+
+		public virtual void Dash()
+		{
+			if (Speed > 0 && dashDurationCounter == 0) // Dash into current direction. Only while already moving and dash not on CD.
+			{
+				SoundManager soundManager = new SoundManager("/Sounds/dash.wav");
+				soundManager.PlaySound(0.1f);
+
+				remainingDashCooldown = dashCooldown;
+				dashing = true;
+			}
+		}
+
+        public virtual void Heal()
+        {
+            if (currentHP < maxHP)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/heal.wav");
+                soundManager.PlaySound(0.1f);
+                currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
+                healUp = false;
+            }
+        }
+
+        public override void OnDestroy()
+        {
+            EntitySpawner.Inventory.clearInventory();
+            base.OnDestroy();
+        }
+    }
+}

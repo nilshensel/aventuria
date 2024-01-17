@@ -13,11 +13,12 @@ namespace Aventuria.GameLevels.Layout.Interface
         private int frame;
         private int MarginLeft;
         private int MarginTop;
-        private int Offset;
+        private bool Show;
         private ManagedTexture button = TextureManager.LoadMTexture("buttons", @"Objects\UI\buttons.png", new Vector2(0, 0), 8);
 
-        public UIButton(char text, int marginLeft, int marginTop)
+        public UIButton(char text, int marginLeft, int marginTop, bool show = true)
         {
+            Show = show;
             MarginLeft = marginLeft;
             MarginTop = marginTop;
 
@@ -52,7 +53,25 @@ namespace Aventuria.GameLevels.Layout.Interface
 
         public override void OnGUI()
         {
-            TextureManager.DrawMTexture(button, frame, MarginLeft, MarginTop);
+            if (Show)
+            {
+                TextureManager.DrawMTexture(button, frame, MarginLeft, MarginTop);
+            }
+            else
+            {
+                TextureManager.DrawMTexture(button, 0, MarginLeft, MarginTop);
+            }
+        }
+
+        public void SetPositon(int X, int Y)
+        {
+            MarginLeft = X;
+            MarginTop = Y;
+        }
+
+        public void Toggle(bool status)
+        {
+            Show = status;
         }
     }
 }

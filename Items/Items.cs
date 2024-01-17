@@ -71,9 +71,6 @@ namespace Aventuria.Items
                 else
                 {
                     EntitySpawner.Inventory.addItem(this);
-                    Destroy();
-                    SoundManager soundManager = new SoundManager("/Sounds/Item.wav");
-                    soundManager.PlaySound(0.1f);
                 }
 
             }

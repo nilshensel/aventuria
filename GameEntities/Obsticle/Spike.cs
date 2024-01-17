@@ -40,7 +40,7 @@ namespace Aventuria.GameEntities.Obsticle
                 }
             }
         }
-        public void attack(double amount)
+        public void attack(int amount)
         {
             EntitySpawner.player.takeDamage(amount);
         }

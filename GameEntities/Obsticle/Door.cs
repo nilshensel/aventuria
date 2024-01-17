@@ -36,9 +36,8 @@ namespace Aventuria.GameEntities.Obsticle
         {
             float interactionRange = 30.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
-            if ((distance <= interactionRange) && EntitySpawner.player.hasKey == true)
+            if ((distance <= interactionRange))
             {
-                EntitySpawner.Inventory.useKey();
                 if (EntitySpawner.player.hasKey == true && open == false)
                 {
                     SoundManager soundManager = new SoundManager("/Sounds/Door.wav");
@@ -46,14 +45,15 @@ namespace Aventuria.GameEntities.Obsticle
                     Defaults.DefaultLevel = nextLevel;
                     TextureFrame = 1;
                     Texture = TextureManager.Get("door");
+                    EntitySpawner.player.hasKey = false;
                     open = true;
+                }
+                if (open == true && Raylib.IsKeyDown(KeyboardKey.KEY_E))
+                {
+                    Level.Load(nextLevel);
                 }
                 if (open == true)
                     new ESymbole(X, Y, this, 30f);
-            }
-            if (open == true && Raylib.IsKeyDown(KeyboardKey.KEY_E))
-            {
-                Level.Load(nextLevel);
             }
         }
     }

@@ -1,7 +1,9 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Players;
 using Aventuria.Methods;
-using Aventuria.TextureManagement;
+using System.Numerics;
+
 
 namespace Aventuria.GameEntities.Enemies
 {
@@ -10,9 +12,6 @@ namespace Aventuria.GameEntities.Enemies
         private double maxHP;
         private double currentHP;
         private int attackCD;
-
-		protected ManagedTexture idleTexture;
-		protected ManagedTexture movingTexture;
 
         public double MaxHP
         {
@@ -36,10 +35,10 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction, Enemy exception = null)
         {
-            float lookahead = (float)Method.LengthDirectionX(speed, direction);
-            if ((Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(CollisionObsticle)) == null
-                && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, typeof(Enemy)) == null)
-                || ( exception != null && Method.EntityCollisionPlace(this, X + lookahead, Y + lookahead, exception.GetType()) != null))
+            Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
+            if ((Method.EntityCollisionPlace(this, lookahead, typeof(CollisionObsticle)) == null
+                && Method.EntityCollisionPlace(this, lookahead, typeof(Enemy)) == null)
+                || (exception != null && Method.EntityCollisionPlace(this, lookahead, exception.GetType()) != null))
             {
                 Speed = speed;
                 Direction = direction;
@@ -48,13 +47,9 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Speed = 0;
             }
-
-
-			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
-			if(facingDirection != 0) XScale = facingDirection;
         }
 
-        public virtual void attack(double amount)
+        public virtual void attack(int amount)
         {
             EntitySpawner.player.takeDamage(amount);
         }
@@ -76,10 +71,13 @@ namespace Aventuria.GameEntities.Enemies
         {
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
-            foreach (Projectile p in projectiles)
+			foreach (Projectile p in projectiles)
             {
-                p.Destroy();
-                this.takeDamage(EntitySpawner.player.projDamage);
+                if (p is not Sword) // todo: make sword undestroyable
+                {
+                    p.Destroy();
+                }
+                this.takeDamage(p.ProjDmg);
             }
         }
     }

@@ -33,7 +33,7 @@ namespace Aventuria.Engine.Methods
         {
             //player = new Player(32, 32);
             //player = new Wizard(32, 32);
-            player = new Gunner(32, 32);
+			player = new Gunner(32, 32);
             //player = new Meele(32, 32);
         }
 
@@ -58,10 +58,14 @@ namespace Aventuria.Engine.Methods
         {
             ScryingEyePillar pillar = new ScryingEyePillar(0, 0);
             scryingEye = new ScryingEye(0, 0);
+
             float prevHitboxHeight = pillar.Hitbox.Height;
+			Vector2 prevHitboxOffset = pillar.Hitbox.Offset;
+
             pillar.Hitbox.Set(pillar.Hitbox.Width, pillar.Hitbox.Height + 6, new Vector2(0, 10));
             randomPosition(pillar, level);
-            pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight + 6, new Vector2(0, 0));
+            pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight, prevHitboxOffset);
+
             scryingEye.Position = pillar.Position - new Vector2(0, 10);
         }
 

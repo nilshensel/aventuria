@@ -12,13 +12,13 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(24, 24);
             MaxHP = 150;
             CurrentHP = MaxHP;
 
-            TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(0, 0), 6);
+            TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 2);
+            TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(13, 14), 6);
 
+			Hitbox.Set(16, 14, new Vector2(8, 7));
         }
 
         public override void OnLogic()
@@ -39,7 +39,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(4, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(3, Method.PointDirection(Position, EntitySpawner.player.Position));
             }
         }
 

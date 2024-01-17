@@ -8,28 +8,30 @@ using Aventuria.TextureManagement;
 using Raylib_cs;
 using System.Numerics;
 
-namespace Aventuria.GameEntities
+namespace Aventuria.GameEntities.Players
 {
     internal class Projectile : Entity
     {
-        protected int lifeTimer = 600;
+        protected int lifeTimer = 100;
 
-        public Projectile(float x, float y, double direction, double speed, ManagedTexture ?texture = null)
+		protected int projDmg;
+		public int ProjDmg { get => projDmg; }
+
+
+		public Projectile(float X, float Y, double Direction, double Speed, int projDmg)
         {
-			Texture = texture ?? TextureManager.LoadMTexture("projectile_purple", @"Objects\projectiles\projectile_purple.png", new Vector2(8, 8), 1);
-            
-			Hitbox.Set(8, 8, new Vector2(4,4));
+            this.X = X;
+            this.Y = Y;
+            this.Direction = Direction;
+            this.Speed = Speed;
+            this.projDmg = projDmg;
 
-			SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
-            soundManager.PlaySound(0.1f);
+            //Hitbox.Set(4, 4); 
 
-            X = x;
-            Y = y;
-            Direction = direction;
-            Speed = speed;
+            // set hitbox, texture, sound in derived projectile classes
         }
 
-        public override void OnLogic()
+		public override void OnLogic()
         {
             // destroy projectile on collision with a wall entity
             if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
@@ -42,5 +44,5 @@ namespace Aventuria.GameEntities
             else Destroy();
         }
 
-    }
+	}
 }

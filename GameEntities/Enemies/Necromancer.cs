@@ -22,9 +22,12 @@ namespace Aventuria.GameEntities.Enemies
             initialAttackCD = AttackCD;
             ultCD = 900;
             initialUltCD = ultCD;
-            TextureManager.LoadMTexture("necromancer_idle", @"Objects\enemies\necromancer\necromancer_idle.png", new Vector2(0, 0), 4);
-            TextureManager.LoadMTexture("necromancer_move", @"Objects\enemies\necromancer\necromancer_move.png", new Vector2(0, 0), 4);
-        }
+
+            idleTexture = TextureManager.LoadMTexture("necromancer_idle", @"Objects\enemies\necromancer\necromancer_idle.png", new Vector2(8, 11), 4);
+            movingTexture = TextureManager.LoadMTexture("necromancer_move", @"Objects\enemies\necromancer\necromancer_move.png", new Vector2(8, 11), 4);
+        
+			Hitbox.Set(12, 16, new Vector2(6, 8));
+		}
 
         public override void OnLogic()
         {

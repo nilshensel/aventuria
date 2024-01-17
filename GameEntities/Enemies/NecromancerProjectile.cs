@@ -21,12 +21,13 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
+			
             Speed = 3;
             Direction = direction;
 
-            TextureManager.LoadMTexture("necromancer_projectile", @"Objects\enemies\necromancer\necromancer_projectile.png");
-            Texture = TextureManager.Get("necromancer_projectile");
+            Texture = TextureManager.LoadMTexture("necromancer_projectile", @"Objects\enemies\necromancer\necromancer_projectile.png", new Vector2(8,8));
+
+			Hitbox.Set(10, 10, new Vector2(5,5));
         }
 
         public override void OnLogic()

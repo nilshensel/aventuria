@@ -57,7 +57,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             {
                 if (inventoryItem[i] != null && inventoryItem[i].texture != null)
                 {
-                    TextureManager.DrawMTexture(inventoryItem[i].Texture, 0, MarginLeft - Offset * (3 - i) + 4, MarginTop + 4);
+                    TextureManager.DrawMTexture(inventoryItem[i].Texture, 0, MarginLeft - Offset * (2 - i) + 12, MarginTop + 12);
                 }
             }
         }

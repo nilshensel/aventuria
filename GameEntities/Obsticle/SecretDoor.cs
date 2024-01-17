@@ -20,6 +20,8 @@ namespace Aventuria.GameEntities.Obsticle
         private int[,] textureMap;
         public SecretDoor(float x, float y, LevelBuilder level) : base()
         {
+			Depth = 9998;
+
             X = 16 * x;
             Y = 16 * y;
             Hitbox.Set(16, 16);

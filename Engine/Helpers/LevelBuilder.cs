@@ -22,6 +22,8 @@ namespace Aventuria
 
         public LevelBuilder()
         {
+			Depth = 9999;
+
             Columns = 30;
             Rows = 30;
             int numberOfFloors = 4;

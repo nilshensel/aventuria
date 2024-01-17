@@ -126,7 +126,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         {
             if (inventoryItem[slot] != null && Helpers.IsType(ref inventoryItem[slot], typeof(HealthPack)))
             {
-                buttonStatus[slot] = false;
+                buttonStatus[slot-1] = false;
                 inventoryItem[slot].Effect();
                 inventoryItem[slot] = null;
             }

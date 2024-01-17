@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-	internal class Meele : Player
+	internal class Melee : Player
 	{
 		// using shotCooldown for meele attack CD
 		// currentAmmo, maxAmmo for sword durability? recharge for ult repair
@@ -22,7 +22,7 @@ namespace Aventuria.GameEntities.Players
 		int invulnerabilityDuration; // player gains invunerability after dashing
 		int remainingInvulnerabilityCounter = 0;
 
-		public Meele(float X = 100, float Y = 100, int width = 8, int height = 8,
+		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
 				  int shotCooldown = 10, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
@@ -34,8 +34,8 @@ namespace Aventuria.GameEntities.Players
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures
-			TextureManager.LoadMTexture("wizard_idle", @"Objects\dwarf_idle.png", new Vector2(8, 20), 4);
-			TextureManager.LoadMTexture("wizard_move", @"Objects\dwarf_move.png", new Vector2(8, 20), 4);
+			TextureManager.LoadMTexture("wizard_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
+			TextureManager.LoadMTexture("wizard_move", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
 			Texture = TextureManager.Get("wizard_idle");
 
 			//prepare sprite for projectiles
@@ -71,8 +71,7 @@ namespace Aventuria.GameEntities.Players
 
 		public override void OnDraw() // todo
 		{
-			//base.OnDraw();
-			//DrawSelf();
+			base.OnDraw();
 			Hitbox.Draw();
 		}
 
@@ -84,8 +83,6 @@ namespace Aventuria.GameEntities.Players
 			{
 				remainingInvulnerabilityCounter--;
 			}
-
-
 
 			if (remainingShotCooldown > 0) remainingShotCooldown--;
 			if (remainingDashCooldown > 0) remainingDashCooldown--;
@@ -108,6 +105,13 @@ namespace Aventuria.GameEntities.Players
 			{
 				ultimateUp = false;
 				remainingUltCooldown = ultCD;
+
+				
+				for (int i = 0; i < 360; i += 60)
+				{
+					new MeleeUltProj(this, i, attackDmg);
+				}
+
 			}
 
 			else if (dashing)

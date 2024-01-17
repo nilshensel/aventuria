@@ -24,8 +24,9 @@ namespace Aventuria.GameEntities.Players
 
             : base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
         {
-            idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 6), 2);
-            movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
+            idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 10), 4);
+            movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 10), 6);
+			hurtTexture = TextureManager.LoadMTexture("wizard_hurt", @"Objects\wizard_hurt.png", new Vector2(10, 10), 2);
         }
 
         public void ShootProjectile()
@@ -135,9 +136,6 @@ namespace Aventuria.GameEntities.Players
                         if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(CollisionObsticle)) == null)
                         { // only coliding on y-axis
                             Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
-
-                            Texture = movingTexture;
-                            TextureSpeed = 0.05f;
                         }
                         else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
                         {

@@ -9,7 +9,7 @@ using Aventuria.TextureManagement;
 namespace Aventuria.GameEntities {
 	internal class FXParticle : Entity {
 		
-		public FXParticle(float x, float y, ManagedTexture texture, float animationSpeed = 1f, double direction = 0, double speed = 0) {
+		public FXParticle(float x, float y, ManagedTexture texture, float animationSpeed = 0.1f, double direction = 0, double speed = 0) {
 			Texture = texture;
 			TextureSpeed = animationSpeed;
 
@@ -21,7 +21,7 @@ namespace Aventuria.GameEntities {
 		}
 		
 		public override void BeginLogic() {
-			if(TextureFrame+TextureSpeed > Texture.FrameCount) Destroy();
+			if(TextureFrame + TextureSpeed >= Texture.FrameCount) Destroy();
 		}
 
 	}

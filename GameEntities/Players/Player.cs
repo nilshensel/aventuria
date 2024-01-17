@@ -45,10 +45,13 @@ namespace Aventuria.GameEntities.Players
 
         public bool recharging = false;
 
+		public int hurtFrames = 0;
+
         public Inventory inventory;
 		
-		protected ManagedTexture idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 6), 2);
-		protected ManagedTexture movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
+		protected ManagedTexture idleTexture = TextureManager.LoadMTexture("defaultPlayerIdle", @"Objects\wizard_idle.png", new Vector2(10, 6), 2);
+		protected ManagedTexture movingTexture = TextureManager.LoadMTexture("defaultPlayerMove", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
+		protected ManagedTexture hurtTexture = TextureManager.LoadMTexture("defaultPlayerHurt", @"Objects\wizard_hurt.png", new Vector2(10, 6), 2);
 
 		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540, 540), 1);
 
@@ -90,6 +93,12 @@ namespace Aventuria.GameEntities.Players
 
 		public virtual void takeDamage(int amount)
         {
+			if(hurtFrames > 0) return;
+			TextureFrame = 0;
+			hurtFrames = 15;
+
+			View.SetScreenshake(4, 20);
+
             currentHP -= amount;
             if (currentHP <= 0)
             {
@@ -125,7 +134,16 @@ namespace Aventuria.GameEntities.Players
         }
 
 		public override void EndLogic() {
-			Texture = (Speed > 0) ? movingTexture : idleTexture;
+			//display hurt animation
+			if(hurtFrames > 0) {
+				Texture = hurtTexture;
+				hurtFrames--;
+			}
+
+			//display moving or idle animation
+			else {
+				Texture = (Speed > 0) ? movingTexture : idleTexture;
+			}
 		}
 
 		public override void OnDestroy()

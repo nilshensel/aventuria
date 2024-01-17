@@ -16,6 +16,10 @@ namespace Aventuria.GameEntities.Enemies
 
 		protected ManagedTexture idleTexture;
 		protected ManagedTexture movingTexture;
+		protected ManagedTexture hurtTexture;
+
+		public int hurtFramesLeft = 0;
+		public int hurtFramesTarget = 15;
 
         public double MaxHP
         {
@@ -64,6 +68,11 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void takeDamage(double amount)
         {
+			if(hurtFramesLeft > 0) return;
+			hurtFramesLeft = hurtFramesTarget;
+			Texture = hurtTexture;
+			TextureFrame = 0;
+
             CurrentHP -= amount;
             if (CurrentHP <= 0)
             {
@@ -75,8 +84,20 @@ namespace Aventuria.GameEntities.Enemies
             }
         }
 
-        public override void EndLogic()
+		public override void EndLogic()
         {
+			//hurt animation
+			if(hurtFramesLeft > 0) {
+				Texture = hurtTexture;
+				hurtFramesLeft--;
+			}
+
+			//moving texture
+			else if(Speed > 0) Texture = movingTexture;
+
+			//idle texture
+			else Texture = idleTexture;
+
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
 			foreach (Projectile p in projectiles)

@@ -21,7 +21,7 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 120;
             initialAttackCD = AttackCD;
-            ultCD = 900;
+            ultCD = 600;
             initialUltCD = ultCD;
 
             idleTexture = TextureManager.LoadMTexture("necromancer_idle", @"Objects\enemies\necromancer\necromancer_idle.png", new Vector2(8, 11), 4);

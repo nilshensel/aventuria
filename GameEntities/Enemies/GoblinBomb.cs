@@ -15,23 +15,15 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 150;
             CurrentHP = MaxHP;
 
-            TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 2);
-            TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(13, 14), 6);
+            idleTexture = TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 2);
+            movingTexture = TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(13, 14), 6);
+			hurtTexture = TextureManager.LoadMTexture("gobbomb_hurt", @"Objects\enemies\goblinbomb\gobbomb_hurt.png", new Vector2(13, 14), 2);
 
 			Hitbox.Set(16, 14, new Vector2(8, 7));
         }
 
         public override void OnLogic()
         {
-            if (Speed == 0)
-            {
-                Texture = TextureManager.Get("gobbomb_idle");
-            }
-            else
-            {
-                Texture = TextureManager.Get("gobbomb_run");
-            }
-
             if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
             {
                 attack(40);
@@ -39,7 +31,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(3, Method.PointDirection(Position, EntitySpawner.player.Position));
+                move(2, Method.PointDirection(Position, EntitySpawner.player.Position));
             }
         }
 

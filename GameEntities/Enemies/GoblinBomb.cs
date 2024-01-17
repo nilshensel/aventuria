@@ -17,7 +17,7 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 150;
             CurrentHP = MaxHP;
 
-            idleTexture = TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 2);
+            idleTexture = TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 4);
             movingTexture = TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(13, 14), 6);
 			hurtTexture = TextureManager.LoadMTexture("gobbomb_hurt", @"Objects\enemies\goblinbomb\gobbomb_hurt.png", new Vector2(13, 14), 2);
 

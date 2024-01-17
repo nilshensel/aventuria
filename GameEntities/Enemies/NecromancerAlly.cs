@@ -21,9 +21,10 @@ namespace Aventuria.GameEntities.Enemies
             initialAttackCD = AttackCD;
             moveCD = 60;
 
-            idleTexture = TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(8, 8), 4);
-            movingTexture = TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(8, 8), 4);
-			
+            idleTexture = TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(8, 8), 4);
+            movingTexture = TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(8, 8), 6);
+			hurtTexture = TextureManager.LoadMTexture("necromancer_ally_hurt", @"Objects\enemies\necromancer\necromancer_ally_hurt.png", new Vector2(8, 8), 2);
+
 			Hitbox.Set(10, 14, new Vector2(5, 7));
 
 			do

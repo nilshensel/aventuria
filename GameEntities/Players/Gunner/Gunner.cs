@@ -81,6 +81,8 @@ namespace Aventuria.GameEntities.Players
 
 			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
+			// todo recoil
+
 			new GunnerUltBomb(X, Y, projectileDirection, 2, ultProjDmg);
 		}
 
@@ -136,21 +138,19 @@ namespace Aventuria.GameEntities.Players
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
-				//|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
 				{
 					// continue dash if it ends with the player in a hole obsticle
 					dashing = false;
 					Speed = 0;
 					dashDurationCounter = 0;
 
+					currentAmmo = maxAmmo;
+					recharging = false;
+
 					if (Method.EntityCollisionPlace(this, X, Y, typeof(HoleObsticle)) != null)
 					{
 						dashing = true;
 						Speed = dashSpeed;
-					}
-					else
-					{
-						recharging = true;
 					}
 				}
 

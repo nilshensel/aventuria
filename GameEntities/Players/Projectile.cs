@@ -12,7 +12,7 @@ namespace Aventuria.GameEntities.Players
 {
     internal class Projectile : Entity
     {
-        protected int lifeTimer = 200;
+        protected int lifeTimer = 100;
 
 		protected int projDmg;
 		public int ProjDmg { get => projDmg; }

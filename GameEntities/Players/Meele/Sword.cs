@@ -1,6 +1,7 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,34 +17,44 @@ namespace Aventuria.GameEntities.Players
 	{
 		public bool attacking = false;
 		public int attackDmg;
+
+		public float attackDistance = 30;
+		public int hitDuration = 5;
+
+		int remainingBuff = 0;
+
 		public Sword(float X, float Y, double direction, double speed, int attackDmg) : base(X, Y, direction, speed, 0)
 		{
 			IsPersistent = true;
 			this.attackDmg = attackDmg;
-			Hitbox.Set(6, 6, new(4,4));
-			this.lifeTimer = 0;
+			Hitbox.Set(4, 4, new(7, 2));
+			this.lifeTimer = 1; // Lifetimer is used for sword distance while attacking
+
 		}
 
-        public override void OnDraw() // todo: remove this and add texture
-        {
-            Hitbox.Draw();
-        }
+		public override void OnDraw() // todo: remove this and add texture
+		{
+			Hitbox.Draw();
+		}
 
 		public override void OnLogic()
 		{
+
 			Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
 			double swordDirection = Method.PointDirection(EntitySpawner.player.Position, mousePos);
 
-			double horizontalSpeed = Method.LengthDirectionX(5, swordDirection);
-			double verticalSpeed = Method.LengthDirectionY(5, swordDirection);
+			double hitSpeed = attackDistance / hitDuration;
 
 			if (attacking)
 			{
-				X = EntitySpawner.player.X + (float)horizontalSpeed*lifeTimer;
-				Y = EntitySpawner.player.Y + (float)verticalSpeed*lifeTimer;
+				double horizontalSpeed = Method.LengthDirectionX(hitSpeed, swordDirection);
+				double verticalSpeed = Method.LengthDirectionY(hitSpeed, swordDirection);
 
-				if (lifeTimer == 5) // let sword deal damage for one frame then end attack
+				X = EntitySpawner.player.X + (float)horizontalSpeed * lifeTimer;
+				Y = EntitySpawner.player.Y + (float)verticalSpeed * lifeTimer;
+
+				if (lifeTimer == hitDuration - 1) // let sword deal damage for one frame then end attack
 				{
 					projDmg = attackDmg;
 					attacking = false;
@@ -53,15 +64,19 @@ namespace Aventuria.GameEntities.Players
 			}
 			else
 			{
+				double horizontalSpeed = Method.LengthDirectionX(10, swordDirection);
+				double verticalSpeed = Method.LengthDirectionY(10, swordDirection);
+
 				X = EntitySpawner.player.X + (float)horizontalSpeed;
 				Y = EntitySpawner.player.Y + (float)verticalSpeed;
 				projDmg = 0;
 			}
+
 		}
 
 		public void Hit()
 		{
-			lifeTimer = 0;
+			lifeTimer = 1;
 			attacking = true;
 		}
 

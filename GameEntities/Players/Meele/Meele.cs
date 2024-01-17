@@ -17,16 +17,16 @@ namespace Aventuria.GameEntities.Players
 	internal class Meele : Player
 	{
 		// using shotCooldown for meele attack CD
-		// currentAmmo, maxAmmo for sword durability?
+		// currentAmmo, maxAmmo for sword durability? recharge for ult repair
 		Sword sword;
 		int invulnerabilityDuration; // player gains invunerability after dashing
 		int remainingInvulnerabilityCounter = 0;
 
 		public Meele(float X = 100, float Y = 100, int width = 8, int height = 8,
-				  double movementSpeed = 2, int dashSpeed = 5, int dashDuration = 15, double projSpeed = 5,
-				  int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
+				  int shotCooldown = 10, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
-				  int attackDmg = 50, int invulnerabilityDuration = 60)
+				  int attackDmg = 100, int invulnerabilityDuration = 60)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
@@ -69,6 +69,13 @@ namespace Aventuria.GameEntities.Players
 			base.OnDestroy();
 		}
 
+		public override void OnDraw() // todo
+		{
+			//base.OnDraw();
+			//DrawSelf();
+			Hitbox.Draw();
+		}
+
 		public override void OnLogic()
 		{
 			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
@@ -77,6 +84,9 @@ namespace Aventuria.GameEntities.Players
 			{
 				remainingInvulnerabilityCounter--;
 			}
+
+
+
 			if (remainingShotCooldown > 0) remainingShotCooldown--;
 			if (remainingDashCooldown > 0) remainingDashCooldown--;
 			if (remainingUltCooldown > 0) remainingUltCooldown--;
@@ -96,7 +106,8 @@ namespace Aventuria.GameEntities.Players
 
 			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
 			{
-
+				ultimateUp = false;
+				remainingUltCooldown = ultCD;
 			}
 
 			else if (dashing)

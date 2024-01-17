@@ -1,4 +1,5 @@
-﻿using Aventuria.GameEntities.Obsticle;
+﻿using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,9 @@ namespace Aventuria.GameEntities.Players
 
 		public GunnerUltBomb(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg) 
 		{
-			Hitbox.Set(8, 8);
+            SoundManager soundManager = new SoundManager("/Sounds/Gunner_Ult.wav");
+            soundManager.PlaySound(0.05f);
+            Hitbox.Set(8, 8);
 			initialDirection = Direction;
 		}
 
@@ -40,7 +43,9 @@ namespace Aventuria.GameEntities.Players
 
 			for (int i = -4; i < 4; i++)
 			{
-				new GunnerProj(X, Y, 40 * i, 5, 100); // 360 / 9 = 40
+                SoundManager soundManager = new SoundManager("/Sounds/Gunner_Ult.wav");
+                soundManager.PlaySound(0.02f);
+                new GunnerProj(X, Y, 40 * i, 5, 100); // 360 / 9 = 40
 			}
 		}
 	}

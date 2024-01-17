@@ -50,12 +50,15 @@ namespace Aventuria.GameEntities.Obsticle
                     EntitySpawner.player.hasKey = false;
                     open = true;
                 }
-                if (open == true && Raylib.IsKeyDown(KeyboardKey.KEY_E))
-                {
-                    Level.Load(nextLevel);
-                }
                 if (open == true)
-                    new ESymbole(X, Y, this, 30f);
+                {
+                    ESymbole eSymbole = new ESymbole(X, Y, this, 30f);
+                    if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+                    {
+                        Level.Load(nextLevel);
+                        eSymbole.Destroy();
+                    }
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
 ﻿using Aventuria.Collision;
+using Aventuria.Engine.Methods;
 using Aventuria.Engine.SaveSystem;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
@@ -17,9 +18,11 @@ namespace Aventuria.GameEntities.Players
 {
     internal class Wizard : Player
     {
+        private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarknessWizard", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
+
         public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
           double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
-          int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
+          int shotCooldown = 20, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
           int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
 
             : base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
@@ -27,6 +30,7 @@ namespace Aventuria.GameEntities.Players
             idleTexture = TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(10, 10), 4);
             movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 10), 6);
 			hurtTexture = TextureManager.LoadMTexture("wizard_hurt", @"Objects\wizard_hurt.png", new Vector2(10, 10), 2);
+
         }
 
         public void ShootProjectile()
@@ -76,7 +80,12 @@ namespace Aventuria.GameEntities.Players
             {
                 ShootProjectile();
             }
-
+            else if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo == 0 && !recharging)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile_Empty.wav");
+                soundManager.PlaySound(0.02f);
+                remainingShotCooldown = shotCooldown;
+            }
             if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
             {
                 Ultimate();
@@ -175,7 +184,12 @@ namespace Aventuria.GameEntities.Players
                         recharging = true;
                     }
                 }
+
             }
+        }
+        public override void EndDraw()
+        {
+            TextureManager.DrawMTexture(darknessTexture, 0, (int)X, (int)Y);
         }
     }
 }

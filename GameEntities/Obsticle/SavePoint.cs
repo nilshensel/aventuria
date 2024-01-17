@@ -12,6 +12,7 @@ using global::Aventuria.Engine.Methods;
 using global::Aventuria.TextureManagement;
 using Aventuria.Engine.SaveSystem;
 using Aventuria.Engine.SoundManagement;
+using Aventuria.GameLevels;
 //using Aventuria.GameLevels;
 
 namespace Aventuria.GameEntities.Obsticle
@@ -37,7 +38,7 @@ namespace Aventuria.GameEntities.Obsticle
 			float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
 			if ((distance <= interactionRange) && saved == false)
 			{
-				new ESymbole(X, Y, this, 40f);
+				ESymbole eSymbole = new ESymbole(X, Y, this, 40f);
 				if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
 				{
 
@@ -45,8 +46,9 @@ namespace Aventuria.GameEntities.Obsticle
 					soundManager.PlaySound(0.1f);
 					Texture = TextureManager.Get("active");
 					saved = true;
-					SaveLoadSystem.SaveFile();
-				}
+                    eSymbole.Destroy();
+                    SaveLoadSystem.SaveFile();
+                }
 			}
 
 		}

@@ -77,7 +77,7 @@ namespace Aventuria.GameEntities.Players
             this.dashSpeed = dashSpeed;
             this.attackDmg = attackDmg;
             this.ultCD = ultCD;
-            this.healAmount = healAmount;
+            this.healAmount = maxHP / 4;
 
             this.projSpeed = projSpeed;
             this.shotCooldown = shotCooldown;
@@ -96,14 +96,13 @@ namespace Aventuria.GameEntities.Players
 			if(hurtFrames > 0) return;
 			TextureFrame = 0;
 			hurtFrames = 15;
-
-			View.SetScreenshake(4, 20);
+            SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
+            soundManager.PlaySound(0.05f);
+            View.SetScreenshake(4, 20);
 
             currentHP -= amount;
             if (currentHP <= 0)
             {
-                SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
-                soundManager.PlaySound(0.05f);
                 Destroy();
                 SaveLoadSystem.DeleteSaveFile();
                 Level.Load(new DeathScreen());

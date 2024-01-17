@@ -81,17 +81,6 @@ namespace Aventuria.GameEntities.Players
 
             View.followEntity = this;
 
-            TextureManager.LoadMTexture("wizard_idle", @"Objects\wizard_idle.png", new Vector2(11, 12), 2);
-            TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(11, 12), 2);
-            Texture = TextureManager.Get("wizard_idle");
-
-            //prepare sprite for projectiles
-            TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
-
-
-            //get ui sprites
-            UIHealthTexture = TextureManager.LoadMTexture("UIHeartSprite", @"Objects\UI\healthOrb.png", new Vector2(0, 0), 2);
-            UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
         }
 
         public void takeDamage(int amount)
@@ -154,7 +143,7 @@ namespace Aventuria.GameEntities.Players
             double nr = 3;
             for (double i = -nr; i <= nr; i++)
             {
-                new UltimateProjectile(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
+                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
             }
         }
 
@@ -211,7 +200,6 @@ namespace Aventuria.GameEntities.Players
                 || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
                 || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
                 || Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
-                //|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(SecretDoor)) != null)
                 {
                     // continue dash if it ends with the player in a hole obsticle
                     dashing = false;

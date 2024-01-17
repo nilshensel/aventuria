@@ -15,16 +15,14 @@ namespace Aventuria.GameEntities.Players
         protected int lifeTimer = 200;
         public Projectile(float X, float Y, double Direction, double Speed)
         {
-            Hitbox.Set(4, 4);
-
-            Texture = TextureManager.Get("projectile_blue");
-            SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
-            soundManager.PlaySound(0.1f);
-            // todo: fix x, y
             this.X = X;
             this.Y = Y;
             this.Direction = Direction;
             this.Speed = Speed;
+
+            //Hitbox.Set(4, 4); 
+
+            // set hitbox, texture, sound in derived projectile classes
         }
 
         public override void OnLogic()
@@ -40,5 +38,5 @@ namespace Aventuria.GameEntities.Players
             else Destroy();
         }
 
-    }
+	}
 }

@@ -1,5 +1,7 @@
-﻿using Aventuria.GameEntities.Obsticle;
+﻿using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,12 +10,16 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-    internal class ShotgunProjectile : Projectile
+    internal class GunnerProj : Projectile
     {
-        public ShotgunProjectile(float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
+        public GunnerProj(float X, float Y, double Direction, double Speed) : base(X, Y, Direction, Speed)
         {
-            //Hitbox.Set(6,6);
-            lifeTimer = 300;
+			Hitbox.Set(2, 2);
+		}
+
+        public override void OnDraw() // todo: remove this and add texture
+        {
+            Hitbox.Draw();
         }
 
         public override void OnLogic()

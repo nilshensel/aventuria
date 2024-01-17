@@ -1,5 +1,7 @@
-﻿using Aventuria.Engine.SoundManagement;
+﻿using Aventuria.Engine.SaveSystem;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameLevels;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -12,13 +14,14 @@ using System.Threading.Tasks;
 
 namespace Aventuria.GameEntities.Players
 {
-    internal class Shotgunner : Player
+    internal class Meele : Player
     {
-        public Shotgunner(float X = 100, float Y = 100, int width = 8, int height = 8,
-                  double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 8,
-                  int shotCooldown = 45, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
-                  int currentAmmo = 60, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
+        public Meele(float X = 100, float Y = 100, int width = 8, int height = 8,
+          double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
+          int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+          int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
         {
+
             Depth--;
 
             Hitbox.Set(width, height, new Vector2(4, 4));
@@ -58,23 +61,17 @@ namespace Aventuria.GameEntities.Players
             UIAmmoTexture = TextureManager.LoadMTexture("UIAmmoSprite", @"Objects\UI\manaOrb.png", new Vector2(0, 0), 2);
         }
 
-        public override void ShootProjectile()
+        public void takeDamage(int amount)
         {
-            //currentAmmo--;
-            currentAmmo -= 10;
-
-            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
-
-
-            double nr = 1;
-            for (double i = -nr; i <= nr; i++)
+            currentHP -= amount;
+            if (currentHP <= 0)
             {
-                new ShotgunProjectile(X, Y, projectileDirection + i * 5, projSpeed); // fix projectile position
+                SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
+                soundManager.PlaySound(0.05f);
+                Destroy();
+                SaveLoadSystem.DeleteSaveFile();
+                Level.Load(new DeathScreen());
             }
-
-            remainingShotCooldown = shotCooldown;
         }
 
         public override void Dash()
@@ -83,9 +80,48 @@ namespace Aventuria.GameEntities.Players
             {
                 SoundManager soundManager = new SoundManager("/Sounds/dash.wav");
                 soundManager.PlaySound(0.1f);
-
                 remainingDashCooldown = dashCooldown;
                 dashing = true;
+            }
+        }
+
+        public override void Heal()
+        {
+            if (currentHP < maxHP)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/heal.wav");
+                soundManager.PlaySound(0.1f);
+                currentHP = Math.Clamp(currentHP + healAmount, 0, maxHP);
+                healUp = false;
+            }
+        }
+
+        public override void ShootProjectile()
+        {
+            currentAmmo--;
+
+            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
+
+            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+
+            new Projectile(X, Y, projectileDirection, projSpeed); // fix projectile position
+
+            remainingShotCooldown = shotCooldown;
+        }
+
+        public override void Ultimate()
+        {
+            ultimateUp = false;
+            remainingUltCooldown = ultCD;
+
+            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
+
+            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+
+            double nr = 3;
+            for (double i = -nr; i <= nr; i++)
+            {
+                new WizardUltProj(i / nr, X, Y, projectileDirection, projSpeed); // fix projectile position
             }
         }
 
@@ -116,18 +152,13 @@ namespace Aventuria.GameEntities.Players
             if (recharging)
             {
                 Speed = 0;
-
-                //SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
-                //soundManager.PlaySound(0.1f);
-
-                if (currentAmmo >= maxAmmo)
+                if (currentAmmo == maxAmmo)
                 {
                     recharging = false;
-                    currentAmmo = maxAmmo;
                 }
                 else
                 {
-                    currentAmmo += 5;
+                    currentAmmo += 1;
                 }
             }
 
@@ -152,10 +183,6 @@ namespace Aventuria.GameEntities.Players
                     {
                         dashing = true;
                         Speed = dashSpeed;
-                    }
-                    else
-                    {
-                        recharging = true;
                     }
                 }
 
@@ -225,7 +252,8 @@ namespace Aventuria.GameEntities.Players
 
                     if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
                     {
-
+                        SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
+                        soundManager.PlaySound(0.1f);
                         recharging = true;
                     }
 

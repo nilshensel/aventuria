@@ -70,7 +70,7 @@ namespace Aventuria.GameEntities.Enemies
         {
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
-            foreach (Projectile p in projectiles)
+			foreach (Projectile p in projectiles)
             {
                 p.Destroy();
                 this.takeDamage(EntitySpawner.player.projDamage);

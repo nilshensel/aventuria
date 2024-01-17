@@ -29,9 +29,9 @@ namespace Aventuria.GameEntities.Players
 			this.bulletsPerShot = bulletsPerShot;
 
 			// todo : textures
-			TextureManager.LoadMTexture("wizard_idle", @"Objects\dwarf_idle.png", new Vector2(8, 20), 4);
-			TextureManager.LoadMTexture("wizard_move", @"Objects\dwarf_move.png", new Vector2(8, 20), 4);
-			Texture = TextureManager.Get("wizard_idle");
+			TextureManager.LoadMTexture("gunner_idle", @"Objects\dwarf_idle.png", new Vector2(8, 20), 4);
+			TextureManager.LoadMTexture("gunner_move", @"Objects\dwarf_move.png", new Vector2(8, 20), 4);
+			Texture = TextureManager.Get("gunner_idle");
 
 			//prepare sprite for projectiles
 			TextureManager.LoadMTexture("projectile_blue", @"Objects\projectiles\projectile_blue.png", new Vector2(8, 8), 1);
@@ -154,7 +154,7 @@ namespace Aventuria.GameEntities.Players
 					}
 				}
 
-				Texture = TextureManager.Get("wizard_move");
+				Texture = TextureManager.Get("gunner_move");
 				TextureSpeed = 0.05f;
 			}
 			else
@@ -176,14 +176,14 @@ namespace Aventuria.GameEntities.Players
 						{ // only coliding on y-axis
 							Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
 
-							Texture = TextureManager.Get("wizard_move");
+							Texture = TextureManager.Get("gunner_move");
 							TextureSpeed = 0.05f;
 						}
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{
 							Direction = moveDirectionY == -1 ? 90 : -90; // change to vertical direction
 
-							Texture = TextureManager.Get("wizard_move");
+							Texture = TextureManager.Get("gunner_move");
 							TextureSpeed = 0.05f;
 						}
 						else
@@ -191,7 +191,7 @@ namespace Aventuria.GameEntities.Players
 							Speed = 0;
 							Direction = 0;
 
-							Texture = TextureManager.Get("wizard_idle");
+							Texture = TextureManager.Get("gunner_idle");
 							TextureSpeed = 0.05f;
 						}
 					}
@@ -200,7 +200,7 @@ namespace Aventuria.GameEntities.Players
 						Speed = movementSpeed;
 						Direction = newDirection;
 
-						Texture = TextureManager.Get("wizard_move");
+						Texture = TextureManager.Get("gunner_move");
 						TextureSpeed = 0.05f;
 
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
@@ -224,7 +224,7 @@ namespace Aventuria.GameEntities.Players
 						recharging = true;
 					}
 
-					Texture = TextureManager.Get("wizard_idle");
+					Texture = TextureManager.Get("gunner_idle");
 					TextureSpeed = 0.05f;
 				}
 			}

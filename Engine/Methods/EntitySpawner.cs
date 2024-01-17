@@ -40,7 +40,7 @@ namespace Aventuria.Engine.Methods
                     player = new Gunner(32, 32);
                     break;
                 case(2):
-                    player = new Meele(32, 32);
+                    player = new Melee(32, 32);
                     break;
                 default:
                 break;
@@ -76,7 +76,7 @@ namespace Aventuria.Engine.Methods
             randomPosition(pillar, level);
             pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight, prevHitboxOffset);
 
-            scryingEye.Position = pillar.Position - new Vector2(0, 10);
+            scryingEye.Position = pillar.Position - new Vector2(0, 6);
         }
 
         public static void spawnSkeletonWizard(LevelBuilder level)

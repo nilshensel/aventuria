@@ -16,11 +16,11 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 
         public WizardButton(float X, float Y)
         {
-            this.X = X - 50;
+            this.X = X ;
             this.Y = Y  ;
-            Hitbox.Set(187, 201);
-            TextureManager.LoadMTexture("WizardButton", @"Objects\Menu\WizardButton.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("WizardPressedButton", @"Objects\Menu\WizardButton_h.png", new Vector2(0, 0), 2);
+            Hitbox.Set(125, 134);
+            TextureManager.LoadMTexture("WizardButton", @"Objects\Menu\WizardButton1.png", new Vector2(0, 0), 2);
+            TextureManager.LoadMTexture("WizardPressedButton", @"Objects\Menu\WizardButton_h1.png", new Vector2(0, 0), 2);
             TextureSpeed = 0.05f;
         }
         public override void BeginDraw()
@@ -34,7 +34,9 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-
-		}
+            EntitySpawner.Characternr = 0;
+            Defaults.DefaultLevel = new Level1();
+            Level.Load(Defaults.DefaultLevel);
+        }
     }
 }

@@ -16,11 +16,11 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 
         public GunnerButton(float X, float Y)
         {
-            this.X = X - 50;
+            this.X = X;
             this.Y = Y  ;
-            Hitbox.Set(187, 201);
-            TextureManager.LoadMTexture("GunnerButton", @"Objects\Menu\GunnerButton.png", new Vector2(0, 0), 2);
-            TextureManager.LoadMTexture("GunnerPressedButton", @"Objects\Menu\GunnerButton_h.png", new Vector2(0, 0), 2);
+            Hitbox.Set(125, 134);
+            TextureManager.LoadMTexture("GunnerButton", @"Objects\Menu\GunnerButton1.png", new Vector2(0, 0), 2);
+            TextureManager.LoadMTexture("GunnerPressedButton", @"Objects\Menu\GunnerButton_h1.png", new Vector2(0, 0), 2);
             TextureSpeed = 0.05f;
         }
         public override void BeginDraw()
@@ -34,7 +34,9 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-
-		}
+            EntitySpawner.Characternr = 1;
+            Defaults.DefaultLevel = new Level1();
+            Level.Load(Defaults.DefaultLevel);
+        }
     }
 }

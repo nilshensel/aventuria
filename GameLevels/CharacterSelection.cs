@@ -11,8 +11,9 @@ namespace Aventuria.GameLevels
         public override void OnStart()
         {
             new Background();
-            new GunnerButton(65, -90);
-            new WizardButton(-150, -90);
+            new GunnerButton(-60, -90);
+            new WizardButton(-200, -90);
+            new MeeleButton(80, -90);
 
             soundManager = new SoundManager("/Sounds/Menu.wav");
             soundManager.PlaySound(0.1f);

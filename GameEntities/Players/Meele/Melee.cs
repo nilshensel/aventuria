@@ -26,11 +26,12 @@ namespace Aventuria.GameEntities.Players
 				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
 				  int shotCooldown = 8, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
-				  int attackDmg = 100, int invulnerabilityDuration = 60)
+				  int attackDmg = 80, int invulnerabilityDuration = 60)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
 			sword = new Sword(X, Y, Direction, projSpeed, attackDmg);
+			Depth--; // put player above sword
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures

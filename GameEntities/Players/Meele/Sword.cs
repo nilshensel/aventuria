@@ -25,6 +25,7 @@ namespace Aventuria.GameEntities.Players
 
 		public Sword(float X, float Y, double direction, double speed, int attackDmg) : base(X, Y, direction, speed, 0)
 		{
+			Depth--;
 			IsPersistent = true;
 			this.attackDmg = attackDmg;
 			this.lifeTimer = 1; // Lifetimer is used for sword distance while attacking

@@ -17,7 +17,7 @@ namespace Aventuria.GameLevels
             View.SetTargetPosition(0, 0, true);
             new Background();
             new Text(-150, -60, 1);
-            new StartButton(0, 0);
+            new RestartButton(0, 0);
             new ExitButton(0, 50);
             soundManager = new SoundManager("/Sounds/Win.wav");
             soundManager.PlaySound(0.1f);

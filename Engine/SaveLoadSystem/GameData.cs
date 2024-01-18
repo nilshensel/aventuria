@@ -70,7 +70,15 @@ namespace Aventuria.Engine.SaveSystem
                 destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
 			}
 
-            chestLooted = EntitySpawner.currentLevelChest.isOpen;
+
+            if(EntitySpawner.currentLevelChest != null)
+            {
+                chestLooted = EntitySpawner.currentLevelChest.isOpen;
+            }
+            else
+            {
+                chestLooted = false;
+            }
 
 
 			Items.Items[] items = EntitySpawner.Inventory.GetInventoryItems;

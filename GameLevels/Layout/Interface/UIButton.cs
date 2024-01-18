@@ -5,6 +5,8 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Raylib_cs;
+using Aventuria.Engine.SaveSystem;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
@@ -61,6 +63,10 @@ namespace Aventuria.GameLevels.Layout.Interface
             {
                 TextureManager.DrawMTexture(button, 0, MarginLeft, MarginTop);
             }
+        }
+
+        public override void OnLogic()
+        {
         }
 
         public void SetPositon(int X, int Y)

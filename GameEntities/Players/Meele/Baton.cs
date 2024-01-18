@@ -1,36 +1,40 @@
 ﻿using Aventuria.Engine.Methods;
-using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
-using Aventuria.TextureManagement;
+using Aventuria.GameEntities.Enemies;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using System.Numerics;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using Aventuria.GameEntities.Obsticle;
 
 namespace Aventuria.GameEntities.Players
 {
-	internal class Sword : Projectile
+	internal class Baton : Entity
 	{
 		public bool attacking = false;
+		public int currentDmg = 0;
 		public int attackDmg;
 
 		public float attackDistance = 25;
-		public int hitDuration;
 		double hitSpeed;
+		int lifeTimer;
+		double direction;
+		public int hitDuration;
 
-		public Sword(float X, float Y, double direction, double speed, int attackDmg, int hitDuration) : base(X, Y, direction, speed, 0)
+
+		public Baton(float X, float Y, double direction, double speed, int attackDmg, int hitDuration)
 		{
+			this.X = X;
+			this.Y = Y;
+
 			lifeTimer = 1; // Lifetimer is used for sword distance while attacking
 			IsPersistent = true;
+			hitSpeed = attackDistance / hitDuration;
 			this.hitDuration = hitDuration;
 			this.attackDmg = attackDmg;
-			hitSpeed = attackDistance / hitDuration;
-
-			Hitbox.Set(0, 0);
+			Hitbox.Set(8, 8, new(7, 2));
 			Hitbox.Enabled = false;
 		}
 
@@ -41,8 +45,6 @@ namespace Aventuria.GameEntities.Players
 
 			double swordDirection = Method.PointDirection(EntitySpawner.player.Position, mousePos);
 
-
-
 			if (attacking)
 			{
 				double horizontalSpeed = Method.LengthDirectionX(hitSpeed, swordDirection);
@@ -52,20 +54,18 @@ namespace Aventuria.GameEntities.Players
 				Y = EntitySpawner.player.Y + (float)verticalSpeed * lifeTimer;
 
 
-				if (lifeTimer == hitDuration/2) // start damage dealing for half the duration 
+				if (lifeTimer == hitDuration / 2) // start damage dealing for half the duration 
 				{
-					projDmg = attackDmg;
-					Hitbox.Set(8, 8, new(7, 2));
+					currentDmg = attackDmg;
 					Hitbox.Enabled = true;
-				}				
+				}
 
 				if (lifeTimer == hitDuration) // end attack
 				{
 					attacking = false;
-					Hitbox.Set(0, 0);
 					Hitbox.Enabled = false;
 				}
-				
+
 				lifeTimer++;
 			}
 			else
@@ -75,9 +75,35 @@ namespace Aventuria.GameEntities.Players
 
 				X = EntitySpawner.player.X + (float)horizontalSpeed;
 				Y = EntitySpawner.player.Y + (float)verticalSpeed;
-				projDmg = 0;
+				currentDmg = 0;
 			}
 
+		}
+
+		public override void EndLogic()
+		{
+			base.EndLogic();
+
+			if (Hitbox.Enabled) // deal dmg to enemies and obsticle
+			{
+				List<Entity> enemies = Method.EntityCollisionPlaceList(this, Position, typeof(Enemy));
+				foreach (Enemy e in enemies)
+				{
+					e.takeDamage(attackDmg);
+				}
+
+				List<Entity> desOb = Method.EntityCollisionPlaceList(this, Position, typeof(DestroyableObsticle));
+				foreach (DestroyableObsticle d in desOb)
+				{
+					d.takeDamage(attackDmg);
+				}
+			}
+		}
+
+		public override void OnDraw()
+		{
+			base.OnDraw();
+			Hitbox.Draw();
 		}
 
 		public void Hit()

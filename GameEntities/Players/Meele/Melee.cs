@@ -17,8 +17,7 @@ namespace Aventuria.GameEntities.Players
 	internal class Melee : Player
 	{
 		// using shotCooldown for meele attack CD
-		// currentAmmo, maxAmmo for sword durability? recharge for ult repair
-		Sword sword;
+		Baton baton;
 		int invulnerabilityDuration; // player gains invunerability after dashing
 		int remainingInvulnerabilityCounter = 0;
 
@@ -30,8 +29,8 @@ namespace Aventuria.GameEntities.Players
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
-			sword = new Sword(X, Y, Direction, projSpeed, attackDmg, shotCooldown);
-			Depth--; // put player above sword
+			baton = new Baton(X, Y, Direction, projSpeed, attackDmg, shotCooldown);
+
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures
@@ -96,7 +95,7 @@ namespace Aventuria.GameEntities.Players
 
 		public override void OnDestroy()
 		{
-			sword.Destroy();
+			baton.Destroy();
 			base.OnDestroy();
 		}
 
@@ -128,7 +127,7 @@ namespace Aventuria.GameEntities.Players
 			if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0)
 			{
 				remainingShotCooldown = shotCooldown;
-				sword.Hit();
+				baton.Hit();
 			}
 
 			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))

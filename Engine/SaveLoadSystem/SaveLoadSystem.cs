@@ -144,8 +144,12 @@ namespace Aventuria.Engine.SaveSystem
 				EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
 			}
 
-			EntitySpawner.currentSavePoint.saved = true; // this disables saving on the same level after loading game file
-			EntitySpawner.currentSavePoint.Texture = TextureManager.Get("active");
+			if(EntitySpawner.currentSavePoint != null)
+            {
+                EntitySpawner.currentSavePoint.saved = true; // this disables saving on the same level after loading game file
+                EntitySpawner.currentSavePoint.Texture = TextureManager.Get("active");
+
+            }
 
 
 			// Load Inventory

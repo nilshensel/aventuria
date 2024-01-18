@@ -1,14 +1,7 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Engine.SaveSystem;
-using Aventuria.Methods;
 using Aventuria.TextureManagement;
-using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
@@ -36,6 +29,11 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         {
             SaveLoadSystem.LoadFile(false);
             SaveLoadSystem.DeleteSaveFile(false);
+            if (EntitySpawner.currentSavePoint != null)
+            {
+                EntitySpawner.currentSavePoint.saved = false;
+                EntitySpawner.currentSavePoint.Texture = TextureManager.Get("idle");
+            }
         }
     }
 }

@@ -2,6 +2,7 @@
 using Aventuria.GameLevels.Layout.Buttons_and_Backgrounds;
 using Aventuria.Engine.SoundManagement;
 using Raylib_cs;
+using Aventuria.Engine.Methods;
 
 namespace Aventuria.GameLevels
 {
@@ -14,7 +15,6 @@ namespace Aventuria.GameLevels
             View.SetTargetPosition(0, 0, true);
 
             new Background();
-
             new ContinueButton(0, -50);
             new LoadButton(0, 0);
             new ExitButton(0, 50);

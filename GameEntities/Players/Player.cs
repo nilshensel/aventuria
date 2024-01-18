@@ -53,7 +53,7 @@ namespace Aventuria.GameEntities.Players
 		protected ManagedTexture movingTexture = TextureManager.LoadMTexture("defaultPlayerMove", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
 		protected ManagedTexture hurtTexture = TextureManager.LoadMTexture("defaultPlayerHurt", @"Objects\wizard_hurt.png", new Vector2(10, 6), 2);
 
-		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540, 540), 1);
+		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
                   double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
@@ -83,6 +83,9 @@ namespace Aventuria.GameEntities.Players
             this.shotCooldown = shotCooldown;
             this.currentAmmo = currentAmmo;
             this.maxAmmo = maxAmmo;
+
+			darknessTexture.Origin.X = darknessTexture.Width / 2;
+			darknessTexture.Origin.Y = darknessTexture.Height / 2;
         }
 
 		public void PlacePlayer(float X, float Y)

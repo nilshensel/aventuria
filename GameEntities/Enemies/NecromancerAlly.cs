@@ -79,8 +79,11 @@ namespace Aventuria.GameEntities.Enemies
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);
-            SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Damage.wav");
-            soundManager.PlaySound(0.05f);
+            if (amount > 0)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Damage.wav");
+                soundManager.PlaySound(0.05f);
+            }
 
 			//particles
 			for(int i=0; i<Program.GameRandom.Next(1,3); i++) {
@@ -103,6 +106,28 @@ namespace Aventuria.GameEntities.Enemies
 				particle.TextureFrame = Program.GameRandom.Next(boneTexture.FrameCount);
 				particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
 			}
+        }
+        public override void move(double speed, double direction, Enemy exception = null)
+        {
+            if (hurtFramesLeft > 0)
+            {
+                Speed = 0;
+                return;
+            }
+
+            Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
+            if ((Method.EntityCollisionPlace(this, lookahead, typeof(ColumnObsticle)) == null
+                && Method.EntityCollisionPlace(this, lookahead, typeof(Wall)) == null
+                && Method.EntityCollisionPlace(this, lookahead, typeof(DestroyableObsticle)) == null
+                || (exception != null && Method.EntityCollisionPlace(this, lookahead, exception.GetType()) != null)))
+            {
+                Speed = speed;
+                Direction = direction;
+            }
+            else
+            {
+                Speed = 0;
+            }
         }
     }
 }

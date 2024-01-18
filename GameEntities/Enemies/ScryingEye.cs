@@ -29,7 +29,7 @@ namespace Aventuria.GameEntities.Enemies
             Y = y;
             MaxHP = 250;
             CurrentHP = MaxHP;
-            AttackCD = 60;
+            AttackCD = 80;
             initialAttackCD = AttackCD;
 
             TextureManager.LoadMTexture("eye_sleep", @"Objects\enemies\eye\eye_sleep.png", new Vector2(8, 8), 4);
@@ -69,7 +69,7 @@ namespace Aventuria.GameEntities.Enemies
 				case eState.active:
 					if(AttackCD > 0) AttackCD--;
 					else {
-						for(int i = 0; i <= 360; i+=45) {
+						for(int i = 0; i <= 360; i+=30) {
 							new ScryingEyeProjectile(X, Y, i, this);
 						}
 
@@ -81,8 +81,11 @@ namespace Aventuria.GameEntities.Enemies
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);
-            SoundManager soundManager = new SoundManager("/Sounds/Scrying_Eye_Damage.wav");
-            soundManager.PlaySound(0.03f);
+			if (amount > 0)
+			{
+				SoundManager soundManager = new SoundManager("/Sounds/Scrying_Eye_Damage.wav");
+				soundManager.PlaySound(0.03f);
+			}
         }
 
 

@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -58,14 +59,14 @@ namespace Aventuria.GameEntities.Players
 
 		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
 
-        public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
+        public Player(float X = 100, float Y = 100, int width = 8, int height = 12, 
                   double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
                   int shotCooldown = 10, int dashCooldown = 120, int currentHP = 150, int maxHP = 200, int healAmount = 50,
                   int currentAmmo = 30, int maxAmmo = 60, int attackDmg = 50, int ultCD = 300)
         {
 
             Depth--;
-            Hitbox.Set(width, height, new Vector2(4, 4));
+            Hitbox.Set(width, height, new Vector2(4, 2));
             IsPersistent = true;
             View.followEntity = this;
 
@@ -171,5 +172,11 @@ namespace Aventuria.GameEntities.Players
 
 			TextureManager.DrawMTexture(darknessTexture, 0, (int)darknessX, (int)darknessY);
 		}
-	}
+        
+        protected void Cheats()
+        {
+            currentHP = int.MaxValue;
+            currentAmmo = int.MaxValue;
+        }
+    }
 }

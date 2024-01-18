@@ -21,7 +21,7 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 120;
             initialAttackCD = AttackCD;
-            ultCD = 600;
+            ultCD = 300;
             initialUltCD = ultCD;
 
             idleTexture = TextureManager.LoadMTexture("necromancer_idle", @"Objects\enemies\necromancer\necromancer_idle.png", new Vector2(8, 11), 4);
@@ -66,8 +66,11 @@ namespace Aventuria.GameEntities.Enemies
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);
-            SoundManager soundManager = new SoundManager("/Sounds/Necromancer_Damage.wav");
-            soundManager.PlaySound(0.05f);
+            if (amount > 0)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Necromancer_Damage.wav");
+                soundManager.PlaySound(0.05f);
+            }
         }
     }
 }

@@ -44,8 +44,11 @@ namespace Aventuria.GameEntities.Enemies
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);
-            SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Wizard_Damage.wav");
-            soundManager.PlaySound(0.05f);
+            if (amount > 0)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Wizard_Damage.wav");
+                soundManager.PlaySound(0.05f);
+            }
         }
     }
 }

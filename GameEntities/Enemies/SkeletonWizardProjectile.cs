@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
@@ -58,6 +59,28 @@ namespace Aventuria.GameEntities.Enemies
             else
             {
                 move(1, Method.PointDirection(Position, EntitySpawner.player.Position), Source);
+            }
+        }
+        public override void move(double speed, double direction, Enemy exception = null)
+        {
+            if (hurtFramesLeft > 0)
+            {
+                Speed = 0;
+                return;
+            }
+
+            Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
+            if ((Method.EntityCollisionPlace(this, lookahead, typeof(ColumnObsticle)) == null
+                && Method.EntityCollisionPlace(this, lookahead, typeof(Wall)) == null
+                && Method.EntityCollisionPlace(this, lookahead, typeof(DestroyableObsticle)) == null
+                || (exception != null && Method.EntityCollisionPlace(this, lookahead, exception.GetType()) != null)))
+            {
+                Speed = speed;
+                Direction = direction;
+            }
+            else
+            {
+                Speed = 0;
             }
         }
     }

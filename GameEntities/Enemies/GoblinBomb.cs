@@ -40,8 +40,11 @@ namespace Aventuria.GameEntities.Enemies
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);
-            SoundManager soundManager = new SoundManager("/Sounds/Goblin_Damage.wav");
-            soundManager.PlaySound(0.05f);
+            if (amount > 0)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Goblin_Damage.wav");
+                soundManager.PlaySound(0.05f);
+            }
         }
 
 		public override void OnDestroy() {

@@ -20,8 +20,8 @@ namespace Aventuria.GameEntities.Obsticle
         float interactionRange;
         public ESymbole(float x, float y, Entity Obsticle, float interactionRange)
         {
-            X = x;
-            Y = y - 15;
+            X = x - 2;
+            Y = y - 11;
             this.Obsticle = Obsticle;
             this.interactionRange = interactionRange;
             TextureManager.LoadMTexture("E", @"Objects\props\E_button.png", new Vector2(-2, 0), 2);

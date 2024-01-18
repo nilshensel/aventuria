@@ -149,7 +149,7 @@ namespace Aventuria.GameEntities.Players
                         {
                             Dash();
                         }
-                        else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+                        else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
                         {
                             recharging = true;
                         }
@@ -160,7 +160,7 @@ namespace Aventuria.GameEntities.Players
                     Direction = 0;
                     Speed = 0;
 
-                    if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+                    if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
                     {
                         SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
                         soundManager.PlaySound(0.1f);
@@ -168,6 +168,11 @@ namespace Aventuria.GameEntities.Players
                     }
                 }
 
+            }
+            if(Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
+            {
+                Cheats();
+                wep.projectileDamage = int.MaxValue;
             }
         }
     }

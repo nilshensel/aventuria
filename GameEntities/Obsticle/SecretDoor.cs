@@ -42,28 +42,30 @@ namespace Aventuria.GameEntities.Obsticle
         public override void takeDamage(double amount)
         {
             CurrentHP -= amount;
-
-            if (CurrentHP <= 100 && CurrentHP > 50)
+            if (amount > 0)
             {
-                Texture = TextureManager.Get("destroyable_wall1");
-                SoundManager soundManager = new SoundManager("/Sounds/Barrel3.wav");
-                soundManager.PlaySound(0.05f);
+                if (CurrentHP <= 100 && CurrentHP > 50)
+                {
+                    Texture = TextureManager.Get("destroyable_wall1");
+                    SoundManager soundManager = new SoundManager("/Sounds/Barrel3.wav");
+                    soundManager.PlaySound(0.05f);
 
-            }
-            else if (CurrentHP <= 50 && CurrentHP > 0)
-            {
-                Texture = TextureManager.Get("destroyable_wall2");
-                SoundManager soundManager = new SoundManager("/Sounds/Barrel4.wav");
-                soundManager.PlaySound(0.05f);
+                }
+                else if (CurrentHP <= 50 && CurrentHP > 0)
+                {
+                    Texture = TextureManager.Get("destroyable_wall2");
+                    SoundManager soundManager = new SoundManager("/Sounds/Barrel4.wav");
+                    soundManager.PlaySound(0.05f);
 
-            }
-            else if (CurrentHP <= 0)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
-                soundManager.PlaySound(0.05f);
+                }
+                else if (CurrentHP <= 0)
+                {
+                    SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
+                    soundManager.PlaySound(0.05f);
 
-                Destroy();
-                levelBuilder.GenerateSecretRoom((int)Y / 16, (int)X / 16);
+                    Destroy();
+                    levelBuilder.GenerateSecretRoom((int)Y / 16, (int)X / 16);
+                }
             }
 		}
 

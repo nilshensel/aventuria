@@ -43,7 +43,7 @@ namespace Aventuria.GameEntities.Obsticle
 				ESymbole eSymbole = new ESymbole(X, Y, this, 40f);
 				if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
 				{
-
+					EntitySpawner.player.Heal();
 					SoundManager soundManager = new SoundManager("/Sounds/save.wav");
 					soundManager.PlaySound(0.1f);
 					Texture = TextureManager.Get("active");

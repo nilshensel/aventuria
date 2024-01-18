@@ -19,13 +19,18 @@ namespace Aventuria.GameLevels
         {
             Level2Layout level2 = new Level2Layout();
             EntitySpawner.player.PlacePlayer(16 * 14, 16 * 16);
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 4; i++)
             {
                 EntitySpawner.spawnSkeletonWizard(level2);
-                EntitySpawner.spawnScryingEye(level2);
                 EntitySpawner.spawnGoblinBomb(level2);
                 EntitySpawner.spawnGoblinSword(level2);
             }
+            EntitySpawner.spawnScryingEye(level2, 5, 25);
+            EntitySpawner.spawnScryingEye(level2, 5, 2);
+            EntitySpawner.spawnScryingEye(level2, 24, 2);
+            EntitySpawner.spawnScryingEye(level2, 16, 25);
+            EntitySpawner.spawnScryingEye(level2, 25, 27);
+
             EntitySpawner.player.hasKey = false;
             soundManager = new SoundManager("/Sounds/Game.ogg");
             soundManager.PlaySound(0.1f);

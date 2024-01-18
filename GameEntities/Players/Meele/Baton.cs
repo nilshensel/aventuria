@@ -8,6 +8,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.Engine.SoundManagement;
 
 namespace Aventuria.GameEntities.Players
 {
@@ -56,7 +57,9 @@ namespace Aventuria.GameEntities.Players
 
 				if (lifeTimer == hitDuration / 2) // start damage dealing for half the duration 
 				{
-					currentDmg = attackDmg;
+                    SoundManager soundManager = new SoundManager("/Sounds/swing2.wav");
+                    soundManager.PlaySound(0.1f);
+                    currentDmg = attackDmg;
 					Hitbox.Enabled = true;
 				}
 
@@ -99,13 +102,6 @@ namespace Aventuria.GameEntities.Players
 				}
 			}
 		}
-
-		public override void OnDraw()
-		{
-			base.OnDraw();
-			Hitbox.Draw();
-		}
-
 		public void Hit()
 		{
 			lifeTimer = 1;

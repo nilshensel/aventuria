@@ -16,14 +16,17 @@ namespace Aventuria.GameLevels
         SoundManager? soundManager;
         public override void OnStart()
         {
+            EntitySpawner.spawnPlayer();
             BossLevelLayout bosslevel = new BossLevelLayout();
             EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
             EntitySpawner.spawnNecromacer(bosslevel, 160, 400);
-            for (int i = 0; i < 5; i++)
-            {
-                EntitySpawner.spawnScryingEye(bosslevel);
-            }
-                soundManager = new SoundManager("/Sounds/BossLevel.mp3");
+            EntitySpawner.spawnScryingEye(bosslevel, 20, 18);
+            EntitySpawner.spawnScryingEye(bosslevel, 9, 18);
+            EntitySpawner.spawnScryingEye(bosslevel, 25, 10);
+            EntitySpawner.spawnScryingEye(bosslevel, 2, 10);
+
+
+            soundManager = new SoundManager("/Sounds/BossLevel.mp3");
             soundManager.PlaySound(0.05f);
         }
 

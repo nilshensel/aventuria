@@ -18,12 +18,10 @@ namespace Aventuria.GameEntities.Players
 {
     internal class Wizard : Player
     {
-        private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarknessWizard", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
-
         public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
-          double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
+          double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 15, double projSpeed = 5,
           int shotCooldown = 20, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
-          int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
+          int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 180)
 
             : base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
         {
@@ -31,20 +29,11 @@ namespace Aventuria.GameEntities.Players
             movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 10), 6);
 			hurtTexture = TextureManager.LoadMTexture("wizard_hurt", @"Objects\wizard_hurt.png", new Vector2(10, 10), 2);
 
+			wep = new WizardWand();
+			wep.Parent = this;
         }
 
-        public void ShootProjectile()
-        {
-            currentAmmo--;
-
-            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
-
-            new WizardProj(X, Y, projectileDirection, projSpeed, attackDmg); // fix projectile position
-
-            remainingShotCooldown = shotCooldown;
-        }
+        public void ShootProjectile() { wep.Shoot(); }
 
         public void Ultimate()
         {
@@ -66,32 +55,28 @@ namespace Aventuria.GameEntities.Players
         {
             if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
-            if (remainingShotCooldown > 0) remainingShotCooldown--;
             if (remainingDashCooldown > 0) remainingDashCooldown--;
             if (remainingUltCooldown > 0) remainingUltCooldown--;
             else ultimateUp = true;
 
-            if (healUp)
+			if (!dashing && Method.EntityCollisionPlace(this, Position, typeof(CollisionObsticle)) != null)
+			{
+				takeDamage(maxHP / 10); // take damage if player is stuck in a wall after a dash
+			}
+
+			if (healUp)
             {
                 Heal();
             }
 
-            if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
-            {
-                ShootProjectile();
-            }
-            else if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo == 0 && !recharging)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile_Empty.wav");
-                soundManager.PlaySound(0.02f);
-                remainingShotCooldown = shotCooldown;
-            }
-            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
-            {
-                Ultimate();
-            }
+			//shooting
+			if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT)) ShootProjectile();
 
-            if (recharging)
+			//ultimate
+            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F)) Ultimate();
+            
+
+			if (recharging)
             {
                 Speed = 0;
                 if (currentAmmo == maxAmmo)
@@ -103,7 +88,6 @@ namespace Aventuria.GameEntities.Players
                     currentAmmo += 1;
                 }
             }
-
             else if (dashing)
             {
                 dashDurationCounter++;
@@ -185,10 +169,6 @@ namespace Aventuria.GameEntities.Players
                 }
 
             }
-        }
-        public override void EndDraw()
-        {
-            TextureManager.DrawMTexture(darknessTexture, 0, (int)X, (int)Y);
         }
     }
 }

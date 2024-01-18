@@ -10,12 +10,13 @@ namespace Aventuria.GameEntities.Enemies
     {
 		private ManagedTexture particleTexture = TextureManager.LoadMTexture("evilSkeletonGuy_smoke", @"Objects\FX\skeletonWizardSmoke.png", new Vector2(8,8), 5);
 		private int particleTimer = 20;
+        private SkeletonWizard Source;
 
-        public SkeletonWizardProjectile(float x, float y)
+        public SkeletonWizardProjectile(float x, float y, SkeletonWizard source)
         {
+            Source = source;
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
             MaxHP = 50;
             CurrentHP = MaxHP;
 
@@ -30,7 +31,7 @@ namespace Aventuria.GameEntities.Enemies
         {
 			if(particleTimer > 0) particleTimer--;
 			else {
-				Entity particle = new FXParticle(
+				FXParticle particle = new FXParticle(
 					X + Program.GameRandom.Next(-3, 4),
 					Y + Program.GameRandom.Next(-3, 4),
 					particleTexture,
@@ -45,7 +46,7 @@ namespace Aventuria.GameEntities.Enemies
 				particleTimer = Program.GameRandom.Next(20,40);
 			}
 
-            if (!Program.layerList[Depth].Contains(EntitySpawner.skeletonWizard))
+            if (!Program.layerList[Depth].Contains(Source))
             {
                 takeDamage(MaxHP);
             }
@@ -56,7 +57,7 @@ namespace Aventuria.GameEntities.Enemies
             }
             else
             {
-                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), EntitySpawner.skeletonWizard);
+                move(1, Method.PointDirection(Position, EntitySpawner.player.Position), Source);
             }
         }
     }

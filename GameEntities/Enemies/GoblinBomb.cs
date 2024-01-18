@@ -8,6 +8,8 @@ namespace Aventuria.GameEntities.Enemies
 {
     internal class GoblinBomb : Enemy
     {
+		private ManagedTexture explosionTexture = TextureManager.LoadMTexture("explosion", @"Objects\FX\FXExplosion.png", new Vector2(16, 16), 6);
+
         public GoblinBomb(float x, float y) : base()
         {
             X = x;
@@ -15,7 +17,7 @@ namespace Aventuria.GameEntities.Enemies
             MaxHP = 150;
             CurrentHP = MaxHP;
 
-            idleTexture = TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 2);
+            idleTexture = TextureManager.LoadMTexture("gobbomb_idle", @"Objects\enemies\goblinbomb\gobbomb_idle.png", new Vector2(13, 14), 4);
             movingTexture = TextureManager.LoadMTexture("gobbomb_run", @"Objects\enemies\goblinbomb\gobbomb_run.png", new Vector2(13, 14), 6);
 			hurtTexture = TextureManager.LoadMTexture("gobbomb_hurt", @"Objects\enemies\goblinbomb\gobbomb_hurt.png", new Vector2(13, 14), 2);
 
@@ -41,5 +43,17 @@ namespace Aventuria.GameEntities.Enemies
             SoundManager soundManager = new SoundManager("/Sounds/Goblin_Damage.wav");
             soundManager.PlaySound(0.05f);
         }
-    }
+
+		public override void OnDestroy() {
+			View.SetScreenshake(6, 30);
+
+			FXParticle particle = new FXParticle(
+				X,
+				Y,
+				explosionTexture,
+				0.25f
+			);
+			particle.Depth = EntitySpawner.player.Depth; //gotta be this depth because if it's lower it will draw the explosion above the darkness
+		}
+	}
 }

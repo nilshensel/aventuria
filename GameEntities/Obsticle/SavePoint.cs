@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Obsticle
 {
 	internal class SavePoint : CollisionObsticle
 	{
-		private bool saved = false;
+		public bool saved = false;
 		public SavePoint(int X, int Y)
 		{
 			Depth = 9998;
@@ -31,6 +31,8 @@ namespace Aventuria.GameEntities.Obsticle
 			TextureManager.LoadMTexture("active", @"Objects\save_point_activated.png", new Vector2(0, 0), 3);
 			TextureSpeed = 0.03f;
 			Texture = TextureManager.Get("idle");
+
+			EntitySpawner.currentSavePoint = this;
 		}
 		public override void OnLogic()
 		{

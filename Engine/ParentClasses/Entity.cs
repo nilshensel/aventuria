@@ -146,6 +146,8 @@ namespace Aventuria
 
         #region visuals
 
+		public bool visible = true;	//whether the entity should be drawn; when this is false any draw/gui events will be skipped entirely!
+
         //sprites
         public ManagedTexture? texture = null; //the managed texture the entity uses
 

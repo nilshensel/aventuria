@@ -52,17 +52,17 @@ namespace Aventuria
 					//draw event
 					Raylib.BeginMode2D(View.Camera);
 						foreach(List<Entity> layer in layerList.Values) {
-							foreach(Entity e in layer) { e.BeginDraw(); }
-							foreach(Entity e in layer) { e.OnDraw(); }
-							foreach(Entity e in layer) { e.EndDraw(); }
+							foreach(Entity e in layer) { if(e.visible) e.BeginDraw(); }
+							foreach(Entity e in layer) { if(e.visible) e.OnDraw(); }
+							foreach(Entity e in layer) { if(e.visible) e.EndDraw(); }
 						}
 					Raylib.EndMode2D();
 
 					//gui event
 					Raylib.BeginMode2D(View.GuiCamera);
-						foreach(Entity e in copyList) { e.BeginGUI(); }
-						foreach(Entity e in copyList) { e.OnGUI(); }
-						foreach(Entity e in copyList) { e.EndGUI(); }
+						foreach(Entity e in copyList) { if(e.visible) e.BeginGUI(); }
+						foreach(Entity e in copyList) { if(e.visible) e.OnGUI(); }
+						foreach(Entity e in copyList) { if(e.visible) e.EndGUI(); }
 					Raylib.EndMode2D();
 
 				Raylib.EndDrawing();

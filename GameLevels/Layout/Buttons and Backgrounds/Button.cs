@@ -28,7 +28,6 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
                 if (Raylib.CheckCollisionPointRec(Method.GetMouseWorldPosition(), Hitbox.Rect))
                 {
                     SoundManager soundManager = new SoundManager("/Sounds/Button_picked.wav");
-                    Raylib.SetSoundVolume(soundManager.loadSound, 0.01f);
                     soundManager.PlaySound(0.1f);
                     ButtonPressedLogic();
                 }

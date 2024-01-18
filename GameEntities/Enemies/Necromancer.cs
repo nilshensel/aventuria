@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using System.Numerics;
@@ -44,13 +45,15 @@ namespace Aventuria.GameEntities.Enemies
             {
                 for(int i = 0; i < 6; i++)
                 {
-                    new NecromancerAlly(X, Y);
+                    new NecromancerAlly(X, Y, this);
                 }
                 ultCD = initialUltCD;
             }
             else if (AttackCD <= 0)
             {
-                new NecromancerProjectile(X, Y, Method.PointDirection(Position, EntitySpawner.player.Position));
+                SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
+                soundManager.PlaySound(0.05f);
+                new NecromancerProjectile(X, Y, Method.PointDirection(Position, EntitySpawner.player.Position), this);
                 AttackCD = initialAttackCD;
             }
             else
@@ -59,6 +62,12 @@ namespace Aventuria.GameEntities.Enemies
                 AttackCD--;
                 ultCD--;
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Necromancer_Damage.wav");
+            soundManager.PlaySound(0.05f);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.Methods;
+using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
@@ -12,18 +13,24 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int initialAttackCD;
         private int moveCD;
+        private Necromancer Source;
 
-        public NecromancerAlly(float x, float y) : base()
+		private ManagedTexture boneTexture = TextureManager.LoadMTexture("necromancerAllyBone", @"Objects\FX\FXBone.png", new Vector2(8, 8), 3);
+
+        public NecromancerAlly(float x, float y, Necromancer source) : base()
         {
+            Source = source;
+
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 120;
             initialAttackCD = AttackCD;
             moveCD = 60;
 
-            idleTexture = TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(8, 8), 4);
-            movingTexture = TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(8, 8), 4);
-			
+            idleTexture = TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(8, 8), 4);
+            movingTexture = TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(8, 8), 6);
+			hurtTexture = TextureManager.LoadMTexture("necromancer_ally_hurt", @"Objects\enemies\necromancer\necromancer_ally_hurt.png", new Vector2(8, 8), 2);
+
 			Hitbox.Set(10, 14, new Vector2(5, 7));
 
 			do
@@ -48,7 +55,7 @@ namespace Aventuria.GameEntities.Enemies
 
             if(moveCD <= 0)
             {
-                if (!Program.layerList[Depth].Contains(EntitySpawner.necromancer))
+                if (!Program.layerList[Depth].Contains(Source))
                 {
                     takeDamage(MaxHP);
                 }
@@ -60,7 +67,7 @@ namespace Aventuria.GameEntities.Enemies
                 }
                 else
                 {
-                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position), EntitySpawner.necromancer);
+                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position), Source);
                     AttackCD--;
                 }
             }
@@ -68,6 +75,34 @@ namespace Aventuria.GameEntities.Enemies
             {
                 moveCD--;
             }
+        }
+        public override void takeDamage(double amount)
+        {
+            base.takeDamage(amount);
+            SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Damage.wav");
+            soundManager.PlaySound(0.05f);
+
+			//particles
+			for(int i=0; i<Program.GameRandom.Next(1,3); i++) {
+
+				FXParticle particle = new FXParticle(
+					X,
+					Y,
+					boneTexture,
+					0,
+					Program.GameRandom.Next(360),
+					Program.GameRandom.Next(1,3) * 0.75
+				);
+
+				particle.DrawRotation = Program.GameRandom.Next(360);
+				particle.Depth = Depth+1;
+
+				particle.Friction = 0.05;
+				particle.BounceOffSolid = true;
+				
+				particle.TextureFrame = Program.GameRandom.Next(boneTexture.FrameCount);
+				particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
+			}
         }
     }
 }

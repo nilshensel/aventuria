@@ -42,10 +42,13 @@ namespace Aventuria.GameEntities.Players
         public int remainingDashCooldown = 0;
         public int remainingUltCooldown = 0;
         public int rechargingCounter = 0;
+		
+		public Weapon? wep;
 
         public bool recharging = false;
 
 		public int hurtFrames = 0;
+		public int maxHurtFrames = 15;
 
         public Inventory inventory;
 		
@@ -53,7 +56,7 @@ namespace Aventuria.GameEntities.Players
 		protected ManagedTexture movingTexture = TextureManager.LoadMTexture("defaultPlayerMove", @"Objects\wizard_move.png", new Vector2(10, 6), 2);
 		protected ManagedTexture hurtTexture = TextureManager.LoadMTexture("defaultPlayerHurt", @"Objects\wizard_hurt.png", new Vector2(10, 6), 2);
 
-		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness.png", new Vector2(540, 540), 1);
+		private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarkness", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
 
         public Player(float X = 100, float Y = 100, int width = 8, int height = 8, 
                   double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
@@ -65,6 +68,8 @@ namespace Aventuria.GameEntities.Players
             Hitbox.Set(width, height, new Vector2(4, 4));
             IsPersistent = true;
             View.followEntity = this;
+
+			TextureSpeed = 0.15f;
 
             this.X = X;
             this.Y = Y;
@@ -83,6 +88,9 @@ namespace Aventuria.GameEntities.Players
             this.shotCooldown = shotCooldown;
             this.currentAmmo = currentAmmo;
             this.maxAmmo = maxAmmo;
+
+			darknessTexture.Origin.X = darknessTexture.Width / 2;
+			darknessTexture.Origin.Y = darknessTexture.Height / 2;
         }
 
 		public void PlacePlayer(float X, float Y)
@@ -95,7 +103,7 @@ namespace Aventuria.GameEntities.Players
         {
 			if(hurtFrames > 0) return;
 			TextureFrame = 0;
-			hurtFrames = 15;
+			hurtFrames = maxHurtFrames;
             SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
             soundManager.PlaySound(0.05f);
             View.SetScreenshake(4, 20);
@@ -133,6 +141,10 @@ namespace Aventuria.GameEntities.Players
         }
 
 		public override void EndLogic() {
+
+			if(Texture == null) Depth = -(int)Y;
+			else Depth = -(int)(Y + Texture.Height - Texture.Origin.Y);
+
 			//display hurt animation
 			if(hurtFrames > 0) {
 				Texture = hurtTexture;
@@ -147,12 +159,17 @@ namespace Aventuria.GameEntities.Players
 
 		public override void OnDestroy()
         {
+			if(wep != null) wep.Parent = null;
+
             EntitySpawner.Inventory.clearInventory();
             base.OnDestroy();
         }
 
-		public override void EndDraw() {
-			TextureManager.DrawMTexture(darknessTexture, 0, (int)X, (int)Y);
+		public override void BeginGUI() {
+			double darknessX = Raylib.GetScreenWidth() / View.Camera.Zoom * 0.5;
+			double darknessY = Raylib.GetScreenHeight() / View.Camera.Zoom * 0.5;
+
+			TextureManager.DrawMTexture(darknessTexture, 0, (int)darknessX, (int)darknessY);
 		}
 	}
 }

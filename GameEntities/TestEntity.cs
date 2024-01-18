@@ -10,6 +10,7 @@ using Raylib_cs;
 
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
+using Aventuria.GameEntities;
 
 namespace Aventuria.GameEntities
 {
@@ -79,6 +80,9 @@ namespace Aventuria.GameEntities
 
 			TextureManager.DrawMTextureExt(TextureManager.Get("wand"), 0, (int)Xpos, (int)Ypos, 1, YScale*XScale, (float)wandDir, Color.WHITE);
 			
+
+			bool check = Method.EntityCollisionLine(Position, Method.GetMouseWorldPosition(), typeof(Obsticle.CollisionObsticle)) != null;
+			Raylib.DrawLine((int)X, (int)Y, (int)Method.GetMouseWorldX(), (int)Method.GetMouseWorldY(), check ? Color.RED : Color.BLUE);
 		}
 	}
 }

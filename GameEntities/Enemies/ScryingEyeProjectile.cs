@@ -11,13 +11,16 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int lifetime = 300;
         private int time = 0;
+        private ScryingEye Source;
 
-        public ScryingEyeProjectile(float x, float y, double direction)
+        public ScryingEyeProjectile(float x, float y, double direction, ScryingEye source)
         {
+            Source = source;
+
             X = x;
             Y = y;
 
-            Speed = 4;
+            Speed = 3;
             Direction = direction;
 
             Texture = TextureManager.LoadMTexture("projectile_red", @"Objects\projectiles\projectile_red.png", new Vector2(8,8));
@@ -26,7 +29,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (time < lifetime && Program.layerList[Depth].Contains(EntitySpawner.scryingEye))
+            if (time < lifetime && Program.layerList[Depth].Contains(Source))
             {
                 if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
                 {

@@ -5,6 +5,7 @@ using Aventuria.TextureManagement;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -16,13 +17,10 @@ namespace Aventuria.GameEntities.Players
 
         public GunnerProj(float X, float Y, double Direction, double Speed, int projDmg) : base(X, Y, Direction, Speed, projDmg)
         {
-			Hitbox.Set(2, 2);
             lifeTimer = 20;
-        }
 
-        public override void OnDraw() // todo: remove this and add texture
-        {
-            Hitbox.Draw();
+			Texture = TextureManager.LoadMTexture("shotgunPellet", @"Objects\projectiles\pellet.png", new Vector2(8, 8), 1);
+			Hitbox.Set(2, 2, new Vector2(1,1));
         }
 
         public override void OnLogic()

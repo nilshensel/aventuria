@@ -43,6 +43,11 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction, Enemy exception = null)
         {
+			if(hurtFramesLeft > 0) {
+				Speed = 0;
+				return;
+			}
+
             Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
             if ((Method.EntityCollisionPlace(this, lookahead, typeof(CollisionObsticle)) == null
                 && Method.EntityCollisionPlace(this, lookahead, typeof(Enemy)) == null)
@@ -55,10 +60,6 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Speed = 0;
             }
-
-
-			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
-			if(facingDirection != 0) XScale = facingDirection;
         }
 
         public virtual void attack(int amount)
@@ -68,7 +69,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void takeDamage(double amount)
         {
-			if(hurtFramesLeft > 0) return;
+			//if(hurtFramesLeft > 0) return;
 			hurtFramesLeft = hurtFramesTarget;
 			Texture = hurtTexture;
 			TextureFrame = 0;
@@ -98,15 +99,17 @@ namespace Aventuria.GameEntities.Enemies
 			//idle texture
 			else Texture = idleTexture;
 
+			//face in walking direction
+			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
+			if(facingDirection != 0) XScale = facingDirection;
+
+
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
 			foreach (Projectile p in projectiles)
             {
-                if (p is not Sword) // todo: make sword undestroyable
-                {
-                    p.Destroy();
-                }
-                if (currentHP > 0)
+				p.Destroy();
+				if (currentHP > 0)
                 {
                     this.takeDamage(p.ProjDmg);
                 }

@@ -16,10 +16,10 @@ namespace Aventuria.GameEntities.Players
 	{
 		public int ultProjDmg;
 		public int bulletsPerShot;
-
+		
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
-				  int shotCooldown = 100, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
+				  int shotCooldown = 80, int dashCooldown = 120, int currentHP = 200, int maxHP = 300, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500, 
 				  int ultProjDmg = 300, int bulletsPerShot = 5)
 
@@ -27,30 +27,17 @@ namespace Aventuria.GameEntities.Players
 		{
 			this.ultProjDmg = ultProjDmg;
 			this.bulletsPerShot = bulletsPerShot;
+			
+			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(10, 10), 4);
+			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(10, 10), 6);
+			hurtTexture = TextureManager.LoadMTexture("dwarf_hurt", @"Objects\dwarf_hurt.png", new Vector2(10, 10), 2);
 
-			// todo : textures
-			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(7, 12), 4);
-			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(7, 12), 4);
+			wep = new GunnerWeapon();
+			wep.Parent = this;
 		}
 
-		public void ShootProjectile()
-		{
-			currentAmmo -= bulletsPerShot;
-
-			Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
-            SoundManager soundManager = new SoundManager("/Sounds/Gunner_Projectile.wav");
-            soundManager.PlaySound(0.03f);
-
-            int nr = bulletsPerShot / 2;
-			for (int i = -nr; i <= nr; i++)
-			{
-				new GunnerProj(X, Y, projectileDirection + i * 5, projSpeed, attackDmg);
-			}
-
-			remainingShotCooldown = shotCooldown;
-		}
+		public void ShootProjectile() { wep.Shoot(); }
+		
 
 		public override void Dash()
 		{
@@ -81,38 +68,33 @@ namespace Aventuria.GameEntities.Players
 		public override void OnLogic()
 		{
 			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
-
-			if (remainingShotCooldown > 0) remainingShotCooldown--;
+			
 			if (remainingDashCooldown > 0) remainingDashCooldown--;
 			if (remainingUltCooldown > 0) remainingUltCooldown--;
 			else ultimateUp = true;
+
+			if (!dashing && Method.EntityCollisionPlace(this, Position, typeof(CollisionObsticle)) != null)
+			{
+				takeDamage(maxHP / 10); // take damage if player is stuck in a wall after a dash
+			}
 
 			if (healUp)
 			{
 				Heal();
 			}
 
-			if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
-			{
-				ShootProjectile();
-			}
-            else if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo == 0 && !recharging)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/Gunner_Projectile_Empty.wav");
-                soundManager.PlaySound(0.1f);
-                remainingShotCooldown = 10;
-            }
-            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
-			{
-				Ultimate();
-			}
+
+			//shooting
+			if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT)) ShootProjectile();
+			
+			//ultimate
+			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F)) Ultimate();
+			
+
 
 			if (recharging)
 			{
 				Speed = 0;
-
-				//SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
-				//soundManager.PlaySound(0.1f);
 
 				if (currentAmmo >= maxAmmo)
 				{

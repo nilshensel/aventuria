@@ -17,47 +17,75 @@ namespace Aventuria.GameEntities.Players
 	internal class Melee : Player
 	{
 		// using shotCooldown for meele attack CD
-		// currentAmmo, maxAmmo for sword durability? recharge for ult repair
-		Sword sword;
+		Baton baton;
 		int invulnerabilityDuration; // player gains invunerability after dashing
 		int remainingInvulnerabilityCounter = 0;
 
 		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
-				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
-				  int shotCooldown = 8, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
-				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 200,
-				  int attackDmg = 80, int invulnerabilityDuration = 60)
+				  double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
+				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 250, int maxHP = 300, int healAmount = 50,
+				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 300,
+				  int attackDmg = 10, int invulnerabilityDuration = 60) 
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
-			sword = new Sword(X, Y, Direction, projSpeed, attackDmg);
-			Depth--; // put player above sword
+			baton = new Baton(X, Y, Direction, projSpeed, attackDmg, shotCooldown);
+
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
-			// todo : textures
-			idleTexture = TextureManager.LoadMTexture("lizard_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
-            movingTexture = TextureManager.LoadMTexture("lizard_run", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
+			idleTexture = TextureManager.LoadMTexture("meleePlayerIdle", @"Objects\melee_idle.png", new Vector2(10, 10), 4);
+            movingTexture = TextureManager.LoadMTexture("meleePlayerRun", @"Objects\melee_run.png", new Vector2(10, 10), 6);
+			hurtTexture = TextureManager.LoadMTexture("meleePlayerHurt", @"Objects\melee_hurt.png", new Vector2(10, 10), 2);
+		}
+
+		private ManagedTexture wandTexture = TextureManager.LoadMTexture("baton", @"Objects\baton.png", new Vector2(2, 20), 1);
+
+		public override void OnDraw() // draw baton and player 
+		{
+			int flip = 1;
+			if (Method.GetMouseWorldX() != X) flip = Math.Sign(Method.GetMouseWorldX() - X); // for flipping texture
+
+			double dir = Method.PointDirection(X, Y, Method.GetMouseWorldX(), Method.GetMouseWorldY());
+
+			if (remainingShotCooldown > 0)
+			{
+				TextureManager.DrawMTextureExt(
+					wandTexture,
+					0,
+					(int)(X) + flip,
+					(int)(Y),
+					1,
+					flip,
+					(float)dir - flip * remainingShotCooldown * 5,
+					Color.WHITE
+				);
+			}
+			else
+			{
+				TextureManager.DrawMTextureExt(
+					wandTexture,
+					0,
+					(int)(X) + flip,
+					(int)(Y),
+					1,
+					flip,
+					(float)dir,
+					Color.WHITE
+				);
+			}
+
+			DrawSelf(); // Draw player
 		}
 
 		public override void takeDamage(int amount)
 		{
-			if (remainingInvulnerabilityCounter == 0)
-			{
-				currentHP -= amount;
-				if (currentHP <= 0)
-				{
-					SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
-					soundManager.PlaySound(0.05f);
-					Destroy();
-					SaveLoadSystem.DeleteSaveFile();
-					Level.Load(new DeathScreen());
-				}
-			}
+			if(remainingInvulnerabilityCounter > 0) return;
+			base.takeDamage(amount);
 		}
 
 		public override void OnDestroy()
 		{
-			sword.Destroy();
+			baton.Destroy();
 			base.OnDestroy();
 		}
 
@@ -68,6 +96,11 @@ namespace Aventuria.GameEntities.Players
 			if (remainingInvulnerabilityCounter > 0) // todo: add invunerable texture
 			{
 				remainingInvulnerabilityCounter--;
+			}
+
+			if (!dashing && Method.EntityCollisionPlace(this, Position, typeof(CollisionObsticle)) != null)
+			{
+				takeDamage(maxHP / 10); // take damage if player is stuck in a wall after a dash
 			}
 
 			if (remainingShotCooldown > 0) remainingShotCooldown--;
@@ -84,7 +117,7 @@ namespace Aventuria.GameEntities.Players
 			if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0)
 			{
 				remainingShotCooldown = shotCooldown;
-				sword.Hit();
+				baton.Hit();
 			}
 
 			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
@@ -95,7 +128,7 @@ namespace Aventuria.GameEntities.Players
 				
 				for (int i = 0; i < 360; i += 60)
 				{
-					new MeleeUltProj(this, i, attackDmg);
+					new MeleeUltProj(this, i, 50);
 				}
 
 			}
@@ -142,9 +175,6 @@ namespace Aventuria.GameEntities.Players
 						if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(CollisionObsticle)) == null)
 						{ // only coliding on y-axis
 							Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
-
-							Texture = TextureManager.Get("melee_move");
-							TextureSpeed = 0.05f;
 						}
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{

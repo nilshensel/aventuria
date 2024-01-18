@@ -20,7 +20,7 @@ namespace Aventuria.GameEntities.Players
     {
         private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarknessWizard", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
 
-        public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
+        public Wizard(float X = 100, float Y = 100, int width = 8, int height = 11,
           double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 15, double projSpeed = 5,
           int shotCooldown = 20, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
           int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 180)
@@ -151,7 +151,7 @@ namespace Aventuria.GameEntities.Players
                         {
                             Dash();
                         }
-                        else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+                        else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
                         {
                             recharging = true;
                         }
@@ -162,7 +162,7 @@ namespace Aventuria.GameEntities.Players
                     Direction = 0;
                     Speed = 0;
 
-                    if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+                    if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
                     {
                         SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
                         soundManager.PlaySound(0.1f);
@@ -170,6 +170,11 @@ namespace Aventuria.GameEntities.Players
                     }
                 }
 
+            }
+            if(Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
+            {
+                Cheats();
+                wep.projectileDamage = int.MaxValue;
             }
         }
         public override void EndDraw()

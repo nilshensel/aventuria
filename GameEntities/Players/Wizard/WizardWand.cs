@@ -24,7 +24,7 @@ namespace Aventuria.GameEntities.Players {
 			shotSound = new SoundManager("/Sounds/Player_Projectile.wav");
 			shotSoundEmpty = new SoundManager("/Sounds/Player_Projectile_Empty.wav");
 
-			maxCooldown = 40;
+			maxCooldown = 30;
 
 			ammoPerShot = 1;
 
@@ -32,7 +32,7 @@ namespace Aventuria.GameEntities.Players {
 
 			projectileAmount = 1;
 			projectileSpeed = 4;
-			projectileDamage = 50;
+			projectileDamage = 75;
 		}
 	}
 }

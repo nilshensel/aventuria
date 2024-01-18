@@ -25,7 +25,7 @@ namespace Aventuria.GameEntities.Players
 				  double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
 				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 250, int maxHP = 300, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 300,
-				  int attackDmg = 10, int invulnerabilityDuration = 60) 
+				  int attackDmg = 15, int invulnerabilityDuration = 60) 
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
@@ -208,7 +208,13 @@ namespace Aventuria.GameEntities.Players
 						recharging = true;
 					}
 				}
+
 			}
-		}
+            if (Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
+            {
+                Cheats();
+                baton.attackDmg = 1000;
+            }
+        }
 	}
 }

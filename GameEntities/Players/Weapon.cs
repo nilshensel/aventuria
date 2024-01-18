@@ -59,7 +59,7 @@ namespace Aventuria.GameEntities.Players {
 		protected Type projectileType = typeof(GunnerProj);	//the type of the projectile the weapon will shoot
 		protected int projectileAmount = 1;	//how many projectiles the weapon shoots
 		protected int projectileSpeed = 4;	//how fast the projectiles move
-		protected int projectileDamage = 50;	//how much damage a projectile will deal
+		public int projectileDamage = 50;	//how much damage a projectile will deal
 		protected int projectileSpread = 0;	//
 
 

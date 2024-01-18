@@ -33,55 +33,59 @@ namespace Aventuria.GameEntities.Obsticle
         }
         public override void takeDamage(double amount)
         {
-			//particles
-			for(int i=0; i<Program.GameRandom.Next(1,3); i++) {
-
-				FXParticle particle = new FXParticle(
-					X + Texture.Width / 2,
-					Y + Texture.Height / 2,
-					paticleTexture,
-					0,
-					Program.GameRandom.Next(360),
-					Program.GameRandom.Next(1,3) * 0.75
-				);
-
-				particle.DrawRotation = Program.GameRandom.Next(360);
-				particle.Depth = Depth+1;
-
-				particle.Friction = 0.05;
-				particle.BounceOffSolid = true;
-				
-				particle.TextureFrame = Program.GameRandom.Next(paticleTexture.FrameCount);
-				particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
-			}
-
-            CurrentHP -= amount;
-            if (CurrentHP <= 100 && CurrentHP > 50)
+            if (amount > 0)
             {
-                TextureFrame = 1;
-                SoundManager soundManager = new SoundManager("/Sounds/Barrel3.wav");
-                soundManager.PlaySound(0.05f);
-            }
-            else if (CurrentHP <= 50 && CurrentHP > 0)
-            {
-                TextureFrame = 2;
-                SoundManager soundManager = new SoundManager("/Sounds/Barrel4.wav");
-                soundManager.PlaySound(0.05f);
-            }
-            else if (CurrentHP <= 0)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
-                soundManager.PlaySound(0.05f);
-                Destroy();
-                int itemType = Program.GameRandom.Next(0, 10);
-
-                switch (itemType)
+                //particles
+                for (int i = 0; i < Program.GameRandom.Next(1, 3); i++)
                 {
-                    case 1:
-                        new HealthPack(X, Y);
-                        break;
-                    default:
-                        break;
+
+                    FXParticle particle = new FXParticle(
+                        X + Texture.Width / 2,
+                        Y + Texture.Height / 2,
+                        paticleTexture,
+                        0,
+                        Program.GameRandom.Next(360),
+                        Program.GameRandom.Next(1, 3) * 0.75
+                    );
+
+                    particle.DrawRotation = Program.GameRandom.Next(360);
+                    particle.Depth = Depth + 1;
+
+                    particle.Friction = 0.05;
+                    particle.BounceOffSolid = true;
+
+                    particle.TextureFrame = Program.GameRandom.Next(paticleTexture.FrameCount);
+                    particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
+                }
+
+                CurrentHP -= amount;
+                if (CurrentHP <= 100 && CurrentHP > 50)
+                {
+                    TextureFrame = 1;
+                    SoundManager soundManager = new SoundManager("/Sounds/Barrel3.wav");
+                    soundManager.PlaySound(0.05f);
+                }
+                else if (CurrentHP <= 50 && CurrentHP > 0)
+                {
+                    TextureFrame = 2;
+                    SoundManager soundManager = new SoundManager("/Sounds/Barrel4.wav");
+                    soundManager.PlaySound(0.05f);
+                }
+                else if (CurrentHP <= 0)
+                {
+                    SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
+                    soundManager.PlaySound(0.05f);
+                    Destroy();
+                    int itemType = Program.GameRandom.Next(0, 10);
+
+                    switch (itemType)
+                    {
+                        case 1:
+                            new HealthPack(X, Y);
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
         }

@@ -11,9 +11,12 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int lifetime = 300;
         private int time = 0;
+        private ScryingEye Source;
 
-        public ScryingEyeProjectile(float x, float y, double direction)
+        public ScryingEyeProjectile(float x, float y, double direction, ScryingEye source)
         {
+            Source = source;
+
             X = x;
             Y = y;
 
@@ -26,7 +29,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (time < lifetime && Program.layerList[Depth].Contains(EntitySpawner.scryingEye))
+            if (time < lifetime && Program.layerList[Depth].Contains(Source))
             {
                 if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
                 {

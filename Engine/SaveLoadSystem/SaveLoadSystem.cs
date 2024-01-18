@@ -23,13 +23,28 @@ namespace Aventuria.Engine.SaveSystem
 	{
 		static string saveFilePath = "..\\..\\..\\savefile.bin";
 
-		public static void DeleteSaveFile()
-		{
-			File.Delete(saveFilePath);
+        public static void SetFilePath(bool permanent)
+        {
+            if (permanent)
+            {
+                saveFilePath = "..\\..\\..\\savefile.bin";
+            }
+            else
+            {
+                saveFilePath = "..\\..\\..\\tempsavefile.bin";
+            }
+        }
+
+        public static void DeleteSaveFile(bool permanent = true)
+        {
+            SetFilePath(permanent);
+            File.Delete(saveFilePath);
 		}
 
-		public static void SaveFile()
+		public static void SaveFile(bool permanent = true)
 		{
+			SetFilePath(permanent);
+
 			BinaryFormatter formatter = new BinaryFormatter();
 
 			FileStream stream = new FileStream(saveFilePath, FileMode.Create);
@@ -41,10 +56,11 @@ namespace Aventuria.Engine.SaveSystem
 			stream.Close();
 		}
 
-		public static void LoadFile()
-		{
+		public static void LoadFile(bool permanent = true)
+        {
+            SetFilePath(permanent);
 
-			if (File.Exists(saveFilePath))
+            if (File.Exists(saveFilePath))
 			{
 				BinaryFormatter formatter = new BinaryFormatter();
 

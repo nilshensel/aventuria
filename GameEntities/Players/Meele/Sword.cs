@@ -18,29 +18,26 @@ namespace Aventuria.GameEntities.Players
 		public bool attacking = false;
 		public int attackDmg;
 
-		public float attackDistance = 30;
-		public int hitDuration = 5;
+		public float attackDistance = 25;
+		public int hitDuration;
+		double hitSpeed;
 
 		int remainingBuff = 0;
 
-		public Sword(float X, float Y, double direction, double speed, int attackDmg) : base(X, Y, direction, speed, 0)
+		public Sword(float X, float Y, double direction, double speed, int attackDmg, int hitDuration) : base(X, Y, direction, speed, 0)
 		{
-			Depth--;
+			lifeTimer = 0; // Lifetimer is used for sword distance while attacking
 			IsPersistent = true;
 			this.attackDmg = attackDmg;
-			this.lifeTimer = 1; // Lifetimer is used for sword distance while attacking
+			this.hitDuration = hitDuration;
+			hitSpeed = attackDistance / hitDuration;
 
-			Hitbox.Set(5, 5, new(7, 2));
-
-			//prepare sprite for baton
-			TextureManager.LoadMTexture("baton", @"Objects\baton.png", new(10, 18));
-			Texture = TextureManager.Get("baton");
+			Hitbox.Set(8, 8, new(7, 2));
 		}
 
 		public override void OnDraw() // todo: remove this and add texture
 		{
-			base.OnDraw();
-			//Hitbox.Draw();
+			Hitbox.Draw();
 		}
 
 		public override void OnLogic()
@@ -50,7 +47,7 @@ namespace Aventuria.GameEntities.Players
 
 			double swordDirection = Method.PointDirection(EntitySpawner.player.Position, mousePos);
 
-			double hitSpeed = attackDistance / hitDuration;
+
 
 			if (attacking)
 			{
@@ -59,8 +56,6 @@ namespace Aventuria.GameEntities.Players
 
 				X = EntitySpawner.player.X + (float)horizontalSpeed * lifeTimer;
 				Y = EntitySpawner.player.Y + (float)verticalSpeed * lifeTimer;
-
-				DrawRotation = swordDirection-lifeTimer*10;
 
 
 				if (lifeTimer == hitDuration - 1) // let sword deal damage for one frame then end attack
@@ -73,8 +68,6 @@ namespace Aventuria.GameEntities.Players
 			}
 			else
 			{
-				DrawRotation = swordDirection;
-
 				double horizontalSpeed = Method.LengthDirectionX(10, swordDirection);
 				double verticalSpeed = Method.LengthDirectionY(10, swordDirection);
 
@@ -87,10 +80,8 @@ namespace Aventuria.GameEntities.Players
 
 		public void Hit()
 		{
-			lifeTimer = 1;
+			lifeTimer = 0;
 			attacking = true;
 		}
-
-		// add sword durability
 	}
 }

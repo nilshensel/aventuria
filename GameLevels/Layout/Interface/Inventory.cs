@@ -18,7 +18,9 @@ namespace Aventuria.GameLevels.Layout.Interface
         private static UIButton[] inventoryButton = new UIButton[4];
         private static bool[] buttonStatus = new bool[4];
 
-        public Inventory(int marginright, int marginbottom, Items.Items initial)
+		public Items.Items[] GetInventoryItems { get => inventoryItem; }
+
+		public Inventory(int marginright, int marginbottom, Items.Items initial)
         {
             MarginTop = Defaults.WindowHeight - (marginbottom + 16);
             MarginLeft = Defaults.WindowWidth - (marginright + tile.Width);

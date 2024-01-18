@@ -18,12 +18,14 @@ namespace Aventuria.Engine.Methods
         public static ScryingEye scryingEye;
         public static SkeletonWizard skeletonWizard;
         public static int Characternr;
+
         // stored values for save/load
         public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
-
         public static Chest currentLevelChest;
-
+        public static SavePoint currentSavePoint;
+        
         private static int cellWidth = 16;
+
 
         public static void spawnPlayer()
         {

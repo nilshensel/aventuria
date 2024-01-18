@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Players
 
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
-				  int shotCooldown = 100, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
+				  int shotCooldown = 80, int dashCooldown = 120, int currentHP = 200, int maxHP = 300, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500, 
 				  int ultProjDmg = 300, int bulletsPerShot = 5)
 
@@ -87,6 +87,11 @@ namespace Aventuria.GameEntities.Players
 			if (remainingUltCooldown > 0) remainingUltCooldown--;
 			else ultimateUp = true;
 
+			if (!dashing && Method.EntityCollisionPlace(this, Position, typeof(CollisionObsticle)) != null)
+			{
+				takeDamage(maxHP / 10); // take damage if player is stuck in a wall after a dash
+			}
+
 			if (healUp)
 			{
 				Heal();
@@ -110,9 +115,6 @@ namespace Aventuria.GameEntities.Players
 			if (recharging)
 			{
 				Speed = 0;
-
-				//SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
-				//soundManager.PlaySound(0.1f);
 
 				if (currentAmmo >= maxAmmo)
 				{

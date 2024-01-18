@@ -60,24 +60,25 @@ namespace Aventuria.Engine.SaveSystem
 
 		public static void LoadGameData(GameData gd)
 		{
+			EntitySpawner.Characternr = gd.playerSelection;
+
 			// Set to saved level
 			if (gd.currentLevel == "Level1")
 			{
 				Defaults.DefaultLevel = new Level1();
-				Level.Load(Defaults.DefaultLevel);
 			}
 			else if (gd.currentLevel == "Level2")
 			{
+				EntitySpawner.spawnPlayer();
 				Defaults.DefaultLevel = new Level2();
-				EntitySpawner.player = new Player();
-				Level.Load(Defaults.DefaultLevel);
 			}
 			else if (gd.currentLevel == "BossLevel")
 			{
+				EntitySpawner.spawnPlayer();
 				Defaults.DefaultLevel = new BossLevel();
-				EntitySpawner.player = new Player();
-				Level.Load(Defaults.DefaultLevel);
 			}
+
+			Level.Load(Defaults.DefaultLevel);
 
 			EntitySpawner.player.PlacePlayer(gd.playerX, gd.playerY);
 
@@ -88,11 +89,12 @@ namespace Aventuria.Engine.SaveSystem
 			EntitySpawner.player.hasKey = gd.hasKey;
 			EntitySpawner.player.ultimateUp = gd.ultimateUp;
 			EntitySpawner.player.remainingUltCooldown = gd.remaningUltCooldown;
+			EntitySpawner.player.remainingDashCooldown = gd.remaningDashCooldown;
 			EntitySpawner.player.healUp = gd.healUp;
 			EntitySpawner.player.movementSpeed = gd.playerMovementSpeed;
 			EntitySpawner.player.attackDmg = gd.playerProjDamage;
 
-			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++)
+			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++) 
 			{
 				if (EntitySpawner.currentLevelDestroyableObsticles?[i] != null)
 				{
@@ -105,65 +107,68 @@ namespace Aventuria.Engine.SaveSystem
 					}
 					else
 					{
-						EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(dmgTaken);
+						EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(dmgTaken); // this also spawns the secret room by destryoign the secreot door 
 					}
 				}
 			}
 
+			if (EntitySpawner.player.hasKey) // all enemies are already dead 
+			{
+				List<Entity> enemies = Entity.GetAll(typeof(Enemy));
+				foreach (Enemy e in enemies)
+				{
+					e.Destroy();
+				}
+			}
 
-			//if (gd.chestLooted && gd.currentLevel != "BossLevel") // chest only on level 1 and 2 
-			//{
-			//	EntitySpawner.currentLevelChest.isOpen = true;
-			//	EntitySpawner.currentLevelChest.itemSpawned = true;
+			if (gd.chestLooted)
+			{
+				EntitySpawner.currentLevelChest.itemSpawned = true;
+				EntitySpawner.currentLevelChest.isOpen = true;
+				EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
+			}
 
-			//	EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
-			//}
+			EntitySpawner.currentSavePoint.saved = true; // this disables saving on the same level after loading game file
+			EntitySpawner.currentSavePoint.Texture = TextureManager.Get("active");
 
-			//EntitySpawner.Inventory.ClearInventory();
 
-			//for (int i = 0; i < 3; i++)
-			//{
-			//	if (gd.inventoryItems[i] == "HealthPack")
-			//	{
-			//		HealthPack tempItem = new HealthPack(0, 0);
-			//		EntitySpawner.Inventory.addItem(tempItem);
-			//		tempItem.Destroy();
+			// Load Inventory
+			EntitySpawner.Inventory.clearInventory();
 
-			//	}
-			//	else if (gd.inventoryItems[i] == "Key")
-			//	{
-			//		Key tempItem = new Key(0, 0);
-			//		EntitySpawner.Inventory.addItem(tempItem);
-			//		tempItem.Destroy();
-			//	}
-			//	else if (gd.inventoryItems[i] == "PowerUpDamage")
-			//	{
-			//		PowerUpDamage tempItem = new PowerUpDamage(0, 0);
-			//		EntitySpawner.Inventory.addItem(tempItem);
-			//		tempItem.Destroy();
-			//	}
-			//	else if (gd.inventoryItems[i] == "PowerUpHealth")
-			//	{
-			//		PowerUpHealth tempItem = new PowerUpHealth(0, 0);
-			//		EntitySpawner.Inventory.addItem(tempItem);
-			//		tempItem.Destroy();
-			//	}
-			//	else if (gd.inventoryItems[i] == "PowerUpSpeed")
-			//	{
-			//		PowerUpSpeed tempItem = new PowerUpSpeed(0, 0);
-			//		EntitySpawner.Inventory.addItem(tempItem);
-			//		tempItem.Destroy();
-			//	}
-			//}
+			if (EntitySpawner.player.hasKey)
+			{
+				Key temp = new Key(0, 0);
+				EntitySpawner.Inventory.addItem(temp);
+				temp.Destroy();
+			}
 
-			//if (EntitySpawner.player.hasKey) // all enemies are already dead 
-			//{
-			//	List<Entity> enemies = Entity.GetAll(typeof(Enemy));
-			//	foreach (Enemy e in enemies)
-			//	{
-			//		e.Destroy();
-			//	}
-			//}
+			for (int i = 0; i < 3; i++)
+			{
+				if (gd.inventoryItems[i] == nameof(HealthPack))
+				{
+					HealthPack temp = new HealthPack(0, 0);
+					EntitySpawner.Inventory.addItem(temp);
+					temp.Destroy();
+				}
+				else if (gd.inventoryItems[i] == nameof(PowerUpHealth))
+				{
+					PowerUpHealth temp = new PowerUpHealth(0, 0);
+					EntitySpawner.Inventory.addItem(temp);
+					temp.Destroy();
+				}
+				else if (gd.inventoryItems[i] == nameof(PowerUpDamage))
+				{
+					PowerUpDamage temp = new PowerUpDamage(0, 0);
+					EntitySpawner.Inventory.addItem(temp);
+					temp.Destroy();
+				}
+				else if (gd.inventoryItems[i] == nameof(PowerUpSpeed))
+				{
+					PowerUpSpeed temp = new PowerUpSpeed(0, 0);
+					EntitySpawner.Inventory.addItem(temp);
+					temp.Destroy();
+				}
+			}
 		}
 	}
 }

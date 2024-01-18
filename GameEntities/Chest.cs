@@ -22,6 +22,12 @@ internal class Chest : Entity
         Texture = TextureManager.Get("chestOpen");
         isOpen = false; // Initialize as closed
         itemSpawned = false;
+
+        if (EntitySpawner.currentLevelChest != null)
+        {
+			EntitySpawner.currentLevelChest.Destroy();
+		}
+        EntitySpawner.currentLevelChest = this;
     }
 
 	public override void OnLogic()

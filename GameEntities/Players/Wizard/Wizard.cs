@@ -21,9 +21,9 @@ namespace Aventuria.GameEntities.Players
         private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarknessWizard", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
 
         public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
-          double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 15, double projSpeed = 5,
+          double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 15, double projSpeed = 5,
           int shotCooldown = 20, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
-          int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 300)
+          int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 180)
 
             : base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
         {
@@ -71,7 +71,12 @@ namespace Aventuria.GameEntities.Players
             if (remainingUltCooldown > 0) remainingUltCooldown--;
             else ultimateUp = true;
 
-            if (healUp)
+			if (!dashing && Method.EntityCollisionPlace(this, Position, typeof(CollisionObsticle)) != null)
+			{
+				takeDamage(maxHP / 10); // take damage if player is stuck in a wall after a dash
+			}
+
+			if (healUp)
             {
                 Heal();
             }
@@ -91,7 +96,7 @@ namespace Aventuria.GameEntities.Players
                 Ultimate();
             }
 
-            if (recharging)
+			if (recharging)
             {
                 Speed = 0;
                 if (currentAmmo == maxAmmo)
@@ -103,7 +108,6 @@ namespace Aventuria.GameEntities.Players
                     currentAmmo += 1;
                 }
             }
-
             else if (dashing)
             {
                 dashDurationCounter++;

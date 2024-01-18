@@ -2,11 +2,13 @@
 using Aventuria.GameEntities;
 using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
+using Aventuria.GameEntities.Players;
 using Aventuria.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Metadata.Ecma335;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,7 +19,8 @@ namespace Aventuria.Engine.SaveSystem
         // Level Data 
         public string currentLevel;
 
-        // Player Data
+		// Player Data
+		public int playerSelection;
         public float playerX;
         public float playerY;
         public double playerMovementSpeed;
@@ -29,14 +32,10 @@ namespace Aventuria.Engine.SaveSystem
         public bool hasKey;
         public bool ultimateUp;
         public int remaningUltCooldown;
+        public int remaningDashCooldown;
         public bool healUp;
 
-
-        // Todo: Enemy and Item Data ... 
-        public bool secretDoorDiscovered;
         public bool chestLooted;
-
-        public bool keyLooted;
 
         public int[] destroyableObsticleHPs;
 
@@ -45,20 +44,24 @@ namespace Aventuria.Engine.SaveSystem
 
 		public GameData()
         {
-            currentLevel = Defaults.DefaultLevel.ToString();
+			playerSelection = EntitySpawner.Characternr;
+			currentLevel = Defaults.DefaultLevel.ToString();
             playerX = EntitySpawner.player.X;
-            playerY = EntitySpawner.player.Y;
+            playerY = EntitySpawner.player.Y; 
+
             playerCurrentHP = EntitySpawner.player.currentHP;
 			playerMaxHP = EntitySpawner.player.maxHP;
+
             currentAmmo = EntitySpawner.player.currentAmmo;
             hasKey = EntitySpawner.player.hasKey;
             ultimateUp = EntitySpawner.player.ultimateUp;
 			remaningUltCooldown = EntitySpawner.player.remainingUltCooldown;
+			remaningDashCooldown = EntitySpawner.player.remainingDashCooldown;
+
             healUp = EntitySpawner.player.healUp;
+
             playerMovementSpeed = EntitySpawner.player.movementSpeed;
 			playerProjDamage = EntitySpawner.player.attackDmg;
-
-			//chestLooted = EntitySpawner.currentLevelChest.isOpen;
 
 			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];
 
@@ -67,31 +70,32 @@ namespace Aventuria.Engine.SaveSystem
                 destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
 			}
 
-   //         Items.Items[] items = EntitySpawner.Inventory.GetItems();
-   //         for (int i = 0; i < 3; i++)
-   //         {
-			//	if (items[i] is HealthPack)
-   //             {
-   //                 inventoryItems[i] = "HealthPack";
-			//	}
-			//	else if (items[i] is Key)
-			//	{
-			//		inventoryItems[i] = "Key";
-			//	}
-			//	else if (items[i] is PowerUpHealth)
-			//	{
-			//		inventoryItems[i] = "PowerUpHealth";
-			//	}
-			//	else if (items[i] is PowerUpDamage)
-			//	{
-			//		inventoryItems[i] = "PowerUpDamage";
-			//	}
-			//	else if (items[i] is PowerUpSpeed)
-			//	{
-			//		inventoryItems[i] = "PowerUpSpeed";
-			//	}
-			//}
+            chestLooted = EntitySpawner.currentLevelChest.isOpen;
 
-		}
-    }
+
+			Items.Items[] items = EntitySpawner.Inventory.GetInventoryItems;
+
+            for (int i = 0; i < 3; i++)
+            {
+                if (items[i+1] is HealthPack)
+                {
+                    inventoryItems[i] = nameof(HealthPack);
+                }
+                else if (items[i+1] is PowerUpHealth)
+                {
+                    inventoryItems[i] = nameof(PowerUpHealth);
+                }
+                else if (items[i+1] is PowerUpDamage)
+                {
+                    inventoryItems[i] = nameof(PowerUpDamage);
+                }
+                else if (items[i+1] is PowerUpSpeed)
+                {
+                    inventoryItems[i] = nameof(PowerUpSpeed);
+                }
+            }
+
+        }
+
+	}
 }

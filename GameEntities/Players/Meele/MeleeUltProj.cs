@@ -19,7 +19,7 @@ namespace Aventuria.GameEntities.Players
 		public MeleeUltProj(Melee m, double direction, int dmg) : base(0, 0, direction, 0, dmg)
 		{
 			this.m = m;
-			this.lifeTimer = 300;
+			this.lifeTimer = 180;
 
 			Hitbox.Set(3, 3);
 		}

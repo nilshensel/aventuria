@@ -103,11 +103,8 @@ namespace Aventuria.GameEntities.Enemies
 
 			foreach (Projectile p in projectiles)
             {
-                if (p is not Sword) // todo: make sword undestroyable
-                {
-                    p.Destroy();
-                }
-                if (currentHP > 0)
+				p.Destroy();
+				if (currentHP > 0)
                 {
                     this.takeDamage(p.ProjDmg);
                 }

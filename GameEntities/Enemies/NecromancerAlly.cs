@@ -13,9 +13,12 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int initialAttackCD;
         private int moveCD;
+        private Necromancer Source;
 
-        public NecromancerAlly(float x, float y) : base()
+        public NecromancerAlly(float x, float y, Necromancer source) : base()
         {
+            Source = source;
+
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 120;
@@ -50,7 +53,7 @@ namespace Aventuria.GameEntities.Enemies
 
             if(moveCD <= 0)
             {
-                if (!Program.layerList[Depth].Contains(EntitySpawner.necromancer))
+                if (!Program.layerList[Depth].Contains(Source))
                 {
                     takeDamage(MaxHP);
                 }
@@ -62,7 +65,7 @@ namespace Aventuria.GameEntities.Enemies
                 }
                 else
                 {
-                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position), EntitySpawner.necromancer);
+                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position), Source);
                     AttackCD--;
                 }
             }

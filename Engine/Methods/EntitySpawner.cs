@@ -12,72 +12,70 @@ namespace Aventuria.Engine.Methods
     {
         public static Inventory Inventory;
         public static Player player;
-        public static GoblinBomb goblinB;
-        public static GoblinSword goblinS;
-        public static Necromancer necromancer;
-        public static ScryingEye scryingEye;
-        public static SkeletonWizard skeletonWizard;
         public static int Characternr;
 
         // stored values for save/load
         public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
         public static Chest currentLevelChest;
         public static SavePoint currentSavePoint;
-        
+
         private static int cellWidth = 16;
 
 
-        public static void spawnPlayer()
+        public static void spawnPlayer(float x = 32, float y = 32)
         {
             switch (Characternr)
             {
                 case (0):
-                    player = new Wizard(32, 32);
+                    player = new Wizard(x, y);
                     break;
                 case (1):
-                    player = new Gunner(32, 32);
+                    player = new Gunner(x, y);
                     break;
                 case (2):
-                    player = new Melee(32, 32);
+                    player = new Melee(x, y);
                     break;
                 default:
                     break;
             }
         }
 
-        public static void spawnGoblinBomb(LevelBuilder level, int x = 0, int y = 0, bool random = true)
+        public static void spawnGoblinBomb(LevelBuilder level, float x = 0, float y = 0)
         {
-            goblinB = new GoblinBomb(x, y);
-            if (random)
+            GoblinBomb goblinB = new GoblinBomb(x, y);
+            if (x == 0 && y == 0)
             {
                 randomPosition(goblinB, level);
             }
         }
 
-        public static void spawnGoblinSword(LevelBuilder level, int x = 0, int y = 0, bool random = true)
+        public static void spawnGoblinSword(LevelBuilder level, float x = 0, float y = 0)
         {
-            goblinS = new GoblinSword(x, y);
-            if (random)
+            GoblinSword goblinS = new GoblinSword(x, y);
+            if (x == 0 && y == 0)
             {
                 randomPosition(goblinS, level);
             }
         }
 
-        public static void spawnNecromacer(LevelBuilder level, int x = 0, int y = 0, bool random = true)
+        public static void spawnNecromacer(LevelBuilder level, float x = 0, float y = 0)
         {
-            necromancer = new Necromancer(160, 400);
+            Necromancer necromancer = new Necromancer(x, y);
+            if (x == 0 && y == 0)
+            {
+                randomPosition(necromancer, level);
+            }
         }
 
-        public static void spawnScryingEye(LevelBuilder level, int x = 0, int y = 0, bool random = true)
+        public static void spawnScryingEye(LevelBuilder level, float x = 0, float y = 0)
         {
             ScryingEyePillar pillar = new ScryingEyePillar(x, y);
-            scryingEye = new ScryingEye(x, y);
+            ScryingEye scryingEye = new ScryingEye(x, y);
 
-            float prevHitboxHeight = pillar.Hitbox.Height;
-            Vector2 prevHitboxOffset = pillar.Hitbox.Offset;
-
-            if (random)
+            if (x == 0 && y == 0)
             {
+                float prevHitboxHeight = pillar.Hitbox.Height;
+                Vector2 prevHitboxOffset = pillar.Hitbox.Offset;
                 pillar.Hitbox.Set(pillar.Hitbox.Width, pillar.Hitbox.Height + 6, new Vector2(0, 10));
                 randomPosition(pillar, level);
                 pillar.Hitbox.Set(pillar.Hitbox.Width, prevHitboxHeight, prevHitboxOffset);
@@ -86,10 +84,10 @@ namespace Aventuria.Engine.Methods
             scryingEye.Position = pillar.Position - new Vector2(0, 6);
         }
 
-        public static void spawnSkeletonWizard(LevelBuilder level, int x = 0, int y = 0, bool random = true)
+        public static void spawnSkeletonWizard(LevelBuilder level, float x = 0, float y = 0)
         {
-            skeletonWizard = new SkeletonWizard(x, y);
-            if (random)
+            SkeletonWizard skeletonWizard = new SkeletonWizard(x, y);
+            if (x == 0 && y == 0)
             {
                 randomPosition(skeletonWizard, level);
             }

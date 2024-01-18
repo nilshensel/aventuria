@@ -12,8 +12,16 @@ using Aventuria.Engine.SoundManagement;
 namespace Aventuria.GameEntities.Players {
 	internal class Weapon : Entity {
 		
-		public Player? Parent = null; //the player that is currently holding the weapon	
-		
+		private Player? parent = null; //the player that is currently holding the weapon	
+		public Player? Parent { 
+			get => parent;
+			set {
+				parent = value;
+
+				IsPersistent = value.IsPersistent;
+			}
+		}
+
 		#region visual
 			protected ManagedTexture? casingTexture;	//the texture of the casing particle
 			protected int casingAmount = 0;				//the amount of casings the gun will create when shooting
@@ -25,11 +33,9 @@ namespace Aventuria.GameEntities.Players {
 		#endregion
 
 		#region sounds
-			
 			protected SoundManager? shotSound;	//the sound that plas when the weapon is shot
 			protected SoundManager? shotSoundEmpty = new SoundManager("/Sounds/Gunner_Projectile_Empty.wav");	//the sound that plays when the weapon is shot but the parent is out of ammo
 			protected SoundManager? reloadSound; //the sound that plays when the weapon's cooldown reaches 0
-
 		#endregion
 
 		protected double currentDistance { get => weaponDistance - 4 * cooldownAmount; }	//how far the gun will be drawn away from the parent
@@ -122,6 +128,11 @@ namespace Aventuria.GameEntities.Players {
 
 		public override void EndLogic() {
 			if(Parent == null) return;
+			if(!Parent.IsAlive) {
+				Parent = null;
+				return;
+			}
+
 			if(Depth != Parent.Depth) Depth = Parent.Depth;
 			
 			Direction = Method.PointDirection(Parent.Position, Method.GetMouseWorldPosition()); 

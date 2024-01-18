@@ -24,19 +24,58 @@ namespace Aventuria.GameEntities.Players
 
 		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
-				  int shotCooldown = 8, int dashCooldown = 60, int currentHP = 150, int maxHP = 200, int healAmount = 50,
+				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 200, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 180,
-				  int attackDmg = 80, int invulnerabilityDuration = 60)
+				  int attackDmg = 300, int invulnerabilityDuration = 60)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
-			sword = new Sword(X, Y, Direction, projSpeed, attackDmg);
+			sword = new Sword(X, Y, Direction, projSpeed, attackDmg, shotCooldown);
 			Depth--; // put player above sword
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			// todo : textures
 			idleTexture = TextureManager.LoadMTexture("lizard_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
             movingTexture = TextureManager.LoadMTexture("lizard_run", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
+		}
+
+		private ManagedTexture wandTexture = TextureManager.LoadMTexture("baton", @"Objects\baton.png", new Vector2(2, 20), 1);
+
+		public override void OnDraw() // draw baton and player 
+		{
+			int flip = 1;
+			if (Method.GetMouseWorldX() != X) flip = Math.Sign(Method.GetMouseWorldX() - X); // for flipping texture
+
+			double dir = Method.PointDirection(X, Y, Method.GetMouseWorldX(), Method.GetMouseWorldY());
+
+			if (remainingShotCooldown > 0)
+			{
+				TextureManager.DrawMTextureExt(
+					wandTexture,
+					0,
+					(int)(X) + flip,
+					(int)(Y),
+					1,
+					flip,
+					(float)dir - flip * remainingShotCooldown * 5,
+					Color.WHITE
+				);
+			}
+			else
+			{
+				TextureManager.DrawMTextureExt(
+					wandTexture,
+					0,
+					(int)(X) + flip,
+					(int)(Y),
+					1,
+					flip,
+					(float)dir,
+					Color.WHITE
+				);
+			}
+
+			DrawSelf(); // Draw player
 		}
 
 		public override void takeDamage(int amount)

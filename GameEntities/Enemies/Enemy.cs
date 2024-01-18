@@ -43,6 +43,11 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction, Enemy exception = null)
         {
+			if(hurtFramesLeft > 0) {
+				Speed = 0;
+				return;
+			}
+
             Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
             if ((Method.EntityCollisionPlace(this, lookahead, typeof(CollisionObsticle)) == null
                 && Method.EntityCollisionPlace(this, lookahead, typeof(Enemy)) == null)

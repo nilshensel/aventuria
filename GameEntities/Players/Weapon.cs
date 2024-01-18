@@ -154,7 +154,7 @@ namespace Aventuria.GameEntities.Players {
 		public override void EndDraw() {
 			//smoke particles
 			if(smokeTexture != null) {
-				if(cooldown > 0 && cooldown % Math.Min(20, maxCooldown) == 0) {
+				if(cooldown > 0 && cooldown % Math.Min(15, maxCooldown) == 0) {
 					FXParticle projectile = new FXParticle(
 						(int)barrelX,
 						(int)barrelY,

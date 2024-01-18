@@ -15,6 +15,8 @@ namespace Aventuria.GameEntities.Enemies
         private int moveCD;
         private Necromancer Source;
 
+		private ManagedTexture boneTexture = TextureManager.LoadMTexture("necromancerAllyBone", @"Objects\FX\FXBone.png", new Vector2(8, 8), 3);
+
         public NecromancerAlly(float x, float y, Necromancer source) : base()
         {
             Source = source;
@@ -79,6 +81,28 @@ namespace Aventuria.GameEntities.Enemies
             base.takeDamage(amount);
             SoundManager soundManager = new SoundManager("/Sounds/Skeleton_Damage.wav");
             soundManager.PlaySound(0.05f);
+
+			//particles
+			for(int i=0; i<Program.GameRandom.Next(1,3); i++) {
+
+				FXParticle particle = new FXParticle(
+					X,
+					Y,
+					boneTexture,
+					0,
+					Program.GameRandom.Next(360),
+					Program.GameRandom.Next(1,3) * 0.75
+				);
+
+				particle.DrawRotation = Program.GameRandom.Next(360);
+				particle.Depth = Depth+1;
+
+				particle.Friction = 0.05;
+				particle.BounceOffSolid = true;
+				
+				particle.TextureFrame = Program.GameRandom.Next(boneTexture.FrameCount);
+				particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
+			}
         }
     }
 }

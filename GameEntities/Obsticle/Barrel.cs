@@ -24,7 +24,7 @@ namespace Aventuria.GameEntities.Obsticle
 
             X = 16 * x;
             Y = 16 * y - 5;
-            Hitbox.Set(16, 21);
+            Hitbox.Set(16, 21, new Vector2(-1, -2));
             MaxHP = 150;
             CurrentHP = MaxHP;
             TextureManager.LoadMTexture("Barrel", @"Objects\props\Barrel.png", new Vector2(0, 0), 3);
@@ -89,7 +89,11 @@ namespace Aventuria.GameEntities.Obsticle
                 }
             }
         }
-	}
+        public override void BeginDraw()
+        {
+            Hitbox.Draw();
+        }
+    }
 }
 
 

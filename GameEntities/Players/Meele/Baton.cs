@@ -102,13 +102,6 @@ namespace Aventuria.GameEntities.Players
 				}
 			}
 		}
-
-		public override void OnDraw()
-		{
-			base.OnDraw();
-			Hitbox.Draw();
-		}
-
 		public void Hit()
 		{
 			lifeTimer = 1;

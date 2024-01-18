@@ -23,10 +23,10 @@ namespace Aventuria.GameEntities.Players
 		int remainingInvulnerabilityCounter = 0;
 
 		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
-				  double movementSpeed = 3, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
-				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 200, int maxHP = 200, int healAmount = 50,
-				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 180,
-				  int attackDmg = 300, int invulnerabilityDuration = 60)
+				  double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
+				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 250, int maxHP = 300, int healAmount = 50,
+				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 300,
+				  int attackDmg = 10, int invulnerabilityDuration = 60) 
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
@@ -139,7 +139,7 @@ namespace Aventuria.GameEntities.Players
 				
 				for (int i = 0; i < 360; i += 60)
 				{
-					new MeleeUltProj(this, i, attackDmg);
+					new MeleeUltProj(this, i, 50);
 				}
 
 			}

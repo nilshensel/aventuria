@@ -22,23 +22,21 @@ namespace Aventuria.GameEntities.Players
 		public int hitDuration;
 		double hitSpeed;
 
-		int remainingBuff = 0;
-
 		public Sword(float X, float Y, double direction, double speed, int attackDmg, int hitDuration) : base(X, Y, direction, speed, 0)
 		{
 			lifeTimer = 0; // Lifetimer is used for sword distance while attacking
 			IsPersistent = true;
-			this.attackDmg = attackDmg;
 			this.hitDuration = hitDuration;
+			this.attackDmg = attackDmg;
 			hitSpeed = attackDistance / hitDuration;
 
 			Hitbox.Set(8, 8, new(7, 2));
 		}
 
-		public override void OnDraw() // todo: remove this and add texture
-		{
-			Hitbox.Draw();
-		}
+		//public override void OnDraw()
+		//{
+		//	Hitbox.Draw();
+		//}
 
 		public override void OnLogic()
 		{
@@ -58,13 +56,20 @@ namespace Aventuria.GameEntities.Players
 				Y = EntitySpawner.player.Y + (float)verticalSpeed * lifeTimer;
 
 
-				if (lifeTimer == hitDuration - 1) // let sword deal damage for one frame then end attack
+				if (lifeTimer == hitDuration/2)
 				{
 					projDmg = attackDmg;
+				}				
+
+				if (lifeTimer == hitDuration - 1)
+				{
 					attacking = false;
 				}
+				else
+				{
 
-				lifeTimer++;
+					lifeTimer++;
+				}
 			}
 			else
 			{

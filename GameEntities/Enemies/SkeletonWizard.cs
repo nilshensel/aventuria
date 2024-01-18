@@ -32,7 +32,7 @@ namespace Aventuria.GameEntities.Enemies
         {
             if (CDCounter >= AttackCD && !Program.layerList[Depth].Contains(projectile))
             {
-                projectile = new SkeletonWizardProjectile(X, Y - 12);
+                projectile = new SkeletonWizardProjectile(X, Y - 12, this);
                 CDCounter = 0;
             }
             else

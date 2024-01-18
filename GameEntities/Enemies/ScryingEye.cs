@@ -70,7 +70,7 @@ namespace Aventuria.GameEntities.Enemies
 					if(AttackCD > 0) AttackCD--;
 					else {
 						for(int i = 0; i <= 360; i+=45) {
-							new ScryingEyeProjectile(X, Y, i);
+							new ScryingEyeProjectile(X, Y, i, this);
 						}
 
 						AttackCD = initialAttackCD;

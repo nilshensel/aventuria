@@ -45,7 +45,7 @@ namespace Aventuria.GameEntities.Enemies
             {
                 for(int i = 0; i < 6; i++)
                 {
-                    new NecromancerAlly(X, Y);
+                    new NecromancerAlly(X, Y, this);
                 }
                 ultCD = initialUltCD;
             }
@@ -53,7 +53,7 @@ namespace Aventuria.GameEntities.Enemies
             {
                 SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile.wav");
                 soundManager.PlaySound(0.05f);
-                new NecromancerProjectile(X, Y, Method.PointDirection(Position, EntitySpawner.player.Position));
+                new NecromancerProjectile(X, Y, Method.PointDirection(Position, EntitySpawner.player.Position), this);
                 AttackCD = initialAttackCD;
             }
             else

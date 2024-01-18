@@ -18,7 +18,7 @@ namespace Aventuria.GameLevels
         {
             BossLevelLayout bosslevel = new BossLevelLayout();
             EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
-            EntitySpawner.spawnNecromacer(bosslevel);
+            EntitySpawner.spawnNecromacer(bosslevel, 160, 400);
             for (int i = 0; i < 5; i++)
             {
                 EntitySpawner.spawnScryingEye(bosslevel);

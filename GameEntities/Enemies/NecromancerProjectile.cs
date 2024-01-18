@@ -16,9 +16,12 @@ namespace Aventuria.GameEntities.Enemies
     {
         private int lifetime = 300;
         private int time = 0;
+        private Necromancer Source;
 
-        public NecromancerProjectile(float x, float y, double direction)
+        public NecromancerProjectile(float x, float y, double direction, Necromancer source)
         {
+            Source = source;
+
             X = x;
             Y = y;
 			
@@ -34,7 +37,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public override void OnLogic()
         {
-            if (time < lifetime && Program.layerList[Depth].Contains(EntitySpawner.necromancer))
+            if (time < lifetime && Program.layerList[Depth].Contains(Source))
             {
                 if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
                 {

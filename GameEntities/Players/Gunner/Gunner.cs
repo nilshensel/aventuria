@@ -27,10 +27,10 @@ namespace Aventuria.GameEntities.Players
 		{
 			this.ultProjDmg = ultProjDmg;
 			this.bulletsPerShot = bulletsPerShot;
-
-			// todo : textures
-			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(7, 12), 4);
-			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(7, 12), 4);
+			
+			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(10, 10), 4);
+			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(10, 10), 6);
+			hurtTexture = TextureManager.LoadMTexture("dwarf_hurt", @"Objects\dwarf_hurt.png", new Vector2(10, 10), 2);
 		}
 
 		public void ShootProjectile()

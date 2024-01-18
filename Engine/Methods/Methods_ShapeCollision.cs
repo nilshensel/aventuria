@@ -1,10 +1,56 @@
-﻿using System.Numerics;
+﻿//using System.Drawing;
+using System.Numerics;
 using Raylib_cs;
 
 namespace Aventuria.Methods
 {
 	public static partial class Method
 	{
+
+		#region lines
+
+		/// <summary>
+		/// checks if line is colliding with any entity of a given type
+		/// </summary>
+		/// <param name="lineStart"></param>
+		/// <param name="lineEnd"></param>
+		/// <param name="collisionPoint"></param>
+		/// <param name="entityType"></param>
+		/// <returns> Entity </returns>
+		public static Entity? EntityCollisionLine(Vector2 lineStart, Vector2 lineEnd, out Vector2 collisionPoint, Type? entityType = null) {
+			List<Entity> copyList = FindAllEntitiesOfType(entityType);
+			copyList.RemoveAll(entity => !entity.Hitbox.Enabled);
+
+			collisionPoint = new Vector2();
+
+			Entity e;
+			for(int i=0; i<copyList.Count; i++) {
+				//get entity
+				e = copyList[i];
+
+				//get all sides of entity hitbox
+				Vector2[,] linePairs = new Vector2[,] {
+					{ new Vector2(e.Hitbox.Left, e.Hitbox.Top), new Vector2(e.Hitbox.Left, e.Hitbox.Bottom)},	//left
+					{ new Vector2(e.Hitbox.Left, e.Hitbox.Top), new Vector2(e.Hitbox.Right, e.Hitbox.Top)},		//top
+					{ new Vector2(e.Hitbox.Right, e.Hitbox.Top), new Vector2(e.Hitbox.Right, e.Hitbox.Bottom)},	//right
+					{ new Vector2(e.Hitbox.Left, e.Hitbox.Bottom), new Vector2(e.Hitbox.Right, e.Hitbox.Bottom)},	//bottom
+				};
+
+				//check each side and if there's a collision return entity
+				for(int j=0; j<4; j++) {
+					if((bool)Raylib.CheckCollisionLines(lineStart, lineEnd, linePairs[j, 0], linePairs[j, 1], ref collisionPoint)) {
+						return e;
+					}
+				}
+			}
+
+			return null;
+		}
+		public static Entity? EntityCollisionLine(Vector2 lineStart, Vector2 lineEnd, Type? entityType = null) {
+			return EntityCollisionLine(lineStart, lineEnd, out _, entityType);
+		}
+
+		#endregion
 
 		#region rectangles
 

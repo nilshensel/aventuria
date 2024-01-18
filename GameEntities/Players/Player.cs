@@ -142,6 +142,10 @@ namespace Aventuria.GameEntities.Players
         }
 
 		public override void EndLogic() {
+
+			if(Texture == null) Depth = -(int)Y;
+			else Depth = -(int)(Y + Texture.Height - Texture.Origin.Y);
+
 			//display hurt animation
 			if(hurtFrames > 0) {
 				Texture = hurtTexture;
@@ -162,8 +166,11 @@ namespace Aventuria.GameEntities.Players
             base.OnDestroy();
         }
 
-		public override void EndDraw() {
-			TextureManager.DrawMTexture(darknessTexture, 0, (int)X, (int)Y);
+		public override void BeginGUI() {
+			double darknessX = Raylib.GetScreenWidth() / View.Camera.Zoom * 0.5;
+			double darknessY = Raylib.GetScreenHeight() / View.Camera.Zoom * 0.5;
+
+			TextureManager.DrawMTexture(darknessTexture, 0, (int)darknessX, (int)darknessY);
 		}
         
         protected void Cheats()

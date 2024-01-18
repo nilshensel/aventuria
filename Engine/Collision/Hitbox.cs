@@ -45,12 +45,12 @@ namespace Aventuria.Collision
 			get => rect.Height;
 			set => rect.Height = value;
 		}
-
+		
 		public float Left { get => Rect.X; }
 		public float Top { get => Rect.Y; }
 		public float Right { get => Rect.X + Width; }
 		public float Bottom { get => Rect.Y + Height; }
-
+		
 
 		//constructors
 		public Hitbox() {}

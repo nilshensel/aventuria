@@ -18,9 +18,7 @@ namespace Aventuria.GameEntities.Players
 {
     internal class Wizard : Player
     {
-        private ManagedTexture darknessTexture = TextureManager.LoadMTexture("playerDarknessWizard", @"Objects\UI\darkness_new.png", new Vector2(400, 400), 1);
-
-        public Wizard(float X = 100, float Y = 100, int width = 8, int height = 11,
+        public Wizard(float X = 100, float Y = 100, int width = 8, int height = 8,
           double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 15, double projSpeed = 5,
           int shotCooldown = 20, int dashCooldown = 120, int currentHP = 150, int maxHP = 150, int healAmount = 50,
           int currentAmmo = 30, int maxAmmo = 60, int projDamage = 50, int ultCD = 180)
@@ -176,10 +174,6 @@ namespace Aventuria.GameEntities.Players
                 Cheats();
                 wep.projectileDamage = int.MaxValue;
             }
-        }
-        public override void EndDraw()
-        {
-            TextureManager.DrawMTexture(darknessTexture, 0, (int)X, (int)Y);
         }
     }
 }

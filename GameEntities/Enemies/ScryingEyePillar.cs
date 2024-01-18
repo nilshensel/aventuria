@@ -16,8 +16,6 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x; 
             Y = y;
-            Hitbox.Set(16, 16);
-
             TextureManager.LoadMTexture("eye_pillar", @"Objects\enemies\eye\eye_pillar.png", new Vector2(8, 4));
             Texture = TextureManager.Get("eye_pillar");
 

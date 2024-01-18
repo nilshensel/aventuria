@@ -69,8 +69,8 @@ namespace Aventuria.Engine.Methods
 
         public static void spawnScryingEye(LevelBuilder level, float x = 0, float y = 0)
         {
-            ScryingEyePillar pillar = new ScryingEyePillar(x, y);
-            ScryingEye scryingEye = new ScryingEye(x, y);
+            ScryingEyePillar pillar = new ScryingEyePillar(x * 16 + 8, y * 16 + 8);
+            ScryingEye scryingEye = new ScryingEye(x * 16 + 8, y * 16 + 8);
 
             if (x == 0 && y == 0)
             {

@@ -27,9 +27,9 @@ namespace Aventuria.GameEntities.Players {
 
 			ammoPerShot = 6;
 
-			projectileAmount = 6;
+			projectileAmount = 4;
 			projectileSpeed = 4;
-			projectileDamage = 100;	//only one projectile hits at a time anyway
+			projectileDamage = 50;	//only one projectile hits at a time anyway
 			projectileSpread = 5;
 		}
 	}

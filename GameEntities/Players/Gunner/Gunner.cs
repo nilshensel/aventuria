@@ -17,7 +17,7 @@ namespace Aventuria.GameEntities.Players
 		public int ultProjDmg;
 		public int bulletsPerShot;
 		
-		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
+		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 10,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
 				  int shotCooldown = 80, int dashCooldown = 120, int currentHP = 200, int maxHP = 300, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500, 
@@ -31,8 +31,8 @@ namespace Aventuria.GameEntities.Players
 			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(10, 10), 4);
 			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(10, 10), 6);
 			hurtTexture = TextureManager.LoadMTexture("dwarf_hurt", @"Objects\dwarf_hurt.png", new Vector2(10, 10), 2);
-
-			wep = new GunnerWeapon();
+            Hitbox.Set(width, height, new Vector2(4, -1));
+            wep = new GunnerWeapon();
 			wep.Parent = this;
 		}
 
@@ -98,7 +98,8 @@ namespace Aventuria.GameEntities.Players
 
 				if (currentAmmo >= maxAmmo)
 				{
-					recharging = false;
+
+                    recharging = false;
 					currentAmmo = maxAmmo;
 				}
 				else
@@ -171,7 +172,7 @@ namespace Aventuria.GameEntities.Players
 						{
 							Dash();
 						}
-						else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+						else if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
 						{
 							recharging = true;
 						}
@@ -182,13 +183,19 @@ namespace Aventuria.GameEntities.Players
 					Direction = 0;
 					Speed = 0;
 
-					if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo <= maxAmmo)
+					if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
 					{
-
-						recharging = true;
+                        SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
+                        soundManager.PlaySound(0.1f);
+                        recharging = true;
 					}
 				}
 			}
-		}
+            if (Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
+            {
+                Cheats();
+                wep.projectileDamage = int.MaxValue;
+            }
+        }
 	}
 }

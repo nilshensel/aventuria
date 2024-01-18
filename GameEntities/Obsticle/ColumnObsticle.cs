@@ -8,13 +8,14 @@ namespace Aventuria.GameEntities.Obsticle
     {
         public ColumnObsticle(int X, int Y, int width = 16, int height = 37)
         {
-			Depth = 9998;
+			Depth = -3;
 
-			Hitbox.Set(width, height);
+			Hitbox.Set(13, 8, new Vector2(-1, -16));
             this.X = 16 * X;
-            this.Y = 16 * Y -5;
+            this.Y = 16 * Y ;
             TextureManager.LoadMTexture("column", @"Objects\column.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("column");
+            new ColumnObsticleBottom((int)this.X,(int)this. Y);
         }
     }
 }

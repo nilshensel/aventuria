@@ -34,6 +34,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         {
             if (Raylib.IsKeyDown(KeyboardKey.KEY_P))
             {
+                EntitySpawner.player.Destroy();
                 SaveLoadSystem.SaveFile(false);
                 Level.Load(new PauseScreen());
             }

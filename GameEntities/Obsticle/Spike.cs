@@ -14,7 +14,7 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Spike : Entity
     {
-        private int lifeTimer = 30;
+        private int lifeTimer = 10;
         public Spike(float x, float y) : base()
         {
 			Depth = 9998;

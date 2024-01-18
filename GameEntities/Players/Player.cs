@@ -152,6 +152,8 @@ namespace Aventuria.GameEntities.Players
 
 		public override void OnDestroy()
         {
+			if(wep != null) wep.Parent = null;
+
             EntitySpawner.Inventory.clearInventory();
             base.OnDestroy();
         }

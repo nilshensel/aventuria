@@ -18,7 +18,13 @@ namespace Aventuria.GameEntities.Players {
 			set {
 				parent = value;
 
-				IsPersistent = value.IsPersistent;
+				if(value != null) {
+					IsPersistent = value.IsPersistent;
+				}
+
+				else {
+					IsPersistent = false;
+				}
 			}
 		}
 
@@ -129,7 +135,7 @@ namespace Aventuria.GameEntities.Players {
 		public override void EndLogic() {
 			if(Parent == null) return;
 			if(!Parent.IsAlive) {
-				Parent = null;
+				parent = null;
 				return;
 			}
 

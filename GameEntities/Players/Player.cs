@@ -48,6 +48,7 @@ namespace Aventuria.GameEntities.Players
         public bool recharging = false;
 
 		public int hurtFrames = 0;
+		public int maxHurtFrames = 15;
 
         public Inventory inventory;
 		
@@ -67,6 +68,8 @@ namespace Aventuria.GameEntities.Players
             Hitbox.Set(width, height, new Vector2(4, 4));
             IsPersistent = true;
             View.followEntity = this;
+
+			TextureSpeed = 0.15f;
 
             this.X = X;
             this.Y = Y;
@@ -100,7 +103,7 @@ namespace Aventuria.GameEntities.Players
         {
 			if(hurtFrames > 0) return;
 			TextureFrame = 0;
-			hurtFrames = 15;
+			hurtFrames = maxHurtFrames;
             SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
             soundManager.PlaySound(0.05f);
             View.SetScreenshake(4, 20);

@@ -34,9 +34,9 @@ namespace Aventuria.GameEntities.Players
 			Depth--; // put player above sword
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
-			// todo : textures
-			idleTexture = TextureManager.LoadMTexture("lizard_idle", @"Objects\lizard_idle.png", new Vector2(8, 22), 4);
-            movingTexture = TextureManager.LoadMTexture("lizard_run", @"Objects\lizard_run.png", new Vector2(8, 22), 4);
+			idleTexture = TextureManager.LoadMTexture("meleePlayerIdle", @"Objects\melee_idle.png", new Vector2(10, 10), 4);
+            movingTexture = TextureManager.LoadMTexture("meleePlayerRun", @"Objects\melee_run.png", new Vector2(10, 10), 6);
+			hurtTexture = TextureManager.LoadMTexture("meleePlayerHurt", @"Objects\melee_hurt.png", new Vector2(10, 10), 2);
 		}
 
 		private ManagedTexture wandTexture = TextureManager.LoadMTexture("baton", @"Objects\baton.png", new Vector2(2, 20), 1);
@@ -80,18 +80,8 @@ namespace Aventuria.GameEntities.Players
 
 		public override void takeDamage(int amount)
 		{
-			if (remainingInvulnerabilityCounter == 0)
-			{
-				currentHP -= amount;
-				if (currentHP <= 0)
-				{
-					SoundManager soundManager = new SoundManager("/Sounds/Player_Damage.wav");
-					soundManager.PlaySound(0.05f);
-					Destroy();
-					SaveLoadSystem.DeleteSaveFile();
-					Level.Load(new DeathScreen());
-				}
-			}
+			if(remainingInvulnerabilityCounter > 0) return;
+			base.takeDamage(amount);
 		}
 
 		public override void OnDestroy()
@@ -186,9 +176,6 @@ namespace Aventuria.GameEntities.Players
 						if (moveDirectionX != 0 && Method.EntityCollisionPlace(this, X + moveDirectionX * (float)Speed, Y, typeof(CollisionObsticle)) == null)
 						{ // only coliding on y-axis
 							Direction = moveDirectionX == -1 ? 180 : 0; // change to horizontal direction
-
-							Texture = TextureManager.Get("melee_move");
-							TextureSpeed = 0.05f;
 						}
 						else if (moveDirectionY != 0 && Method.EntityCollisionPlace(this, X, Y + moveDirectionY * (float)Speed, typeof(CollisionObsticle)) == null) // only coliding on x-axis
 						{

@@ -16,7 +16,7 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Barrel : DestroyableObsticle
     {
-		private ManagedTexture paticleTexture = TextureManager.LoadMTexture("barrel_particles", @"Objects\FX\barrelParticles.png", new Vector2(8, 8), 8);
+		private ManagedTexture paticleTexture = TextureManager.LoadMTexture("barrel_particles", @"Objects\FX\barrelParticles.png", new Vector2(8, 8), 4);
 
         public Barrel(float x, float y) : base()
         {
@@ -45,6 +45,7 @@ namespace Aventuria.GameEntities.Obsticle
 					Program.GameRandom.Next(1,3) * 0.75
 				);
 
+				particle.DrawRotation = Program.GameRandom.Next(360);
 				particle.Depth = Depth+1;
 
 				particle.Friction = 0.05;

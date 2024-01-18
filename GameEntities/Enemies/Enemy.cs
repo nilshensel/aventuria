@@ -64,7 +64,7 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void takeDamage(double amount)
         {
-			if(hurtFramesLeft > 0) return;
+			//if(hurtFramesLeft > 0) return;
 			hurtFramesLeft = hurtFramesTarget;
 			Texture = hurtTexture;
 			TextureFrame = 0;

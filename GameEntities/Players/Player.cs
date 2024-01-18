@@ -42,6 +42,8 @@ namespace Aventuria.GameEntities.Players
         public int remainingDashCooldown = 0;
         public int remainingUltCooldown = 0;
         public int rechargingCounter = 0;
+		
+		public Weapon? wep;
 
         public bool recharging = false;
 

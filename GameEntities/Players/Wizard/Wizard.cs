@@ -31,20 +31,11 @@ namespace Aventuria.GameEntities.Players
             movingTexture = TextureManager.LoadMTexture("wizard_move", @"Objects\wizard_move.png", new Vector2(10, 10), 6);
 			hurtTexture = TextureManager.LoadMTexture("wizard_hurt", @"Objects\wizard_hurt.png", new Vector2(10, 10), 2);
 
+			wep = new WizardWand();
+			wep.Parent = this;
         }
 
-        public void ShootProjectile()
-        {
-            currentAmmo--;
-
-            Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
-
-            double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
-
-            new WizardProj(X, Y, projectileDirection, projSpeed, attackDmg); // fix projectile position
-
-            remainingShotCooldown = shotCooldown;
-        }
+        public void ShootProjectile() { wep.Shoot(); }
 
         public void Ultimate()
         {
@@ -66,7 +57,6 @@ namespace Aventuria.GameEntities.Players
         {
             if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
-            if (remainingShotCooldown > 0) remainingShotCooldown--;
             if (remainingDashCooldown > 0) remainingDashCooldown--;
             if (remainingUltCooldown > 0) remainingUltCooldown--;
             else ultimateUp = true;
@@ -81,20 +71,12 @@ namespace Aventuria.GameEntities.Players
                 Heal();
             }
 
-            if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo > 0 && !recharging)
-            {
-                ShootProjectile();
-            }
-            else if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo == 0 && !recharging)
-            {
-                SoundManager soundManager = new SoundManager("/Sounds/Player_Projectile_Empty.wav");
-                soundManager.PlaySound(0.02f);
-                remainingShotCooldown = shotCooldown;
-            }
-            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
-            {
-                Ultimate();
-            }
+			//shooting
+			if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT)) ShootProjectile();
+
+			//ultimate
+            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F)) Ultimate();
+            
 
 			if (recharging)
             {

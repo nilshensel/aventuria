@@ -30,7 +30,7 @@ namespace Aventuria.GameEntities.Enemies
         {
 			if(particleTimer > 0) particleTimer--;
 			else {
-				Entity particle = new FXParticle(
+				FXParticle particle = new FXParticle(
 					X + Program.GameRandom.Next(-3, 4),
 					Y + Program.GameRandom.Next(-3, 4),
 					particleTexture,

@@ -20,7 +20,7 @@ namespace Aventuria.GameEntities.Enemies
             CurrentHP = MaxHP;
             AttackCD = 180;
 
-            idleTexture = TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(7, 7), 2);
+            idleTexture = TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(7, 7), 4);
             movingTexture = TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(7, 7), 6);
 			hurtTexture = TextureManager.LoadMTexture("gobsword_hurt", @"Objects\enemies\goblinsword\gobsword_hurt.png", new Vector2(7, 7), 2);
 

@@ -22,7 +22,6 @@ internal class Chest : Entity
         Texture = TextureManager.Get("chestOpen");
         isOpen = false; // Initialize as closed
         itemSpawned = false;
-        new ESymbole(this.X,this.Y, this, 20f);
     }
 
 	public override void OnLogic()
@@ -41,14 +40,19 @@ internal class Chest : Entity
         {
             float interactionRange = 20.0f;
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
-            if (distance <= interactionRange && Raylib.IsKeyDown(KeyboardKey.KEY_E) && isOpen == false)
+            if (distance <= interactionRange && isOpen == false)
             {
-                SoundManager soundManager = new SoundManager("/Sounds/chest_open.wav");
-                soundManager.PlaySound(0.1f);
-                TextureSpeed = 0.08f;
-                isOpen = true;
+                ESymbole eSymbole = new ESymbole(this.X, this.Y, this, 20f);
+                if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+                {
+                    SoundManager soundManager = new SoundManager("/Sounds/chest_open.wav");
+                    soundManager.PlaySound(0.1f);
+                    TextureSpeed = 0.08f;
+                    isOpen = true;
+                    eSymbole.Destroy();
+                }
             }
-            
+
         }
     }
 

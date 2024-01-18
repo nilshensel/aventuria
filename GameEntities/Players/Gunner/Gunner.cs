@@ -19,8 +19,8 @@ namespace Aventuria.GameEntities.Players
 
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
-				  int shotCooldown = 25, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
-				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 25, int ultCD = 500, 
+				  int shotCooldown = 100, int dashCooldown = 120, int currentHP = 300, int maxHP = 400, int healAmount = 100,
+				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500, 
 				  int ultProjDmg = 300, int bulletsPerShot = 5)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
@@ -40,9 +40,10 @@ namespace Aventuria.GameEntities.Players
 			Vector2 mousePos = new Vector2((float)Method.GetMouseWorldX(), (float)Method.GetMouseWorldY());
 
 			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
+            SoundManager soundManager = new SoundManager("/Sounds/Gunner_Projectile.wav");
+            soundManager.PlaySound(0.03f);
 
-
-			int nr = bulletsPerShot / 2;
+            int nr = bulletsPerShot / 2;
 			for (int i = -nr; i <= nr; i++)
 			{
 				new GunnerProj(X, Y, projectileDirection + i * 5, projSpeed, attackDmg);
@@ -95,8 +96,13 @@ namespace Aventuria.GameEntities.Players
 			{
 				ShootProjectile();
 			}
-
-			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
+            else if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT) && remainingShotCooldown == 0 && currentAmmo == 0 && !recharging)
+            {
+                SoundManager soundManager = new SoundManager("/Sounds/Gunner_Projectile_Empty.wav");
+                soundManager.PlaySound(0.1f);
+                remainingShotCooldown = 10;
+            }
+            if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F))
 			{
 				Ultimate();
 			}

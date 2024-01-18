@@ -24,7 +24,7 @@ namespace Aventuria.Items
         }
         public override void Effect()
         {
-            EntitySpawner.player.movementSpeed += 1;
+            EntitySpawner.player.movementSpeed += 0.2;
         }
     }
 }

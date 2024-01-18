@@ -55,10 +55,6 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Speed = 0;
             }
-
-
-			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
-			if(facingDirection != 0) XScale = facingDirection;
         }
 
         public virtual void attack(int amount)
@@ -97,6 +93,11 @@ namespace Aventuria.GameEntities.Enemies
 
 			//idle texture
 			else Texture = idleTexture;
+
+			//face in walking direction
+			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
+			if(facingDirection != 0) XScale = facingDirection;
+
 
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 

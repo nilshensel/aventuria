@@ -18,6 +18,7 @@ namespace Aventuria.Engine.Methods
         public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
         public static Chest currentLevelChest;
         public static SavePoint currentSavePoint;
+        public static List<Entity> currentlvlEnemies;
 
         private static int cellWidth = 16;
 

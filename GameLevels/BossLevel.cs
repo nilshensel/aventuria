@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Aventuria.Engine.Methods;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameLevels.Layout;
 using Aventuria.Methods;
 
@@ -28,7 +29,10 @@ namespace Aventuria.GameLevels
 
             soundManager = new SoundManager("/Sounds/BossLevel.mp3");
             soundManager.PlaySound(0.05f);
-        }
+
+			// for save/load
+			EntitySpawner.currentlvlEnemies = Entity.GetAll(typeof(Enemy));
+		}
 
         public override string ToString() => "BossLevel";
         public override void OnEnd()

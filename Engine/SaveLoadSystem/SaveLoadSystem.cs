@@ -136,6 +136,27 @@ namespace Aventuria.Engine.SaveSystem
 					e.Destroy();
 				}
 			}
+			else
+			{
+				// Load Enemies
+				int ind = 0;
+				foreach (Enemy e in EntitySpawner.currentlvlEnemies) // this should have the same enemies loaded by the current level
+				{
+					if (gd.enemyHP[ind] <= 0) // Enemy already dead
+					{
+						e.Destroy();
+						//e.takeDamage(e.MaxHP);
+					}
+					else // enemy 
+					{
+						double dmgTaken = e.MaxHP - gd.enemyHP[ind];
+						e.takeDamage(dmgTaken);
+						e.X = gd.enemyPos[ind, 0];
+						e.Y = gd.enemyPos[ind, 1];
+					}
+					ind++;
+				}
+			}
 
 			if (gd.chestLooted)
 			{

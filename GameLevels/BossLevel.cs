@@ -17,7 +17,7 @@ namespace Aventuria.GameLevels
         SoundManager? soundManager;
         public override void OnStart()
         {
-            EntitySpawner.spawnPlayer();
+            //EntitySpawner.spawnPlayer();
             BossLevelLayout bosslevel = new BossLevelLayout();
             EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
             EntitySpawner.spawnNecromacer(bosslevel, 160, 400);

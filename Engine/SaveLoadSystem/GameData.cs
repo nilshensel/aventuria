@@ -42,6 +42,9 @@ namespace Aventuria.Engine.SaveSystem
         // Inventory
         public string[] inventoryItems = new string[3];
 
+        public int[] enemyHP;
+        public int[,] enemyPos;
+
 		public GameData()
         {
 			playerSelection = EntitySpawner.Characternr;
@@ -70,7 +73,6 @@ namespace Aventuria.Engine.SaveSystem
                 destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
 			}
 
-
             if(EntitySpawner.currentLevelChest != null)
             {
                 chestLooted = EntitySpawner.currentLevelChest.isOpen;
@@ -79,7 +81,6 @@ namespace Aventuria.Engine.SaveSystem
             {
                 chestLooted = false;
             }
-
 
 			Items.Items[] items = EntitySpawner.Inventory.GetInventoryItems;
 
@@ -103,7 +104,27 @@ namespace Aventuria.Engine.SaveSystem
                 }
             }
 
-        }
+            // Store Enemy HP and Pos
+
+            enemyHP = new int[EntitySpawner.currentlvlEnemies.Count];
+
+            int c = 0;
+            foreach (Enemy e in EntitySpawner.currentlvlEnemies)
+            {
+                enemyHP[c++] = (int) e.CurrentHP;
+            }
+
+			enemyPos = new int[EntitySpawner.currentlvlEnemies.Count, 2];
+			int k = 0;
+			foreach (Enemy e in EntitySpawner.currentlvlEnemies)
+			{
+				enemyPos[k, 0] = (int)e.X;
+				enemyPos[k, 1] = (int)e.Y;
+                k++;
+                
+			}
+
+		}
 
 	}
 }

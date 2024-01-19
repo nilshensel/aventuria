@@ -1,5 +1,6 @@
 ﻿using Aventuria.Engine.SaveSystem;
 using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.GameLevels;
 using Aventuria.Methods;
@@ -22,7 +23,7 @@ namespace Aventuria.GameEntities.Players
 		int remainingInvulnerabilityCounter = 0;
 
 		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
-				  double movementSpeed = 2.5, int dashSpeed = 10, int dashDuration = 8, double projSpeed = 5,
+				  double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 8, double projSpeed = 5,
 				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 250, int maxHP = 300, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 300,
 				  int attackDmg = 15, int invulnerabilityDuration = 60) 
@@ -142,6 +143,7 @@ namespace Aventuria.GameEntities.Players
 				if (dashDurationCounter >= dashDuration
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
+				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ScryingEyePillar)) != null
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
 				{
 					dashing = false;

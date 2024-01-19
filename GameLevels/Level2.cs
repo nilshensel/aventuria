@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Aventuria.Engine.Methods;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameLevels.Layout;
 using Aventuria.Items;
 using Aventuria.Methods;
@@ -34,7 +35,10 @@ namespace Aventuria.GameLevels
             EntitySpawner.player.hasKey = false;
             soundManager = new SoundManager("/Sounds/Game.ogg");
             soundManager.PlaySound(0.1f);
-        }
+
+			// for save/load
+			EntitySpawner.currentlvlEnemies = Entity.GetAll(typeof(Enemy));
+		}
         public override string ToString() => "Level2";
         public override void OnEnd()
         {

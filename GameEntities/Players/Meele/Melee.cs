@@ -24,9 +24,9 @@ namespace Aventuria.GameEntities.Players
 
 		public Melee(float X = 100, float Y = 100, int width = 8, int height = 8,
 				  double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 8, double projSpeed = 5,
-				  int shotCooldown = 20, int dashCooldown = 60, int currentHP = 250, int maxHP = 300, int healAmount = 50,
-				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 300,
-				  int attackDmg = 15, int invulnerabilityDuration = 60) 
+				  int shotCooldown = 20, int dashCooldown = 180, int currentHP = 200, int maxHP = 200, int healAmount = 50,
+				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 360,
+				  int attackDmg = 8, int invulnerabilityDuration = 60) 
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{

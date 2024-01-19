@@ -101,7 +101,7 @@ namespace Aventuria.GameLevels.Layout
 			EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles 
 			    new SecretDoor(17, 15, this),
 			    new Barrel(7, 1),
-                new Barrel(27, 5),
+                new Barrel(28, 5),
                 new Barrel(27, 9),
                 new Barrel(28, 9),
                 new Barrel(28, 8),

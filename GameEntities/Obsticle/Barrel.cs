@@ -89,10 +89,6 @@ namespace Aventuria.GameEntities.Obsticle
                 }
             }
         }
-        public override void BeginDraw()
-        {
-            Hitbox.Draw();
-        }
     }
 }
 

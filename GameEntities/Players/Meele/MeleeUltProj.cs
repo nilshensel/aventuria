@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Aventuria.TextureManagement;
 
 namespace Aventuria.GameEntities.Players
 {
@@ -21,11 +22,9 @@ namespace Aventuria.GameEntities.Players
 			this.m = m;
 			this.lifeTimer = 180;
 
-			Hitbox.Set(3, 3);
-		}
-		public override void OnDraw() // todo
-		{
-			Hitbox.Draw();
+			Hitbox.Set(3, 3, new(4,4));
+
+			Texture = TextureManager.LoadMTexture("MeleeUlt", @"Objects\projectiles\projectile_red.png", new Vector2(4, 4), 1);
 		}
 
 		public Vector2 FuturePos()

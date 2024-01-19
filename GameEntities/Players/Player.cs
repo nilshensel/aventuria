@@ -112,6 +112,7 @@ namespace Aventuria.GameEntities.Players
             currentHP -= amount;
             if (currentHP <= 0)
             {
+                EntitySpawner.Inventory.clearInventory();
                 Destroy();
                 SaveLoadSystem.DeleteSaveFile();
                 Level.Load(new DeathScreen());
@@ -161,8 +162,6 @@ namespace Aventuria.GameEntities.Players
 		public override void OnDestroy()
         {
 			if(wep != null) wep.Parent = null;
-
-            EntitySpawner.Inventory.clearInventory();
             base.OnDestroy();
         }
 

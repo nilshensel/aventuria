@@ -31,14 +31,36 @@ namespace Aventuria.GameLevels.Layout.Interface
             TextureManager.DrawMTexture(button, 0, MarginLeft, MarginTop);
         }
 
-        public override void OnLogic()
-        {
-            if (Raylib.IsKeyDown(KeyboardKey.KEY_P))
-            {
-                EntitySpawner.player.Destroy();
-                SaveLoadSystem.SaveFile(false);
-                Level.Load(new PauseScreen());
-            }
-        }
-    }
+  //      public override void OnLogic()
+  //      {
+		//	if (Raylib.IsKeyDown(KeyboardKey.KEY_P))
+		//	{
+		//		EntitySpawner.player.Destroy();
+		//		SaveLoadSystem.SaveFile(false);
+		//		Level.Load(new PauseScreen());
+		//	}
+		//}
+
+		public override void EndLogic() // todo
+		{
+			if (Raylib.IsKeyDown(KeyboardKey.KEY_P))
+			{
+				EntitySpawner.player.Destroy();
+				SaveLoadSystem.SaveFile(false);
+				Level.Load(new PauseScreen());
+				DestroyKeys(); // deletes keys spawned by pausing game
+			}
+
+		}
+
+		public void DestroyKeys()
+		{
+			List<Entity> keys = Entity.GetAll(typeof(Items.Key));
+			foreach (Entity k in keys) 
+			{
+				k.Destroy();
+			}
+		}
+        
+	}
 }

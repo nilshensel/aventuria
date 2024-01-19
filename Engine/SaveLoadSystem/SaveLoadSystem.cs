@@ -142,7 +142,7 @@ namespace Aventuria.Engine.SaveSystem
 				int ind = 0;
 				foreach (Enemy e in EntitySpawner.currentlvlEnemies) // this should have the same enemies loaded by the current level
 				{
-					if (gd.enemyHP[ind] <= 0) // Enemy already dead
+					if (gd.enemyHP[ind] <= 0) // Enemy already dead // todo bugfix: player used key on door and then pauses
 					{
 						e.Destroy();
 						//e.takeDamage(e.MaxHP);

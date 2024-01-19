@@ -143,10 +143,6 @@ namespace Aventuria.GameEntities.Players
         }
 
 		public override void EndLogic() {
-
-			if(Texture == null) Depth = -(int)Y;
-			else Depth = -(int)(Y + Texture.Height - Texture.Origin.Y);
-
 			//display hurt animation
 			if(hurtFrames > 0) {
 				Texture = hurtTexture;

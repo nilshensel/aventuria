@@ -48,6 +48,11 @@ namespace Aventuria.GameEntities.Players
 			// add horizontal and vertical speed
 			X += (float)Method.LengthDirectionX(ultSpeed, newDir);
 			Y += (float)Method.LengthDirectionY(ultSpeed, newDir);
+
+
+			// Ring offset
+			X -= 4;
+			Y -= 3;
 		}
 
 		public override void OnLogic()

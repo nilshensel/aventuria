@@ -35,10 +35,10 @@ namespace Aventuria.GameLevels.Layout.Interface
                 case '3':
                     frame = 3;
                     break;
-                case 'e':
+                case 'f':
                     frame = 4;
                     break;
-                case 'f':
+                case 'p':
                     frame = 5;
                     break;
                 case 'r':

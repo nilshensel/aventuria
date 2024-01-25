@@ -14,13 +14,14 @@ namespace Aventuria.GameLevels.Layout.Interface
         private int MarginLeft;
         private int Offset;
         private ManagedTexture tile = TextureManager.LoadMTexture("inventory_slot", @"Objects\UI\inventory_slot.png", new Vector2(0, 0), 2);
+
         private static Items.Items[] inventoryItem = new Items.Items[4];
         private static UIButton[] inventoryButton = new UIButton[4];
         private static bool[] buttonStatus = new bool[4];
 
-		public Items.Items[] GetInventoryItems { get => inventoryItem; }
+        public Items.Items[] GetInventoryItems { get => inventoryItem; }
 
-		public Inventory(int marginright, int marginbottom, Items.Items initial)
+        public Inventory(int marginright, int marginbottom, Items.Items initial)
         {
             MarginTop = Defaults.WindowHeight - (marginbottom + 16);
             MarginLeft = Defaults.WindowWidth - (marginright + tile.Width);
@@ -88,6 +89,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         public void addItem(Items.Items toAdd)
         {
             bool itemAdded = false;
+
             if (Helpers.IsType(ref toAdd, typeof(Key)))
             {
                 inventoryItem[0] = toAdd;
@@ -98,12 +100,11 @@ namespace Aventuria.GameLevels.Layout.Interface
             {
                 for (int i = 1; i < inventoryItem.Length; i++)
                 {
-                    if (inventoryItem[i] == null && toAdd.texture != null)
+                    if (inventoryItem[i] == null && toAdd.texture != null && !itemAdded)
                     {
                         inventoryItem[i] = toAdd;
-                        itemAdded = true;
                         buttonStatus[i] = true;
-                        break;
+                        itemAdded = true;
                     }
                 }
             }
@@ -120,9 +121,10 @@ namespace Aventuria.GameLevels.Layout.Interface
         {
             if (inventoryItem[slot] != null)
             {
-                buttonStatus[slot] = false;
                 inventoryItem[slot].Effect();
+                inventoryItem[slot].Destroy();
                 inventoryItem[slot] = null;
+                buttonStatus[slot] = false;
             }
         }
 

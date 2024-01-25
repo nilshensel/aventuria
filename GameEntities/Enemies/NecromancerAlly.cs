@@ -4,7 +4,6 @@ using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
-using System.Data.Common;
 using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
@@ -14,13 +13,12 @@ namespace Aventuria.GameEntities.Enemies
         private int initialAttackCD;
         private int moveCD;
         private Necromancer Source;
-
-		private ManagedTexture boneTexture = TextureManager.LoadMTexture("necromancerAllyBone", @"Objects\FX\FXBone.png", new Vector2(8, 8), 3);
+        private ManagedTexture boneTexture;
 
         public NecromancerAlly(float x, float y, Necromancer source) : base()
         {
             Source = source;
-
+            Hitbox.Set(10, 14, new Vector2(5, 7));
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 120;
@@ -29,46 +27,38 @@ namespace Aventuria.GameEntities.Enemies
 
             idleTexture = TextureManager.LoadMTexture("necromancer_ally_idle", @"Objects\enemies\necromancer\necromancer_ally_idle.png", new Vector2(8, 8), 4);
             movingTexture = TextureManager.LoadMTexture("necromancer_ally_move", @"Objects\enemies\necromancer\necromancer_ally_move.png", new Vector2(8, 8), 6);
-			hurtTexture = TextureManager.LoadMTexture("necromancer_ally_hurt", @"Objects\enemies\necromancer\necromancer_ally_hurt.png", new Vector2(8, 8), 2);
+            hurtTexture = TextureManager.LoadMTexture("necromancer_ally_hurt", @"Objects\enemies\necromancer\necromancer_ally_hurt.png", new Vector2(8, 8), 2);
+            boneTexture = TextureManager.LoadMTexture("necromancerAllyBone", @"Objects\FX\FXBone.png", new Vector2(8, 8), 3);
 
-			Hitbox.Set(10, 14, new Vector2(5, 7));
-
-			do
+            do // set random position
             {
-                X = x +(float)Raylib.GetRandomValue(-32, 32);
+                X = x + (float)Raylib.GetRandomValue(-32, 32);
                 Y = y + (float)Raylib.GetRandomValue(-32, 32);
             }
             while (Method.EntityCollisionPlace(this, this.X, this.Y, typeof(CollisionObsticle)) != null
                 || Method.EntityCollisionPlace(this, this.X, this.Y, typeof(Enemy)) != null);
-		}
+        }
 
         public override void OnLogic()
         {
-            if(Speed == 0)
+            if (moveCD <= 0)
             {
-                Texture = TextureManager.Get("necromancer_ally_idle");
-            }
-            else
-            {
-                Texture = TextureManager.Get("necromancer_ally_move");
-            }
-
-            if(moveCD <= 0)
-            {
-                if (!Program.layerList[Depth].Contains(Source))
+                if (Source.IsAlive)
                 {
-                    takeDamage(MaxHP);
-                }
-
-                if (AttackCD <= 0 && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
-                {
-                    attack(20);
-                    AttackCD = initialAttackCD;
+                    if (AttackCD <= 0 && Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
+                    {
+                        attack(20);
+                        AttackCD = initialAttackCD;
+                    }
+                    else
+                    {
+                        move(1, Method.PointDirection(Position, EntitySpawner.player.Position), Source);
+                        AttackCD--;
+                    }
                 }
                 else
                 {
-                    move(1, Method.PointDirection(Position, EntitySpawner.player.Position), Source);
-                    AttackCD--;
+                    takeDamage(MaxHP);
                 }
             }
             else
@@ -85,27 +75,17 @@ namespace Aventuria.GameEntities.Enemies
                 soundManager.PlaySound(0.05f);
             }
 
-			//particles
-			for(int i=0; i<Program.GameRandom.Next(1,3); i++) {
-
-				FXParticle particle = new FXParticle(
-					X,
-					Y,
-					boneTexture,
-					0,
-					Program.GameRandom.Next(360),
-					Program.GameRandom.Next(1,3) * 0.75
-				);
-
-				particle.DrawRotation = Program.GameRandom.Next(360);
-				particle.Depth = Depth+1;
-
-				particle.Friction = 0.05;
-				particle.BounceOffSolid = true;
-				
-				particle.TextureFrame = Program.GameRandom.Next(boneTexture.FrameCount);
-				particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
-			}
+            //particles
+            for (int i = 0; i < Program.GameRandom.Next(1, 3); i++)
+            {
+                FXParticle particle = new FXParticle(X, Y, boneTexture, 0, Program.GameRandom.Next(360), Program.GameRandom.Next(1, 3) * 0.75);
+                particle.DrawRotation = Program.GameRandom.Next(360);
+                particle.Depth = Depth + 1;
+                particle.Friction = 0.05;
+                particle.BounceOffSolid = true;
+                particle.TextureFrame = Program.GameRandom.Next(boneTexture.FrameCount);
+                particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
+            }
         }
         public override void move(double speed, double direction, Enemy exception = null)
         {

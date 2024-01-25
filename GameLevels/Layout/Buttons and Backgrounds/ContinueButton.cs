@@ -7,7 +7,6 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class ContinueButton : Button
     {
-
         public ContinueButton(float X, float Y)
         {
             this.X = X - 50;
@@ -16,6 +15,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
             TextureManager.LoadMTexture("ContinueButton", @"Objects\Menu\Continue.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("ContinuePressedButton", @"Objects\Menu\Continue_h.png", new Vector2(0, 0), 1);
         }
+
         public override void BeginDraw()
         {
             if (hoveredButtonIndex == 1)
@@ -23,8 +23,11 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
                 Texture = TextureManager.Get("ContinueButton");
             }
             else
+            {
                 Texture = TextureManager.Get("ContinuePressedButton");
+            }
         }
+
         public override void ButtonPressedLogic()
         {
             SaveLoadSystem.LoadFile(false);

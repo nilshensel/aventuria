@@ -1,14 +1,7 @@
 ﻿using Aventuria.Engine.Methods;
 using Aventuria.Engine.SaveSystem;
-using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using Raylib_cs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {

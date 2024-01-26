@@ -17,7 +17,6 @@ namespace Aventuria.GameEntities.Obsticle
     internal class Barrel : DestroyableObsticle
     {
 		private ManagedTexture paticleTexture = TextureManager.LoadMTexture("barrel_particles", @"Objects\FX\barrelParticles.png", new Vector2(8, 8), 4);
-
         public Barrel(float x, float y) : base()
         {
 			Depth = 9998;
@@ -57,7 +56,7 @@ namespace Aventuria.GameEntities.Obsticle
                     particle.TextureFrame = Program.GameRandom.Next(paticleTexture.FrameCount);
                     particle.LifeTimer = (int)Math.Floor(Defaults.TargetFPS * 1.75);
                 }
-
+                // textures when barrel gets damaged
                 CurrentHP -= amount;
                 if (CurrentHP <= 100 && CurrentHP > 50)
                 {
@@ -77,7 +76,7 @@ namespace Aventuria.GameEntities.Obsticle
                     soundManager.PlaySound(0.05f);
                     Destroy();
                     int itemType = Program.GameRandom.Next(0, 10);
-
+                    // dropping item after getting destroyed with a chance of 1/10
                     switch (itemType)
                     {
                         case 1:

@@ -16,9 +16,9 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 
         public StartButton(float X, float Y)
         {
-            this.X = X - 50;
-            this.Y = Y  ;
-            Hitbox.Set(96, 30);
+            this.X = X;
+            this.Y = Y;
+            Hitbox.Set(114, 30);
             TextureManager.LoadMTexture("StartButton", @"Objects\Menu\Start.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("StartPressedButton", @"Objects\Menu\Start_h.png", new Vector2(0, 0), 1);
         }

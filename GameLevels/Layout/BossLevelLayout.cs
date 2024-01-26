@@ -19,8 +19,7 @@ namespace Aventuria.GameLevels.Layout
             new Walls(currentTextureMap);
             new LevelInterface();
         }
-
-        public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
+        public int[,] GenerateSpecificMap() // generates map with the help of functions
         {
             GenerateRectangle(19, 24, 6, 5);
             GenerateRectangle(6, 6, 6, 0);
@@ -29,11 +28,9 @@ namespace Aventuria.GameLevels.Layout
             GenerateRectangle(15, 5, 15, 1);
             GenerateRectangle(6, 7, 24, 7);
             GenerateRectangle(6, 7, 24, 15);
-
             return textureMap;
-
         }
-        public void GenerateObsticle()
+        public void GenerateObsticle() // genarating all obsticle
         {
             #region Columns
             new ColumnObsticle(1, 6);
@@ -79,7 +76,6 @@ namespace Aventuria.GameLevels.Layout
             }
             #endregion
         }
-
         public override void OnLogic()
         {
             if (Entity.Count(typeof(Enemy)) - Entity.Count(typeof(SecretDoor)) == 0)
@@ -88,8 +84,6 @@ namespace Aventuria.GameLevels.Layout
                 Level.Load(new WinningScreen());
             }
         }
-
-
     }
 }
 

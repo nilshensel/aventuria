@@ -35,6 +35,7 @@ namespace Aventuria.TextureManagement
 				try { if(!File.Exists(filePath)) throw new FileNotFoundException(); }
 				catch(FileNotFoundException) {
 					Console.WriteLine($"TextureManager: could not load '{fileName}'");
+					Console.WriteLine(DirectoryString + fileName);
 					throw;
 				}
 				

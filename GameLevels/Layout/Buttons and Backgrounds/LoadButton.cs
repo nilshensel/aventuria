@@ -13,16 +13,14 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 {
     internal class LoadButton : Button
     {
-
         public LoadButton(float X, float Y)
         {
-            this.X = X - 50;
-            this.Y = Y ;
-            Hitbox.Set(96, 30);
+            this.X = X;
+            this.Y = Y;
+            Hitbox.Set(114, 30);
             TextureManager.LoadMTexture("LadenButton", @"Objects\Menu\Laden.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("LadenPressedButton", @"Objects\Menu\Laden_h.png", new Vector2(0, 0), 1);
         }
-
         public override void BeginDraw()
         {
             if (hoveredButtonIndex == 1)

@@ -17,7 +17,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         public MeeleButton(float X, float Y)
         {
             this.X = X;
-            this.Y = Y  ;
+            this.Y = Y;
             Hitbox.Set(125, 134);
             TextureManager.LoadMTexture("MeeleButton", @"Objects\Menu\MeeleButton.png", new Vector2(0, 0), 2);
             TextureManager.LoadMTexture("MeelePressedButton", @"Objects\Menu\MeeleButton_h1.png", new Vector2(0, 0), 2);
@@ -34,7 +34,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         }
         public override void ButtonPressedLogic()
         {
-            EntitySpawner.Characternr = 2;
+            EntitySpawner.Characternr = 2; //changes the character
             Defaults.DefaultLevel = new Level1();
             Level.Load(Defaults.DefaultLevel);
         }

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Aventuria.Engine.Methods;
 using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameLevels.Layout;
 using Aventuria.Methods;
 
@@ -16,7 +17,7 @@ namespace Aventuria.GameLevels
         SoundManager? soundManager;
         public override void OnStart()
         {
-            EntitySpawner.spawnPlayer();
+            //EntitySpawner.spawnPlayer();
             BossLevelLayout bosslevel = new BossLevelLayout();
             EntitySpawner.player.PlacePlayer(16 * 15, 16 * 3);
             EntitySpawner.spawnNecromacer(bosslevel, 160, 400);
@@ -24,11 +25,11 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnScryingEye(bosslevel, 9, 18);
             EntitySpawner.spawnScryingEye(bosslevel, 25, 10);
             EntitySpawner.spawnScryingEye(bosslevel, 2, 10);
-
-
             soundManager = new SoundManager("/Sounds/BossLevel.mp3");
             soundManager.PlaySound(0.05f);
-        }
+			// for save/load
+			EntitySpawner.currentlvlEnemies = Entity.GetAll(typeof(Enemy));
+		}
 
         public override string ToString() => "BossLevel";
         public override void OnEnd()

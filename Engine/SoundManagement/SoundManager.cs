@@ -12,7 +12,6 @@ namespace Aventuria.Engine.SoundManagement
     public class SoundManager
     {
         private Sound loadSound;
-        private Music loadMusic;
         private string filePath;
         public SoundManager(string fileName)
         {

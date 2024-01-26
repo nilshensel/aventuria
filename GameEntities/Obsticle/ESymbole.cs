@@ -21,7 +21,7 @@ namespace Aventuria.GameEntities.Obsticle
         public ESymbole(float x, float y, Entity Obsticle, float interactionRange)
         {
             X = x - 2;
-            Y = y - 11;
+            Y = y - 15;
             this.Obsticle = Obsticle;
             this.interactionRange = interactionRange;
             TextureManager.LoadMTexture("E", @"Objects\props\E_button.png", new Vector2(-2, 0), 2);
@@ -33,8 +33,6 @@ namespace Aventuria.GameEntities.Obsticle
             {
                 Texture = TextureManager.Get("E");
                 TextureFrame = 0;
-                if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
-                    Destroy();
             }
             else
                 TextureFrame = 1;

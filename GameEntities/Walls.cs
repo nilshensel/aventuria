@@ -43,7 +43,7 @@ namespace Aventuria.GameEntities
 					{
 						if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // if wall
 						{
-							new Wall(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight); // create wall entity
+							new Wall(x * Wall.tile.Width, y * Wall.tile.Height, Wall.tile.Width, Wall.tile.Height); // create wall entity
 						}
 					}
 				}
@@ -55,7 +55,7 @@ namespace Aventuria.GameEntities
 				{
 					for (int x = 0; x < Columns; x++)
 					{
-						Rectangle destRec = new Rectangle(x * Wall.FrameWidth, y * Wall.FrameHeight, Wall.FrameWidth, Wall.FrameHeight);
+						Rectangle destRec = new Rectangle(x * Wall.tile.Width, y * Wall.tile.Height, Wall.tile.Width, Wall.tile.Height);
 
 						if (textureMap[y, x] == 2 || textureMap[y, x] == 1 || textureMap[y, x] == 3 || textureMap[y, x] == 4 || textureMap[y, x] == -1) // Render wall texture on the right
 						{

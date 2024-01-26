@@ -16,7 +16,7 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
-            Hitbox.Set(16, 16);
+            Hitbox.Set(12, 16, new Vector2(6, 8));
             MaxHP = 1000;
             CurrentHP = MaxHP;
             AttackCD = 120;
@@ -26,24 +26,13 @@ namespace Aventuria.GameEntities.Enemies
 
             idleTexture = TextureManager.LoadMTexture("necromancer_idle", @"Objects\enemies\necromancer\necromancer_idle.png", new Vector2(8, 11), 4);
             movingTexture = TextureManager.LoadMTexture("necromancer_move", @"Objects\enemies\necromancer\necromancer_move.png", new Vector2(8, 11), 4);
-        
-			Hitbox.Set(12, 16, new Vector2(6, 8));
-		}
+        }
 
         public override void OnLogic()
         {
-            if (Speed == 0)
-            {
-                Texture = TextureManager.Get("necromancer_idle");
-            }
-            else
-            {
-                Texture = TextureManager.Get("necromancer_move");
-            }
-
             if (ultCD <= 0)
             {
-                for(int i = 0; i < 6; i++)
+                for (int i = 0; i < 6; i++)
                 {
                     new NecromancerAlly(X, Y, this);
                 }
@@ -63,6 +52,7 @@ namespace Aventuria.GameEntities.Enemies
                 ultCD--;
             }
         }
+
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);

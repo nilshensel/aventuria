@@ -11,7 +11,7 @@ namespace Aventuria.Items
     {
         private Random random;
         private bool drop;
-        protected int lifeTimer = 10;
+        protected int lifeTimer = 5;
 
         public Items(float x, float y, bool drop = false)
         {

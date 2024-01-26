@@ -112,6 +112,7 @@ namespace Aventuria.GameEntities.Players
             currentHP -= amount;
             if (currentHP <= 0)
             {
+                EntitySpawner.Inventory.clearInventory();
                 Destroy();
                 SaveLoadSystem.DeleteSaveFile();
                 Level.Load(new DeathScreen());
@@ -142,10 +143,6 @@ namespace Aventuria.GameEntities.Players
         }
 
 		public override void EndLogic() {
-
-			if(Texture == null) Depth = -(int)Y;
-			else Depth = -(int)(Y + Texture.Height - Texture.Origin.Y);
-
 			//display hurt animation
 			if(hurtFrames > 0) {
 				Texture = hurtTexture;
@@ -161,8 +158,6 @@ namespace Aventuria.GameEntities.Players
 		public override void OnDestroy()
         {
 			if(wep != null) wep.Parent = null;
-
-            EntitySpawner.Inventory.clearInventory();
             base.OnDestroy();
         }
 

@@ -1,10 +1,5 @@
 ﻿using Aventuria.TextureManagement;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
@@ -22,7 +17,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             MarginLeft = marginLeft;
             MarginTop = marginTop;
 
-            switch(text)
+            switch (text)
             {
                 case '1':
                     frame = 1;
@@ -33,16 +28,16 @@ namespace Aventuria.GameLevels.Layout.Interface
                 case '3':
                     frame = 3;
                     break;
-                case 'e':
+                case 'f':
                     frame = 4;
                     break;
-                case 'f':
+                case 'p':
                     frame = 5;
                     break;
                 case 'r':
                     frame = 6;
                     break;
-                case ')':
+                case ')': // placeholder right mouse button
                     frame = 7;
                     break;
                 default:

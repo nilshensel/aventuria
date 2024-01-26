@@ -33,6 +33,7 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnScryingEye(level1, 16, 21);
             soundManager = new SoundManager("/Sounds/Game.ogg");
             soundManager.PlaySound(0.1f);
+
             // for save/load
             EntitySpawner.currentlvlEnemies = Entity.GetAll(typeof(Enemy));
         }

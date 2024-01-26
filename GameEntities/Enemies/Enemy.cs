@@ -5,7 +5,6 @@ using Aventuria.Methods;
 using Aventuria.TextureManagement;
 using System.Numerics;
 
-
 namespace Aventuria.GameEntities.Enemies
 {
     internal class Enemy : Entity
@@ -14,12 +13,12 @@ namespace Aventuria.GameEntities.Enemies
         private double currentHP;
         private int attackCD;
 
-		protected ManagedTexture idleTexture;
-		protected ManagedTexture movingTexture;
-		protected ManagedTexture hurtTexture;
+        protected ManagedTexture idleTexture;
+        protected ManagedTexture movingTexture;
+        protected ManagedTexture hurtTexture;
 
-		public int hurtFramesLeft = 0;
-		public int hurtFramesTarget = 15;
+        public int hurtFramesLeft = 0;
+        public int hurtFramesTarget = 15;
 
         public double MaxHP
         {
@@ -43,13 +42,13 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void move(double speed, double direction, Enemy exception = null)
         {
-			if(hurtFramesLeft > 0) {
-				Speed = 0;
-				return;
-			}
-
             Vector2 lookahead = new Vector2(X + (float)Method.LengthDirectionX(speed, direction), Y + (float)Method.LengthDirectionY(speed, direction));
-            if ((Method.EntityCollisionPlace(this, lookahead, typeof(CollisionObsticle)) == null
+
+            if (hurtFramesLeft > 0)
+            {
+                Speed = 0;
+            }
+            else if ((Method.EntityCollisionPlace(this, lookahead, typeof(CollisionObsticle)) == null
                 && Method.EntityCollisionPlace(this, lookahead, typeof(Enemy)) == null)
                 || (exception != null && Method.EntityCollisionPlace(this, lookahead, exception.GetType()) != null))
             {
@@ -69,47 +68,51 @@ namespace Aventuria.GameEntities.Enemies
 
         public virtual void takeDamage(double amount)
         {
-			//if(hurtFramesLeft > 0) return;
-			hurtFramesLeft = hurtFramesTarget;
-			Texture = hurtTexture;
-			TextureFrame = 0;
-
+            hurtFramesLeft = hurtFramesTarget;
+            Texture = hurtTexture;
+            TextureFrame = 0;
             CurrentHP -= amount;
+
             if (CurrentHP <= 0)
             {
                 Destroy();
-                if (Entity.Count(typeof(Enemy)) == 0)
+                if (Entity.Count(typeof(Enemy)) == 0 && Program.layerList[EntitySpawner.player.Depth].Contains(EntitySpawner.player))
                 {
                     new Items.Key((int)X, (int)Y);
                 }
             }
         }
 
-		public override void EndLogic()
+        public override void EndLogic()
         {
-			//hurt animation
-			if(hurtFramesLeft > 0) {
-				Texture = hurtTexture;
-				hurtFramesLeft--;
-			}
 
-			//moving texture
-			else if(Speed > 0) Texture = movingTexture;
+            if (hurtFramesLeft > 0)
+            {
+                Texture = hurtTexture;
+                hurtFramesLeft--;
+            }
+            else if (Speed > 0)
+            {
+                Texture = movingTexture;
+            }
+            else
+            {
+                Texture = idleTexture;
+            }
 
-			//idle texture
-			else Texture = idleTexture;
-
-			//face in walking direction
-			int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
-			if(facingDirection != 0) XScale = facingDirection;
-
+            //face in walking direction
+            int facingDirection = Math.Sign(Method.LengthDirectionX(Speed, Direction));
+            if (facingDirection != 0)
+            {
+                XScale = facingDirection;
+            }
 
             List<Entity> projectiles = Method.EntityCollisionPlaceList(this, Position, typeof(Projectile));
 
-			foreach (Projectile p in projectiles)
+            foreach (Projectile p in projectiles)
             {
-				p.Destroy();
-				if (currentHP > 0)
+                p.Destroy();
+                if (currentHP > 0)
                 {
                     this.takeDamage(p.ProjDmg);
                 }

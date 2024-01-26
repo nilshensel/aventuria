@@ -16,21 +16,20 @@ namespace Aventuria.GameEntities.Enemies
         public ScryingEyeProjectile(float x, float y, double direction, ScryingEye source)
         {
             Source = source;
-
             X = x;
             Y = y;
-
+            Hitbox.Set(8, 8, new Vector2(4, 4));
             Speed = 3;
             Direction = direction;
 
             Texture = TextureManager.LoadMTexture("projectile_red", @"Objects\projectiles\projectile_red.png", new Vector2(8,8));
-			Hitbox.Set(8, 8, new Vector2(4, 4));
         }
 
         public override void OnLogic()
         {
-            if (time < lifetime && Program.layerList[Depth].Contains(Source))
+            if (time < lifetime && Source.IsAlive)
             {
+                //if colliding with the player
                 if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player))
                 {
                     EntitySpawner.player.takeDamage(20);
@@ -47,6 +46,7 @@ namespace Aventuria.GameEntities.Enemies
                 {
                     Destroy();
                 }
+
                 time++;
             }
             else

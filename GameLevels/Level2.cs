@@ -35,6 +35,7 @@ namespace Aventuria.GameLevels
             EntitySpawner.player.hasKey = false;
             soundManager = new SoundManager("/Sounds/Game.ogg");
             soundManager.PlaySound(0.1f);
+
 			// for save/load
 			EntitySpawner.currentlvlEnemies = Entity.GetAll(typeof(Enemy));
 		}

@@ -23,13 +23,28 @@ namespace Aventuria.Engine.SaveSystem
 	{
 		static string saveFilePath = "..\\..\\..\\savefile.bin";
 
-		public static void DeleteSaveFile()
-		{
-			File.Delete(saveFilePath);
+        public static void SetFilePath(bool permanent)
+        {
+            if (permanent)
+            {
+                saveFilePath = "..\\..\\..\\savefile.bin";
+            }
+            else
+            {
+                saveFilePath = "..\\..\\..\\tempsavefile.bin";
+            }
+        }
+
+        public static void DeleteSaveFile(bool permanent = true)
+        {
+            SetFilePath(permanent);
+            File.Delete(saveFilePath);
 		}
 
-		public static void SaveFile()
+		public static void SaveFile(bool permanent = true)
 		{
+			SetFilePath(permanent);
+
 			BinaryFormatter formatter = new BinaryFormatter();
 
 			FileStream stream = new FileStream(saveFilePath, FileMode.Create);
@@ -41,10 +56,11 @@ namespace Aventuria.Engine.SaveSystem
 			stream.Close();
 		}
 
-		public static void LoadFile()
-		{
+		public static void LoadFile(bool permanent = true)
+        {
+            SetFilePath(permanent);
 
-			if (File.Exists(saveFilePath))
+            if (File.Exists(saveFilePath))
 			{
 				BinaryFormatter formatter = new BinaryFormatter();
 
@@ -120,6 +136,27 @@ namespace Aventuria.Engine.SaveSystem
 					e.Destroy();
 				}
 			}
+			else
+			{
+				// Load Enemies
+				int ind = 0;
+				foreach (Enemy e in EntitySpawner.currentlvlEnemies) // this should have the same enemies loaded by the current level
+				{
+					if (gd.enemyHP[ind] <= 0) // Enemy already dead
+					{
+						e.Destroy();
+						//e.takeDamage(e.MaxHP);
+					}
+					else // enemy 
+					{
+						double dmgTaken = e.MaxHP - gd.enemyHP[ind];
+						e.takeDamage(dmgTaken);
+						e.X = gd.enemyPos[ind, 0];
+						e.Y = gd.enemyPos[ind, 1];
+					}
+					ind++;
+				}
+			}
 
 			if (gd.chestLooted)
 			{
@@ -128,8 +165,12 @@ namespace Aventuria.Engine.SaveSystem
 				EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
 			}
 
-			EntitySpawner.currentSavePoint.saved = true; // this disables saving on the same level after loading game file
-			EntitySpawner.currentSavePoint.Texture = TextureManager.Get("active");
+			if(EntitySpawner.currentSavePoint != null)
+            {
+                EntitySpawner.currentSavePoint.saved = true; // this disables saving on the same level after loading game file
+                EntitySpawner.currentSavePoint.Texture = TextureManager.Get("active");
+
+            }
 
 
 			// Load Inventory

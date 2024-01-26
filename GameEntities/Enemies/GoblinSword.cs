@@ -2,7 +2,6 @@
 using Aventuria.Engine.SoundManagement;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
-using Raylib_cs;
 using System.Numerics;
 
 namespace Aventuria.GameEntities.Enemies
@@ -16,25 +15,21 @@ namespace Aventuria.GameEntities.Enemies
         {
             X = x;
             Y = y;
+            Hitbox.Set(14, 12, new Vector2(7, 6));
             MaxHP = 150;
             CurrentHP = MaxHP;
             AttackCD = 180;
 
             idleTexture = TextureManager.LoadMTexture("gobsword_idle", @"Objects\enemies\goblinsword\gobsword_idle.png", new Vector2(7, 7), 4);
             movingTexture = TextureManager.LoadMTexture("gobsword_run", @"Objects\enemies\goblinsword\gobsword_run.png", new Vector2(7, 7), 6);
-			hurtTexture = TextureManager.LoadMTexture("gobsword_hurt", @"Objects\enemies\goblinsword\gobsword_hurt.png", new Vector2(7, 7), 2);
-
-			Hitbox.Set(14, 12, new Vector2(7, 6));
+            hurtTexture = TextureManager.LoadMTexture("gobsword_hurt", @"Objects\enemies\goblinsword\gobsword_hurt.png", new Vector2(7, 7), 2);
         }
 
         public override void OnLogic()
         {
-            if(Speed == 0) Texture = idleTexture;
-			else Texture = movingTexture;
-
-            if(MoveCD <= 0)
+            if (MoveCD <= 0)
             {
-                if(AttackCD <= 0)
+                if (AttackCD <= 0)
                 {
                     if (DashDuration > 0)
                     {
@@ -71,6 +66,7 @@ namespace Aventuria.GameEntities.Enemies
                 MoveCD--;
             }
         }
+
         public override void takeDamage(double amount)
         {
             base.takeDamage(amount);

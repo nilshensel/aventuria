@@ -1,4 +1,5 @@
 ﻿using Aventuria.Engine.SoundManagement;
+using Aventuria.GameEntities.Enemies;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
 using Aventuria.TextureManagement;
@@ -19,7 +20,7 @@ namespace Aventuria.GameEntities.Players
 		
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 10,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
-				  int shotCooldown = 80, int dashCooldown = 120, int currentHP = 200, int maxHP = 300, int healAmount = 50,
+				  int shotCooldown = 80, int dashCooldown = 120, int currentHP = 300, int maxHP = 300, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500, 
 				  int ultProjDmg = 300, int bulletsPerShot = 5)
 
@@ -117,6 +118,7 @@ namespace Aventuria.GameEntities.Players
 				if (dashDurationCounter >= dashDuration
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ColumnObsticle)) != null
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(Wall)) != null
+				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(ScryingEyePillar)) != null
 				|| Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(DestroyableObsticle)) != null)
 				{
 					// continue dash if it ends with the player in a hole obsticle

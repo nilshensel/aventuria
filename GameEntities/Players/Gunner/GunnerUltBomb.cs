@@ -1,9 +1,11 @@
 ﻿using Aventuria.Engine.SoundManagement;
 using Aventuria.GameEntities.Obsticle;
 using Aventuria.Methods;
+using Aventuria.TextureManagement;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -20,12 +22,8 @@ namespace Aventuria.GameEntities.Players
             soundManager.PlaySound(0.05f);
             Hitbox.Set(8, 8);
 			initialDirection = Direction;
-		}
 
-		public override void OnDraw() // todo textrue
-		{
-			base.OnDraw();
-			Hitbox.Draw();
+			Texture = TextureManager.LoadMTexture("GunnerUlt", @"Objects\projectiles\projectile_red.png", new Vector2(4, 4), 1);
 		}
 
 		public override void OnLogic()

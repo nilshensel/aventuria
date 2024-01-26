@@ -77,11 +77,10 @@ namespace Aventuria.GameEntities.Players {
 			}
 			//otherwise remove ammo
 			else Parent.currentAmmo -= ammoPerShot;
-			
 
 			//play sound
+			if(shotSoundEmpty != null && Parent.currentAmmo < ammoPerShot) shotSoundEmpty.PlaySound(0.04f);
 			if(shotSound != null) shotSound.PlaySound(0.03f);
-
 
 			//spawn projectiles
 			int amount = projectileAmount / 2;

@@ -14,7 +14,6 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
     internal class Button : Entity
     {
         protected int hoveredButtonIndex;
-
         public override void OnLogic()
         {
             hoveredButtonIndex = 0;
@@ -24,7 +23,6 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
             }
             if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_LEFT_BUTTON))
             {
-
                 if (Raylib.CheckCollisionPointRec(Method.GetMouseWorldPosition(), Hitbox.Rect))
                 {
                     SoundManager soundManager = new SoundManager("/Sounds/Button_picked.wav");
@@ -33,7 +31,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
                 }
             }
         }
-        public virtual void ButtonPressedLogic() { }
+        public virtual void ButtonPressedLogic() { } // each Button have to manually set logic
     }
 }
 

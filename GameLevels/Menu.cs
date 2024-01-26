@@ -11,9 +11,9 @@ namespace Aventuria.GameLevels
         public override void OnStart()
         {
             new StartMenuScreen();
-            new StartButton(0, -50);
-            new LoadButton(0, 0);
-            new ExitButton(0, 50);
+            new StartButton(-50, -50);
+            new LoadButton(-50, 0);
+            new ExitButton(-50, 50);
             soundManager = new SoundManager("/Sounds/Menu.wav");
             soundManager.PlaySound(0.1f);
         }

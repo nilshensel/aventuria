@@ -16,9 +16,9 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 
         public RestartButton(float X, float Y)
         {
-            this.X = X - 50;
+            this.X = X;
             this.Y = Y;
-            Hitbox.Set(96, 30);
+            Hitbox.Set(114, 30);
             TextureManager.LoadMTexture("RestartButton", @"Objects\Menu\Restart.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("RestartPressedButton", @"Objects\Menu\Restart_h.png", new Vector2(0, 0), 1);
         }

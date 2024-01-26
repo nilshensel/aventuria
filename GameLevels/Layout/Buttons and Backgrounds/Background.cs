@@ -12,7 +12,6 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
     {
         public Background()
         {
-
             this.X = - 280;
             this.Y =  - 160;
             TextureManager.LoadMTexture("FrameMenu", @"Objects\Menu\Frame_Menu.png", new Vector2(20, 10), 1);

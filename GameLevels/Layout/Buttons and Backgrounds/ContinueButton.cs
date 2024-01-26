@@ -9,7 +9,7 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
     {
         public ContinueButton(float X, float Y)
         {
-            this.X = X - 50;
+            this.X = X;
             this.Y = Y;
             Hitbox.Set(96, 30);
             TextureManager.LoadMTexture("ContinueButton", @"Objects\Menu\Continue.png", new Vector2(0, 0), 1);

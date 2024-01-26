@@ -22,8 +22,7 @@ namespace Aventuria.GameLevels.Layout
             new LevelInterface(new Items.HealthPack(0,0));
 
         }
-
-        public int[,] GenerateSpecificMap() //  Generates Map with the help of functions
+        public int[,] GenerateSpecificMap() // generates Map with the help of functions
         {
             GenerateRectangle(6, 8, 0, 0);
             GenerateRectangle(12, 8, 0, 18);
@@ -43,20 +42,19 @@ namespace Aventuria.GameLevels.Layout
             return textureMap;
 
         }
-        public override int[,] GenerateSecretRoom(int y, int x)
+        public override int[,] GenerateSecretRoom(int y, int x) // generates secret room if door is destroyed
         {
-            walls.Destroy();
+            walls.Destroy(); // have to destroy the walls so you can walk through it
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
 			new Chest(25, 24);
 			new SavePoint(23, 21);
-            
-            textureMap[y, x] = 5;
-            walls = new Walls(textureMap);
+            textureMap[y, x] = 5; // replacing wall entity with a floor tile
+            walls = new Walls(textureMap); // generates all walls again
             return textureMap;
         }
 
-        public void GenerateObsticle()
+        public void GenerateObsticle() // genarating all obsticle
         {
             #region Columns
             new ColumnObsticle(12, 21);
@@ -92,7 +90,7 @@ namespace Aventuria.GameLevels.Layout
             }
 			#endregion
 
-			new Door(2, 0, this, new Level2());
+			new Door(2, 0, new Level2());
 
             #region Spikes
             for (int i = 0; i < 2; i++)

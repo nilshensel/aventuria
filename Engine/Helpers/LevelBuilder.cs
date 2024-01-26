@@ -12,32 +12,21 @@ namespace Aventuria
     public class LevelBuilder : Entity
     {
         public Tiles[] FloorTextures { get; private set; }
-        public Tiles[] Obsticles { get;private set; }
-
         public int[,] textureMap { get; private set; }
-
         public int Columns { get; private set; }
         public int Rows { get; private set; }
-        public Vector2 origin { get; private set; }
-
         public LevelBuilder()
         {
 			Depth = 9999;
-
             Columns = 30;
             Rows = 30;
             int numberOfFloors = 4;
             FloorTextures = new Tiles[numberOfFloors]; // loading floors
-
             for (int i = 0; i < numberOfFloors; i++)
             {
                 FloorTextures[i] = new Tiles(@"\Objects\LevelTiles\floor_" + (i + 1) + ".png");
-
             }
-            origin = new Vector2();
             textureMap = GenerateBlankMap();
-
-
         }
         #region BlankMap
         private int[,] GenerateBlankMap() //Generates a 2D Array according to the given rows and Columns
@@ -56,7 +45,6 @@ namespace Aventuria
             return textureMap;
         }
         #endregion
-
         #region GenerateRectangle
         public int[,] GenerateRectangle(int rows, int columns, int startY, int startX) // Creates rectangles y and x are for the position of the object and rows and columns are for the size 
         {
@@ -70,8 +58,6 @@ namespace Aventuria
 
                     if (textureMap[y, x] <= 4 && !(textureMap[y, x] == 0)) // looks for these numbers because the numbers represent walls so you can create paths by overlapping the walls with floors
                     {
-                        
-
                         if ((x == startX || x == startX + columns - 1) && (y == startY || y == startY + rows - 1))
 
                         {
@@ -89,16 +75,12 @@ namespace Aventuria
                     {
                         textureMap[y, x] = 2;
                     }
-                    else if (x == startX + columns - 1) // Right Addon
-                    {
-                        textureMap[y, x] = 2;
-                    }
-                    else if (y == startY ) // Top and bottom borders
+                    else if (y == startY ) // Top borders
                     {
                         textureMap[y, x] = 3;
                         
                     }
-                    else if ( y == startY + rows - 1) // Top and bottom borders
+                    else if ( y == startY + rows - 1) // Bottom borders
                     {
                         textureMap[y, x] = 4;
 
@@ -107,26 +89,23 @@ namespace Aventuria
                     {
                         textureMap[y, x] = random.Next(5, 9); //Floor
                     }
-
                 }
             }
             return textureMap;
         }
         #endregion
-
         #region GenerateSecretRoom
         public virtual int[,] GenerateSecretRoom(int y, int x)
         {
             return textureMap;
         }
         #endregion
-
+        #region GetTextureMap
         public int[,] GetTextureMap()
         {
             return textureMap;
         }
-
-
+        #endregion
         #region BeginDraw
         public override void BeginDraw()
         {
@@ -134,13 +113,12 @@ namespace Aventuria
             {
                 for (int x = 0; x < Columns; x++)
                 {
-                    Rectangle destRec = new Rectangle(x * FloorTextures[0].FrameWidth, y * FloorTextures[0].FrameHeight, FloorTextures[0].FrameWidth, FloorTextures[0].FrameHeight);
-
+                    Rectangle destRec = new Rectangle(x * FloorTextures[0].tile.Width, y * FloorTextures[0].tile.Height, FloorTextures[0].tile.Width, FloorTextures[0].tile.Height);
                     if (textureMap[y, x] >= 5 && textureMap[y, x] <= 9) // Render random floor according to the pattern 
                     {
                         int index = textureMap[y, x] - 5;
                         Tiles selectedTexture = FloorTextures[index];
-                        Raylib.DrawTexturePro(selectedTexture.tile, FloorTextures[0].SourceRectangle, destRec, origin, 0.0f, Color.WHITE);
+                        Raylib.DrawTexturePro(selectedTexture.tile, FloorTextures[0].SourceRectangle, destRec, new Vector2(), 0.0f, Color.WHITE);
                     }
                 }
             }

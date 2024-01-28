@@ -57,9 +57,9 @@ namespace Aventuria.GameEntities.Players
 
 				if (lifeTimer == hitDuration / 2) // start damage dealing for half the duration 
 				{
-                    SoundManager soundManager = new SoundManager("/Sounds/swing2.wav");
-                    soundManager.PlaySound(0.1f);
-                    currentDmg = attackDmg;
+					SoundManager soundManager = new SoundManager("/Sounds/swing2.wav");
+					soundManager.PlaySound(0.1f);
+					currentDmg = attackDmg;
 					Hitbox.Enabled = true;
 				}
 

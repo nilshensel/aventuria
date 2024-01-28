@@ -22,7 +22,7 @@ namespace Aventuria.GameEntities.Players
 			this.m = m;
 			this.lifeTimer = 180;
 
-			Hitbox.Set(3, 3, new(4,4));
+			Hitbox.Set(3, 3, new(4, 4));
 
 			Texture = TextureManager.LoadMTexture("MeleeUlt", @"Objects\projectiles\projectile_red.png", new Vector2(4, 4), 1);
 		}

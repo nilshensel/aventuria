@@ -15,9 +15,10 @@ namespace Aventuria.Engine.Methods
         public static int Characternr;
 
         // stored values for save/load
-        public static DestroyableObsticle[]? currentLevelDestroyableObsticles;
+        public static SecretDoor currentLvlSecretDoor;
+        public static bool SecretDoorDestroyed;
+        public static Barrel[]? currentLvlBarrels;
         public static Chest currentLevelChest;
-        public static SavePoint currentSavePoint;
         public static List<Entity> currentlvlEnemies;
 
         private static int cellWidth = 16;

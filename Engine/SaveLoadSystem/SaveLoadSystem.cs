@@ -23,22 +23,22 @@ namespace Aventuria.Engine.SaveSystem
 	{
 		static string saveFilePath = "..\\..\\..\\savefile.bin";
 
-        public static void SetFilePath(bool permanent)
-        {
-            if (permanent)
-            {
-                saveFilePath = "..\\..\\..\\savefile.bin";
-            }
-            else
-            {
-                saveFilePath = "..\\..\\..\\tempsavefile.bin";
-            }
-        }
+		public static void SetFilePath(bool permanent)
+		{
+			if (permanent)
+			{
+				saveFilePath = "..\\..\\..\\savefile.bin";
+			}
+			else
+			{
+				saveFilePath = "..\\..\\..\\tempsavefile.bin";
+			}
+		}
 
-        public static void DeleteSaveFile(bool permanent = true)
-        {
-            SetFilePath(permanent);
-            File.Delete(saveFilePath);
+		public static void DeleteSaveFile(bool permanent = true)
+		{
+			SetFilePath(permanent);
+			File.Delete(saveFilePath);
 		}
 
 		public static void SaveFile(bool permanent = true)
@@ -57,10 +57,10 @@ namespace Aventuria.Engine.SaveSystem
 		}
 
 		public static void LoadFile(bool permanent = true)
-        {
-            SetFilePath(permanent);
+		{
+			SetFilePath(permanent);
 
-            if (File.Exists(saveFilePath))
+			if (File.Exists(saveFilePath))
 			{
 				BinaryFormatter formatter = new BinaryFormatter();
 
@@ -96,6 +96,11 @@ namespace Aventuria.Engine.SaveSystem
 
 			Level.Load(Defaults.DefaultLevel);
 
+			if (gd.secretDoorDiscovered && gd.currentLevel != "BossLevel")
+			{
+				EntitySpawner.currentLvlSecretDoor.takeDamage(EntitySpawner.currentLvlSecretDoor.MaxHP);
+			}
+
 			EntitySpawner.player.PlacePlayer(gd.playerX, gd.playerY);
 
 			// set player properties to saved states
@@ -110,20 +115,20 @@ namespace Aventuria.Engine.SaveSystem
 			EntitySpawner.player.movementSpeed = gd.playerMovementSpeed;
 			EntitySpawner.player.attackDmg = gd.playerProjDamage;
 
-			for (int i = 0; i < gd.destroyableObsticleHPs.Length; i++) 
+			for (int i = 0; i < gd.barrelsHP?.Length; i++)
 			{
-				if (EntitySpawner.currentLevelDestroyableObsticles?[i] != null)
+				if (EntitySpawner.currentLvlBarrels?[i] != null)
 				{
-					DestroyableObsticle obs = EntitySpawner.currentLevelDestroyableObsticles[i];
-					double dmgTaken = obs.MaxHP - gd.destroyableObsticleHPs[i];
+					Barrel barrel = EntitySpawner.currentLvlBarrels[i];
+					double dmgTaken = barrel.MaxHP - gd.barrelsHP[i];
 
-					if (dmgTaken >= obs.MaxHP && obs is not SecretDoor) // if barrel is dead destroy its entity
+					if (dmgTaken >= barrel.MaxHP) // if barrel is already dead destroy its entity
 					{
-						obs.Destroy();
+						barrel.Destroy();
 					}
 					else
 					{
-						EntitySpawner.currentLevelDestroyableObsticles[i].takeDamage(dmgTaken); // this also spawns the secret room by destryoign the secreot door 
+						EntitySpawner.currentLvlBarrels[i].takeDamage(dmgTaken);
 					}
 				}
 			}
@@ -145,8 +150,8 @@ namespace Aventuria.Engine.SaveSystem
 					if (gd.enemyHP[ind] <= 0) // Enemy already dead
 					{
 						e.Destroy();
-						//e.takeDamage(e.MaxHP);
 					}
+
 					else // enemy 
 					{
 						double dmgTaken = e.MaxHP - gd.enemyHP[ind];
@@ -164,13 +169,6 @@ namespace Aventuria.Engine.SaveSystem
 				EntitySpawner.currentLevelChest.isOpen = true;
 				EntitySpawner.currentLevelChest.TextureFrame = 3.9f;
 			}
-
-			if(EntitySpawner.currentSavePoint != null)
-            {
-                EntitySpawner.currentSavePoint.saved = true; // this disables saving on the same level after loading game file
-                EntitySpawner.currentSavePoint.Texture = TextureManager.Get("active");
-
-            }
 
 
 			// Load Inventory

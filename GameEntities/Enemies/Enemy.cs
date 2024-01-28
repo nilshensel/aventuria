@@ -76,7 +76,7 @@ namespace Aventuria.GameEntities.Enemies
             if (CurrentHP <= 0)
             {
                 Destroy();
-                if (Entity.Count(typeof(Enemy)) == 0 && Program.layerList[EntitySpawner.player.Depth].Contains(EntitySpawner.player))
+                if (Entity.Count(typeof(Enemy)) == 0)
                 {
                     new Items.Key((int)X, (int)Y);
                 }

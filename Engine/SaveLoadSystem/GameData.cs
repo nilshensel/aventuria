@@ -18,6 +18,7 @@ namespace Aventuria.Engine.SaveSystem
     {
         // Level Data 
         public string currentLevel;
+        public bool secretDoorDiscovered;
 
 		// Player Data
 		public int playerSelection;
@@ -37,7 +38,7 @@ namespace Aventuria.Engine.SaveSystem
 
         public bool chestLooted;
 
-        public int[] destroyableObsticleHPs;
+        public int[] barrelsHP;
 
         // Inventory
         public string[] inventoryItems = new string[3];
@@ -66,14 +67,15 @@ namespace Aventuria.Engine.SaveSystem
             playerMovementSpeed = EntitySpawner.player.movementSpeed;
 			playerProjDamage = EntitySpawner.player.attackDmg;
 
-			destroyableObsticleHPs = new int[EntitySpawner.currentLevelDestroyableObsticles.Length];
-
-            for (int i = 0; i < EntitySpawner.currentLevelDestroyableObsticles.Length; i++)
-            {
-                destroyableObsticleHPs[i] = (int) EntitySpawner.currentLevelDestroyableObsticles[i].CurrentHP;
+			barrelsHP = new int[EntitySpawner.currentLvlBarrels.Length];
+			for (int i = 0; i < EntitySpawner.currentLvlBarrels.Length; i++)
+			{
+				barrelsHP[i] = (int)EntitySpawner.currentLvlBarrels[i].CurrentHP;
 			}
 
-            if(EntitySpawner.currentLevelChest != null)
+            secretDoorDiscovered = EntitySpawner.SecretDoorDestroyed;
+
+			if (EntitySpawner.currentLevelChest != null)
             {
                 chestLooted = EntitySpawner.currentLevelChest.isOpen;
             }
@@ -121,7 +123,6 @@ namespace Aventuria.Engine.SaveSystem
 				enemyPos[k, 0] = (int)e.X;
 				enemyPos[k, 1] = (int)e.Y;
                 k++;
-                
 			}
 
 		}

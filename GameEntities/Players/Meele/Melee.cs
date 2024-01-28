@@ -26,7 +26,7 @@ namespace Aventuria.GameEntities.Players
 				  double movementSpeed = 2.5, int dashSpeed = 8, int dashDuration = 8, double projSpeed = 5,
 				  int shotCooldown = 20, int dashCooldown = 180, int currentHP = 200, int maxHP = 200, int healAmount = 50,
 				  int currentAmmo = 30, int maxAmmo = 30, int ultCD = 360,
-				  int attackDmg = 8, int invulnerabilityDuration = 60) 
+				  int attackDmg = 8, int invulnerabilityDuration = 60)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, attackDmg, ultCD)
 		{
@@ -35,7 +35,7 @@ namespace Aventuria.GameEntities.Players
 			this.invulnerabilityDuration = invulnerabilityDuration;
 
 			idleTexture = TextureManager.LoadMTexture("meleePlayerIdle", @"Objects\melee_idle.png", new Vector2(10, 10), 4);
-            movingTexture = TextureManager.LoadMTexture("meleePlayerRun", @"Objects\melee_run.png", new Vector2(10, 10), 6);
+			movingTexture = TextureManager.LoadMTexture("meleePlayerRun", @"Objects\melee_run.png", new Vector2(10, 10), 6);
 			hurtTexture = TextureManager.LoadMTexture("meleePlayerHurt", @"Objects\melee_hurt.png", new Vector2(10, 10), 2);
 		}
 
@@ -80,7 +80,7 @@ namespace Aventuria.GameEntities.Players
 
 		public override void takeDamage(int amount)
 		{
-			if(remainingInvulnerabilityCounter > 0) return;
+			if (remainingInvulnerabilityCounter > 0) return;
 			base.takeDamage(amount);
 		}
 
@@ -94,7 +94,7 @@ namespace Aventuria.GameEntities.Players
 		{
 			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
 
-			if (remainingInvulnerabilityCounter > 0) // todo: add invunerable texture
+			if (remainingInvulnerabilityCounter > 0)
 			{
 				remainingInvulnerabilityCounter--;
 			}
@@ -126,7 +126,7 @@ namespace Aventuria.GameEntities.Players
 				ultimateUp = false;
 				remainingUltCooldown = ultCD;
 
-				
+
 				for (int i = 0; i < 360; i += 60)
 				{
 					new MeleeUltProj(this, i, 50);
@@ -170,7 +170,7 @@ namespace Aventuria.GameEntities.Players
 				if (moveDirection != Vector2.Zero)
 				{
 					Speed = movementSpeed;
-					Direction = Method.PointDirection(Vector2.Zero, moveDirection);
+					Direction = newDirection;
 
 					if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null)
 					{
@@ -190,9 +190,6 @@ namespace Aventuria.GameEntities.Players
 					}
 					else
 					{
-						Speed = movementSpeed;
-						Direction = newDirection;
-
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
 						{
 							Dash();
@@ -212,11 +209,11 @@ namespace Aventuria.GameEntities.Players
 				}
 
 			}
-            if (Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
-            {
-                Cheats();
-                baton.attackDmg = 1000;
-            }
-        }
+			if (Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
+			{
+				Cheats();
+				baton.attackDmg = 1000;
+			}
+		}
 	}
 }

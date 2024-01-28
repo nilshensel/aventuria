@@ -30,7 +30,6 @@ namespace Aventuria.GameEntities.Obsticle
 			TextureManager.LoadMTexture("active", @"Objects\props\save_point_activated.png", new Vector2(0, 0), 3);
 			TextureSpeed = 0.03f;
 			Texture = TextureManager.Get("idle");
-			EntitySpawner.currentSavePoint = this;
 		}
 		public override void OnLogic()
 		{

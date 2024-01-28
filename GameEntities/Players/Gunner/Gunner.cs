@@ -17,28 +17,28 @@ namespace Aventuria.GameEntities.Players
 	{
 		public int ultProjDmg;
 		public int bulletsPerShot;
-		
+
 		public Gunner(float X = 100, float Y = 100, int width = 8, int height = 10,
 				  double movementSpeed = 2, int dashSpeed = 6, int dashDuration = 12, double projSpeed = 5,
 				  int shotCooldown = 80, int dashCooldown = 120, int currentHP = 300, int maxHP = 300, int healAmount = 50,
-				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500, 
+				  int currentAmmo = 30, int maxAmmo = 30, int projDamage = 30, int ultCD = 500,
 				  int ultProjDmg = 300, int bulletsPerShot = 5)
 
 			: base(X, Y, width, height, movementSpeed, dashSpeed, dashDuration, projSpeed, shotCooldown, dashCooldown, currentHP, maxHP, healAmount, currentAmmo, maxAmmo, projDamage, ultCD)
 		{
 			this.ultProjDmg = ultProjDmg;
 			this.bulletsPerShot = bulletsPerShot;
-			
+
 			idleTexture = TextureManager.LoadMTexture("dwarf_idle", @"Objects\dwarf_idle.png", new Vector2(10, 10), 4);
 			movingTexture = TextureManager.LoadMTexture("dwarf_move", @"Objects\dwarf_move.png", new Vector2(10, 10), 6);
 			hurtTexture = TextureManager.LoadMTexture("dwarf_hurt", @"Objects\dwarf_hurt.png", new Vector2(10, 10), 2);
-            Hitbox.Set(width, height, new Vector2(4, -1));
-            wep = new GunnerWeapon();
+			Hitbox.Set(width, height, new Vector2(4, -1));
+			wep = new GunnerWeapon();
 			wep.Parent = this;
 		}
 
 		public void ShootProjectile() { wep.Shoot(); }
-		
+
 
 		public override void Dash()
 		{
@@ -61,15 +61,13 @@ namespace Aventuria.GameEntities.Players
 
 			double projectileDirection = Method.PointDirection(Position, mousePos); // angle of player position and cursor position
 
-			// todo recoil
-
 			new GunnerUltBomb(X, Y, projectileDirection, 2, ultProjDmg);
 		}
 
 		public override void OnLogic()
 		{
 			if (Method.GetMouseWorldX() != X) XScale = Math.Sign(Method.GetMouseWorldX() - X);
-			
+
 			if (remainingDashCooldown > 0) remainingDashCooldown--;
 			if (remainingUltCooldown > 0) remainingUltCooldown--;
 			else ultimateUp = true;
@@ -84,14 +82,11 @@ namespace Aventuria.GameEntities.Players
 				Heal();
 			}
 
-
 			//shooting
-			if(Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT)) ShootProjectile();
-			
+			if (Raylib.IsMouseButtonDown(MouseButton.MOUSE_BUTTON_LEFT)) ShootProjectile();
+
 			//ultimate
 			if (ultimateUp && Raylib.IsKeyDown(KeyboardKey.KEY_F)) Ultimate();
-			
-
 
 			if (recharging)
 			{
@@ -99,8 +94,7 @@ namespace Aventuria.GameEntities.Players
 
 				if (currentAmmo >= maxAmmo)
 				{
-
-                    recharging = false;
+					recharging = false;
 					currentAmmo = maxAmmo;
 				}
 				else
@@ -147,7 +141,7 @@ namespace Aventuria.GameEntities.Players
 				if (moveDirection != Vector2.Zero)
 				{
 					Speed = movementSpeed;
-					Direction = Method.PointDirection(Vector2.Zero, moveDirection);
+					Direction = newDirection;
 
 					if (Method.EntityCollisionPlace(this, X + (float)HorizontalSpeed, Y + (float)VerticalSpeed, typeof(CollisionObsticle)) != null)
 					{
@@ -167,9 +161,6 @@ namespace Aventuria.GameEntities.Players
 					}
 					else
 					{
-						Speed = movementSpeed;
-						Direction = newDirection;
-
 						if (Raylib.IsMouseButtonPressed(MouseButton.MOUSE_BUTTON_RIGHT) && remainingDashCooldown == 0)
 						{
 							Dash();
@@ -187,17 +178,17 @@ namespace Aventuria.GameEntities.Players
 
 					if (Raylib.IsKeyDown(KeyboardKey.KEY_R) && currentAmmo < maxAmmo)
 					{
-                        SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
-                        soundManager.PlaySound(0.1f);
-                        recharging = true;
+						SoundManager soundManager = new SoundManager("/Sounds/Reload.wav");
+						soundManager.PlaySound(0.1f);
+						recharging = true;
 					}
 				}
 			}
-            if (Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
-            {
-                Cheats();
-                wep.projectileDamage = int.MaxValue;
-            }
-        }
+			if (Raylib.IsKeyDown(KeyboardKey.KEY_C) && Raylib.IsKeyDown(KeyboardKey.KEY_H))
+			{
+				Cheats();
+				wep.projectileDamage = int.MaxValue;
+			}
+		}
 	}
 }

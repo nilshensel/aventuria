@@ -31,17 +31,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             TextureManager.DrawMTexture(button, 0, MarginLeft, MarginTop);
         }
 
-  //      public override void OnLogic()
-  //      {
-		//	if (Raylib.IsKeyDown(KeyboardKey.KEY_P))
-		//	{
-		//		EntitySpawner.player.Destroy();
-		//		SaveLoadSystem.SaveFile(false);
-		//		Level.Load(new PauseScreen());
-		//	}
-		//}
-
-		public override void EndLogic() // todo
+		public override void EndLogic() 
 		{
 			if (Raylib.IsKeyDown(KeyboardKey.KEY_P))
 			{

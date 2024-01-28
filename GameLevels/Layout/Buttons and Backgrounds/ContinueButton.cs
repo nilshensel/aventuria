@@ -29,11 +29,6 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
         {
             SaveLoadSystem.LoadFile(false);
             SaveLoadSystem.DeleteSaveFile(false);
-            if (EntitySpawner.currentSavePoint != null)
-            {
-                EntitySpawner.currentSavePoint.saved = false;
-                EntitySpawner.currentSavePoint.Texture = TextureManager.Get("idle");
-            }
         }
     }
 }

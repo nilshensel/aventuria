@@ -45,6 +45,8 @@ namespace Aventuria.GameLevels.Layout
         }
         public override int[,] GenerateSecretRoom(int y, int x)
         {
+            EntitySpawner.SecretDoorDestroyed = true;
+
             walls.Destroy();
             GenerateRectangle(5, 5, 22, 22);
             GenerateRectangle(3, 3, 23, 20);
@@ -90,9 +92,9 @@ namespace Aventuria.GameLevels.Layout
             {
                 new HoleObsticle(i, 10,0);
             }
-			#endregion
+            #endregion
 
-			new Door(2, 0, this, new Level2());
+            new Door(2, 0, this, new Level2());
 
             #region Spikes
             for (int i = 0; i < 2; i++)
@@ -110,11 +112,13 @@ namespace Aventuria.GameLevels.Layout
             {
                 new Spike(4 + i, 19 + i);
             }
-			#endregion
-			#region Destroyable Obsticles
-			EntitySpawner.currentLevelDestroyableObsticles = null;
-			EntitySpawner.currentLevelDestroyableObsticles = new DestroyableObsticle[]{ // store newly created obsticles for save/load system 
-			    new SecretDoor(20, 24, this),
+            #endregion
+            #region Destroyable Obsticles
+            EntitySpawner.currentLvlSecretDoor = new SecretDoor(20, 24, this);
+            EntitySpawner.SecretDoorDestroyed = false;
+
+			EntitySpawner.currentLvlBarrels = new Barrel[]
+            {
 				new Barrel(13, 3),
 				new Barrel(18, 2),
 				new Barrel(18, 15),

@@ -31,7 +31,7 @@ namespace Aventuria.GameLevels.Layout
             GenerateRectangle(11, 10, 0, 20);
             GenerateRectangle(10, 9, 20, 21);
 
-            ////paths
+            //paths
             GenerateRectangle(3, 4, 11, 2);
             GenerateRectangle(4, 4, 17, 2);
             GenerateRectangle(3, 4, 14, 7);
@@ -42,19 +42,17 @@ namespace Aventuria.GameLevels.Layout
             return textureMap;
 
         }
-        public override int[,] GenerateSecretRoom(int y, int x)
+        public override int[,] GenerateSecretRoom(int y, int x) // generates secret room if door is destroyed
         {
-			EntitySpawner.SecretDoorDestroyed = true;
-
-			walls.Destroy();
+            walls.Destroy(); // have to destroy the walls so you can walk through it
             GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(7, 8, 12, 22);
 			new Chest(28, 15);
             new SavePoint(24, 11);
             new Barrel(23, 17);
             new Barrel(24, 17);
-            textureMap[y, x] = 5;
-            walls = new Walls(textureMap);
+            textureMap[y, x] = 5; // replacing wall entity with a floor tile
+            walls = new Walls(textureMap); // generates all walls again
             return textureMap;
         }
 
@@ -96,7 +94,7 @@ namespace Aventuria.GameLevels.Layout
             }
             #endregion
 
-            new Door(25, 20, this, new BossLevel());
+            new Door(25, 20, new BossLevel());
 
             #region Destroyable Obsticle
             EntitySpawner.currentLvlSecretDoor = new SecretDoor(17, 15, this);

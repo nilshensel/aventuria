@@ -18,11 +18,9 @@ namespace Aventuria.GameEntities.Obsticle
         public Spike(float x, float y) : base()
         {
 			Depth = 9998;
-
             X = x * 16;
             Y = y * 16;
             Hitbox.Set(16, 16);
-
             TextureManager.LoadMTexture("Spike", @"Objects\props\floor_spikes_4.png", new Vector2(0, 0), 6);
             Texture = TextureManager.Get("Spike");
             TextureSpeed = 0.03f;
@@ -31,7 +29,7 @@ namespace Aventuria.GameEntities.Obsticle
         {
             if (Method.EntityCollisionPlace(this, Position, EntitySpawner.player) && !((int)TextureFrame == 0))
             {
-                if (lifeTimer > 0)
+                if (lifeTimer > 0) //Damagecooldown, so the player wont get damage all the time
                 {
                     lifeTimer--;
                 }

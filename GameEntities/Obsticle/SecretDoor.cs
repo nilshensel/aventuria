@@ -21,7 +21,6 @@ namespace Aventuria.GameEntities.Obsticle
         public SecretDoor(float x, float y, LevelBuilder level) : base()
         {
 			Depth = 9998;
-
             X = 16 * x;
             Y = 16 * y;
             Hitbox.Set(16, 16);
@@ -32,7 +31,6 @@ namespace Aventuria.GameEntities.Obsticle
             TextureManager.LoadMTexture("destroyable_wall1", @"Objects\LevelTiles\destroyable_wall1.png", new Vector2(0, 0), 1);
             TextureManager.LoadMTexture("destroyable_wall2", @"Objects\LevelTiles\destroyable_wall2.png", new Vector2(0, 0), 1);
             Texture = TextureManager.Get("destroyable_wall1");
-
             textureMap = level.GetTextureMap();
             textureMap[(int)y,(int) x] = 5;
         }
@@ -42,7 +40,7 @@ namespace Aventuria.GameEntities.Obsticle
         public override void takeDamage(double amount)
         {
             CurrentHP -= amount;
-            if (amount > 0)
+            if (amount > 0) // changes texture if it gets damaged
             {
                 if (CurrentHP <= 100 && CurrentHP > 50)
                 {
@@ -62,9 +60,8 @@ namespace Aventuria.GameEntities.Obsticle
                 {
                     SoundManager soundManager = new SoundManager("/Sounds/Barrel2.wav");
                     soundManager.PlaySound(0.05f);
-
                     Destroy();
-                    levelBuilder.GenerateSecretRoom((int)Y / 16, (int)X / 16);
+                    levelBuilder.GenerateSecretRoom((int)Y / 16, (int)X / 16); // creates secret room according to the logic in the individual levels
                 }
             }
 		}

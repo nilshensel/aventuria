@@ -1,12 +1,5 @@
 ﻿using Aventuria.TextureManagement;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
-using Raylib_cs;
-using Aventuria.Engine.SaveSystem;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
@@ -24,7 +17,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             MarginLeft = marginLeft;
             MarginTop = marginTop;
 
-            switch(text)
+            switch (text)
             {
                 case '1':
                     frame = 1;
@@ -44,7 +37,7 @@ namespace Aventuria.GameLevels.Layout.Interface
                 case 'r':
                     frame = 6;
                     break;
-                case ')':
+                case ')': // placeholder right mouse button
                     frame = 7;
                     break;
                 default:
@@ -63,10 +56,6 @@ namespace Aventuria.GameLevels.Layout.Interface
             {
                 TextureManager.DrawMTexture(button, 0, MarginLeft, MarginTop);
             }
-        }
-
-        public override void OnLogic()
-        {
         }
 
         public void SetPositon(int X, int Y)

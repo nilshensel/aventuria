@@ -14,13 +14,11 @@ namespace Aventuria.GameLevels.Layout.Buttons_and_Backgrounds
 
         public ExitButton(float X, float Y)
         {
-
-            this.X = X - 50;
+            this.X = X;
             this.Y = Y;
-            Hitbox.Set(96, 30);
+            Hitbox.Set(114, 30);
             TextureManager.LoadMTexture("ExitButton", @"Objects\Menu\Exit.png", new Vector2(1, 1), 1);
             TextureManager.LoadMTexture("ExitPressedButton", @"Objects\Menu\Exit_h.png", new Vector2(0, 0), 1);
-
         }
 
         public override void BeginDraw()

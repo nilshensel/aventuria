@@ -13,11 +13,11 @@ internal class Chest : Entity
     public bool isOpen; // Add a variable to track chest state
     public bool itemSpawned;
 
-	public Chest(float X, float Y)
+    public Chest(float X, float Y)
     {
         this.X = 16 * X;
         this.Y = 16 * Y;
-        TextureManager.LoadMTexture("chestOpen", @"Objects\chest_open_anim.png", new Vector2(5, 5), 4);
+        TextureManager.LoadMTexture("chestOpen", @"Objects\props\chest_open_anim.png", new Vector2(5, 5), 4);
         TextureSpeed = 0f;
         Texture = TextureManager.Get("chestOpen");
         isOpen = false; // Initialize as closed
@@ -25,12 +25,12 @@ internal class Chest : Entity
 
         if (EntitySpawner.currentLevelChest != null)
         {
-			EntitySpawner.currentLevelChest.Destroy();
-		}
+            EntitySpawner.currentLevelChest.Destroy();
+        }
         EntitySpawner.currentLevelChest = this;
     }
 
-	public override void OnLogic()
+    public override void OnLogic()
     {
         if (isOpen && TextureFrame >= 3.9)
         {

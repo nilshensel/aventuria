@@ -17,13 +17,11 @@ namespace Aventuria.Items
             this.Y = y;
             TextureManager.LoadMTexture("key", @"Objects\items\pickups\key.png", new Vector2(8, 8), 1);
             Texture = TextureManager.Get("key");
-
 			Hitbox.Set(16, 16, new Vector2(8, 8));
         }
-
         public override void Effect()
         {
-            EntitySpawner.player.hasKey = true;
+            EntitySpawner.player.hasKey = true; // places a key in the inventory
         }
     }
 }

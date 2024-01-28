@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
-    internal class Dash_Bar : Entity
+    internal class DashBar : Entity
     {
         private int MarginTop;
         private int MarginLeft;
@@ -12,7 +12,7 @@ namespace Aventuria.GameLevels.Layout.Interface
         private UIButton button;
         private ManagedTexture texture = TextureManager.LoadMTexture("dash_bar", @"Objects\UI\dash_bar.png", new Vector2(0, 0), 2);
 
-        public Dash_Bar(int marginright, int marginbottom)
+        public DashBar(int marginright, int marginbottom)
         {
             MarginTop = Defaults.WindowHeight - (texture.Height + marginbottom);
             MarginLeft = Defaults.WindowWidth - (texture.Width + marginright);
@@ -27,7 +27,7 @@ namespace Aventuria.GameLevels.Layout.Interface
             TextureManager.DrawMTexture(texture, 1, MarginLeft, MarginTop);
             fillDashBar(currentcooldown, maxcooldown);
 
-            if(currentcooldown == 0)
+            if (currentcooldown == 0)
             {
                 button.Toggle(true);
             }

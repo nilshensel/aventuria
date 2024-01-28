@@ -16,22 +16,17 @@ namespace Aventuria.GameEntities.Obsticle
 {
     internal class Door : CollisionObsticle
     {
-        LevelBuilder levelBuilder;
-        private int[,] textureMap;
-        Level nextLevel;
+        private Level nextLevel;
         private bool open;
-        public Door(int X, int Y, LevelBuilder currentLevel, Level nextLevel)
+        public Door(int X, int Y, Level nextLevel)
         {
 			Depth = 9998;
-
             Hitbox.Set(16, 16);
             this.X = 16 * X;
             this.Y = 16 * Y;
-            Texture = TextureManager.LoadMTexture("door", @"Objects\door_small.png", new Vector2(3, 2), 2);
+            Texture = TextureManager.LoadMTexture("door", @"Objects\props\door_small.png", new Vector2(3, 2), 2);
 			TextureSpeed = 0f;
             this.nextLevel = nextLevel;
-            levelBuilder = currentLevel;
-            textureMap = currentLevel.GetTextureMap();
             open = false;
         }
         public override void OnLogic()
@@ -40,7 +35,7 @@ namespace Aventuria.GameEntities.Obsticle
             float distance = Vector2.Distance(this.Position, EntitySpawner.player.Position);
             if ((distance <= interactionRange))
             {
-                if (EntitySpawner.player.hasKey == true && open == false)
+                if (EntitySpawner.player.hasKey == true && open == false) // only if player has key the door opens
                 {
                     SoundManager soundManager = new SoundManager("/Sounds/Door.wav");
                     soundManager.PlaySound(0.1f);
@@ -50,10 +45,10 @@ namespace Aventuria.GameEntities.Obsticle
                     EntitySpawner.player.hasKey = false;
                     open = true;
                 }
-                if (open == true)
+                if (open == true) // if player comes near the open door the ESymbole gets displayed
                 {
                     ESymbole eSymbole = new ESymbole(X, Y, this, 30f);
-                    if (Raylib.IsKeyDown(KeyboardKey.KEY_E))
+                    if (Raylib.IsKeyDown(KeyboardKey.KEY_E)) // if player presses E the next Level gets loaded
                     {
                         Level.Load(nextLevel);
                         eSymbole.Destroy();

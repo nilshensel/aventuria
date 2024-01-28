@@ -1,11 +1,10 @@
 ﻿using Aventuria.Engine.Methods;
-using Aventuria.GameEntities;
 using Aventuria.TextureManagement;
 using System.Numerics;
 
 namespace Aventuria.GameLevels.Layout.Interface
 {
-    internal class Bar_Horizontal : Entity
+    internal class BarHorizontal : Entity
     {
         private string Type;
         private int MarginTop;
@@ -17,11 +16,12 @@ namespace Aventuria.GameLevels.Layout.Interface
         private ManagedTexture color = TextureManager.LoadMTexture("bar_color", @"Objects\UI\bar_color.png", new Vector2(0, 0), 4);
         // 0: gray, 1: red, 2: yellow, 3: green, 4: purple
 
-        public Bar_Horizontal(string type, int marginleft, int margintop)
+        public BarHorizontal(string type, int marginleft, int margintop)
         {
             Type = type;
             MarginTop = margintop;
             MarginLeft = marginleft;
+
             if (Type == "Ammo")
             {
                 rButton = new UIButton('r', -16, MarginTop);

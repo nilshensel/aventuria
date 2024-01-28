@@ -26,8 +26,10 @@ namespace Aventuria.GameLevels
             EntitySpawner.spawnScryingEye(bosslevel, 2, 10);
             soundManager = new SoundManager("/Sounds/BossLevel.mp3");
             soundManager.PlaySound(0.05f);
+
 			// for save/load
 			EntitySpawner.currentlvlEnemies = Entity.GetAll(typeof(Enemy));
+			EntitySpawner.SecretDoorDestroyed = false;
 		}
 
         public override string ToString() => "BossLevel";

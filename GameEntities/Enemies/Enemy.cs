@@ -77,7 +77,6 @@ namespace Aventuria.GameEntities.Enemies
             {
                 Destroy();
                 if (Entity.Count(typeof(Enemy)) == 0)
-                //if (Entity.Count(typeof(Enemy)) == 0 && Program.layerList[EntitySpawner.player.Depth].Contains(EntitySpawner.player)) // this still caused bugs
                 {
                     new Items.Key((int)X, (int)Y);
                 }

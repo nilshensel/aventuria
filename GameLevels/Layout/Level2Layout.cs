@@ -44,7 +44,9 @@ namespace Aventuria.GameLevels.Layout
         }
         public override int[,] GenerateSecretRoom(int y, int x) // generates secret room if door is destroyed
         {
-            walls.Destroy(); // have to destroy the walls so you can walk through it
+			EntitySpawner.SecretDoorDestroyed = true;
+
+			walls.Destroy(); // have to destroy the walls so you can walk through it
             GenerateRectangle(3, 6, 14, 17);
             GenerateRectangle(7, 8, 12, 22);
 			new Chest(28, 15);
